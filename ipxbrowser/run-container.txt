@@ -1,0 +1,6 @@
+cd ~/ipxbrowser
+mkdir -p data/configs && sudo chown -R 1000:1000 data
+
+cd ~/ipxbrowser
+docker compose up -d --build
+docker compose ps            # « healthy » après quelques secondes
