@@ -47,6 +47,9 @@ Ils ont été développés avec l'aide de l'IA **Claude Code**.
 | `GCE_X-DISPLAY-V2_Mqtt-Deck v1.html` | Web | X-Display V2 | Tableau de bord MQTT (API V3.2) |
 | `GCE_X-DISPLAY-V2_Virtuel_v1.html` | Web | X-Display V2 | Écran virtuel (version du 24/05/2026) |
 | `GCE_X-DISPLAY-V2_Virtuel_v1.1.html` | Web | X-Display V2 | Écran virtuel (version du 25/09/2026) |
+|---|---|---|---|
+| `ipxbrowser` | Web | ipxbrowser | Mise en container de l'utilitaire de @michel94 |
+
 
 ---
 
