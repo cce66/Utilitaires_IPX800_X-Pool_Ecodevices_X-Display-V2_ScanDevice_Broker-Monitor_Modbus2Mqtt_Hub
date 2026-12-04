@@ -1,0 +1,511 @@
+{
+ "meta": {
+  "source": "IpxBrowser 5.6.2.xlsm",
+  "sheet": "groups",
+  "ipxBrowserVersion": "5.6.2",
+  "generatedAt": "2026-10-23T08:41Z",
+  "description": "Groupes de ressources par API. mode: all = une seule ressource pour le groupe ; id = une ressource par variable ; idx = une ressource par rang des listes."
+ },
+ "apis": [
+  {
+   "apiName": "contact",
+   "groups": [
+    {
+     "id": 1,
+     "name": "dest",
+     "mode": "idx",
+     "raw": "dest.idx"
+    }
+   ]
+  },
+  {
+   "apiName": "contacts mail",
+   "groups": [
+    {
+     "id": 1,
+     "name": "dest",
+     "mode": "idx",
+     "raw": "dest.idx"
+    }
+   ]
+  },
+  {
+   "apiName": "ipx",
+   "groups": [
+    {
+     "id": 1,
+     "name": "din",
+     "mode": "idx",
+     "raw": "din.idx"
+    },
+    {
+     "id": 2,
+     "name": "opto",
+     "mode": "idx",
+     "raw": "opto.idx"
+    },
+    {
+     "id": 3,
+     "name": "ana",
+     "mode": "idx",
+     "raw": "ana.idx"
+    },
+    {
+     "id": 4,
+     "name": "relay",
+     "mode": "idx",
+     "raw": "relay.idx"
+    },
+    {
+     "id": 5,
+     "name": "coll",
+     "mode": "idx",
+     "raw": "coll.idx"
+    },
+    {
+     "id": 6,
+     "name": "diag",
+     "mode": "id",
+     "raw": "diag.id"
+    },
+    {
+     "id": 7,
+     "name": "status",
+     "mode": "id",
+     "raw": "status.id"
+    },
+    {
+     "id": 8,
+     "name": "cmd",
+     "mode": "id",
+     "raw": "cmd.id"
+    }
+   ]
+  },
+  {
+   "apiName": "ipx800v4",
+   "groups": [
+    {
+     "id": 1,
+     "name": "din",
+     "mode": "idx",
+     "raw": "din.idx"
+    },
+    {
+     "id": 2,
+     "name": "ana",
+     "mode": "idx",
+     "raw": "ana.idx"
+    },
+    {
+     "id": 3,
+     "name": "relay",
+     "mode": "idx",
+     "raw": "relay.idx"
+    }
+   ]
+  },
+  {
+   "apiName": "modbus",
+   "groups": [
+    {
+     "id": 1,
+     "name": "In/out",
+     "mode": "idx",
+     "raw": "In/out.idx"
+    }
+   ]
+  },
+  {
+   "apiName": "modbus read",
+   "groups": [
+    {
+     "id": 1,
+     "name": "out",
+     "mode": "idx",
+     "raw": "out.idx"
+    }
+   ]
+  },
+  {
+   "apiName": "modbus write",
+   "groups": [
+    {
+     "id": 1,
+     "name": "in",
+     "mode": "idx",
+     "raw": "in.idx"
+    }
+   ]
+  },
+  {
+   "apiName": "mqtt",
+   "groups": [
+    {
+     "id": 1,
+     "name": "In/out",
+     "mode": "idx",
+     "raw": "In/out.idx"
+    }
+   ]
+  },
+  {
+   "apiName": "mqtt all",
+   "groups": [
+    {
+     "id": 1,
+     "name": "In/out",
+     "mode": "idx",
+     "raw": "In/out.idx"
+    }
+   ]
+  },
+  {
+   "apiName": "mqtt pub",
+   "groups": [
+    {
+     "id": 1,
+     "name": "in",
+     "mode": "idx",
+     "raw": "in.idx"
+    }
+   ]
+  },
+  {
+   "apiName": "mqtt sub",
+   "groups": [
+    {
+     "id": 1,
+     "name": "out",
+     "mode": "idx",
+     "raw": "out.idx"
+    }
+   ]
+  },
+  {
+   "apiName": "parserjson",
+   "groups": [
+    {
+     "id": 1,
+     "name": "key",
+     "mode": "idx",
+     "raw": "key.idx"
+    }
+   ]
+  },
+  {
+   "apiName": "weather",
+   "groups": [
+    {
+     "id": 1,
+     "name": "current",
+     "mode": "id",
+     "raw": "current.id"
+    },
+    {
+     "id": 2,
+     "name": "temperature",
+     "mode": "idx",
+     "raw": "temperature.idx"
+    },
+    {
+     "id": 3,
+     "name": "pressure",
+     "mode": "idx",
+     "raw": "pressure.idx"
+    },
+    {
+     "id": 4,
+     "name": "humidity",
+     "mode": "idx",
+     "raw": "humidity.idx"
+    },
+    {
+     "id": 5,
+     "name": "wind speed",
+     "mode": "idx",
+     "raw": "wind speed.idx"
+    },
+    {
+     "id": 6,
+     "name": "clouds",
+     "mode": "idx",
+     "raw": "clouds.idx"
+    },
+    {
+     "id": 7,
+     "name": "levels",
+     "mode": "idx",
+     "raw": "levels.idx"
+    }
+   ]
+  },
+  {
+   "apiName": "x010v",
+   "groups": [
+    {
+     "id": 1,
+     "name": "in",
+     "mode": "idx",
+     "raw": "in.idx"
+    }
+   ]
+  },
+  {
+   "apiName": "x200",
+   "groups": [
+    {
+     "id": 1,
+     "name": "ph",
+     "mode": "all",
+     "raw": "ph.all"
+    },
+    {
+     "id": 2,
+     "name": "orp",
+     "mode": "all",
+     "raw": "orp.all"
+    }
+   ]
+  },
+  {
+   "apiName": "x24d",
+   "groups": [
+    {
+     "id": 1,
+     "name": "in",
+     "mode": "idx",
+     "raw": "in.idx"
+    }
+   ]
+  },
+  {
+   "apiName": "x400",
+   "groups": [
+    {
+     "id": 1,
+     "name": "in",
+     "mode": "idx",
+     "raw": "in.idx"
+    }
+   ]
+  },
+  {
+   "apiName": "x4fp",
+   "groups": [
+    {
+     "id": 1,
+     "name": "fp",
+     "mode": "idx",
+     "raw": "fp.idx"
+    }
+   ]
+  },
+  {
+   "apiName": "x4vr",
+   "groups": [
+    {
+     "id": 1,
+     "name": "vr",
+     "mode": "idx",
+     "raw": "vr.idx"
+    }
+   ]
+  },
+  {
+   "apiName": "x8d",
+   "groups": [
+    {
+     "id": 1,
+     "name": "In",
+     "mode": "idx",
+     "raw": "In.idx"
+    }
+   ]
+  },
+  {
+   "apiName": "x8r",
+   "groups": [
+    {
+     "id": 1,
+     "name": "relay",
+     "mode": "idx",
+     "raw": "relay.idx"
+    }
+   ]
+  },
+  {
+   "apiName": "xdimmer",
+   "groups": [
+    {
+     "id": 1,
+     "name": "ch",
+     "mode": "idx",
+     "raw": "ch.idx"
+    }
+   ]
+  },
+  {
+   "apiName": "xdisplay",
+   "groups": [
+    {
+     "id": 1,
+     "name": "main",
+     "mode": "all",
+     "raw": "main.all"
+    },
+    {
+     "id": 2,
+     "name": "screen",
+     "mode": "idx",
+     "raw": "screen.idx"
+    }
+   ]
+  },
+  {
+   "apiName": "xdmx",
+   "groups": [
+    {
+     "id": 1,
+     "name": "ch",
+     "mode": "idx",
+     "raw": "ch.idx"
+    }
+   ]
+  },
+  {
+   "apiName": "xgsm",
+   "groups": [
+    {
+     "id": 1,
+     "name": "Send",
+     "mode": "idx",
+     "raw": "Send.idx"
+    },
+    {
+     "id": 2,
+     "name": "Receive",
+     "mode": "idx",
+     "raw": "Receive.idx"
+    }
+   ]
+  },
+  {
+   "apiName": "xpool",
+   "groups": [
+    {
+     "id": 1,
+     "name": "filter",
+     "mode": "all",
+     "raw": "filter.all"
+    },
+    {
+     "id": 2,
+     "name": "light",
+     "mode": "all",
+     "raw": "light.all"
+    },
+    {
+     "id": 3,
+     "name": "heater",
+     "mode": "all",
+     "raw": "heater.all"
+    },
+    {
+     "id": 4,
+     "name": "aux",
+     "mode": "all",
+     "raw": "aux.all"
+    },
+    {
+     "id": 5,
+     "name": "ph",
+     "mode": "all",
+     "raw": "ph.all"
+    },
+    {
+     "id": 6,
+     "name": "orp",
+     "mode": "all",
+     "raw": "orp.all"
+    },
+    {
+     "id": 7,
+     "name": "Exterior temp",
+     "mode": "all",
+     "raw": "Exterior temp.all"
+    }
+   ]
+  },
+  {
+   "apiName": "xpwm",
+   "groups": [
+    {
+     "id": 1,
+     "name": "",
+     "mode": "idx",
+     "raw": ".idx"
+    }
+   ]
+  },
+  {
+   "apiName": "xthl",
+   "groups": [
+    {
+     "id": 1,
+     "name": "temp",
+     "mode": "all",
+     "raw": "temp.all"
+    },
+    {
+     "id": 2,
+     "name": "hum",
+     "mode": "all",
+     "raw": "hum.all"
+    },
+    {
+     "id": 3,
+     "name": "lum",
+     "mode": "all",
+     "raw": "lum.all"
+    }
+   ]
+  },
+  {
+   "apiName": "ecodevice3",
+   "provisional": true,
+   "groups": [
+    {
+     "id": 1,
+     "name": "relay",
+     "mode": "id",
+     "raw": "relay.id"
+    },
+    {
+     "id": 2,
+     "name": "din",
+     "mode": "id",
+     "raw": "din.id"
+    },
+    {
+     "id": 3,
+     "name": "tore",
+     "mode": "id",
+     "raw": "tore.id"
+    },
+    {
+     "id": 4,
+     "name": "inst",
+     "mode": "id",
+     "raw": "inst.id"
+    },
+    {
+     "id": 5,
+     "name": "index",
+     "mode": "id",
+     "raw": "index.id"
+    }
+   ]
+  }
+ ]
+}

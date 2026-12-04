@@ -1,0 +1,149 @@
+{
+  "meta": {
+    "source": "IpxBrowser 5.6.2.xlsm",
+    "sheet": "filters",
+    "ipxBrowserVersion": "5.6.2",
+    "generatedAt": "2026-10-23T08:41Z",
+    "description": "Patterns d'anonymisation partielle des variables string et table des types d'écrans X-Display. (Le tableau J:M de la feuille, extrait de instructions.anonymize pour la documentation, n'est pas dupliqué.)"
+  },
+  "elementTypeLegend": {
+    "0": "aucun",
+    "1": "variable(s)",
+    "2": "ressource"
+  },
+  "anonymizationPatterns": [
+    {
+      "start": "user=",
+      "end": "&",
+      "replaceValue": "xxx"
+    },
+    {
+      "start": "pwd=",
+      "end": "&",
+      "replaceValue": "xxx"
+    },
+    {
+      "start": "key=",
+      "end": "&",
+      "replaceValue": "xxx"
+    },
+    {
+      "start": "ip=",
+      "end": "&",
+      "replaceValue": "xx.xx.xx.xx"
+    },
+    {
+      "start": "account=\\\"",
+      "end": "\\\"",
+      "replaceValue": "xxx"
+    },
+    {
+      "start": "password=\\\"",
+      "end": "\\\"",
+      "replaceValue": "xxx"
+    },
+    {
+      "start": "ApiKey=",
+      "end": "&",
+      "replaceValue": "xxx"
+    }
+  ],
+  "xdisplayScreenTypes": [
+    {
+      "screenType": 1,
+      "name": "Thermostat",
+      "elementType": 2,
+      "vr": null
+    },
+    {
+      "screenType": 2,
+      "name": "Light switch",
+      "elementType": 1,
+      "vr": null
+    },
+    {
+      "screenType": 3,
+      "name": "Home",
+      "elementType": 1,
+      "vr": null
+    },
+    {
+      "screenType": 4,
+      "name": "Roller shutter",
+      "elementType": 2,
+      "vr": "ref"
+    },
+    {
+      "screenType": 5,
+      "name": "Date",
+      "elementType": 0,
+      "vr": null
+    },
+    {
+      "screenType": 6,
+      "name": "Night light",
+      "elementType": 0,
+      "vr": null
+    },
+    {
+      "screenType": 7,
+      "name": "Temperature",
+      "elementType": 1,
+      "vr": null
+    },
+    {
+      "screenType": 8,
+      "name": "Humidity",
+      "elementType": 1,
+      "vr": null
+    },
+    {
+      "screenType": 9,
+      "name": "Luminosity",
+      "elementType": 1,
+      "vr": null
+    },
+    {
+      "screenType": 10,
+      "name": null,
+      "elementType": null,
+      "vr": null
+    },
+    {
+      "screenType": 11,
+      "name": "Four buttons",
+      "elementType": 1,
+      "vr": "io"
+    },
+    {
+      "screenType": 12,
+      "name": "Slider",
+      "elementType": 1,
+      "vr": "io"
+    },
+    {
+      "screenType": 13,
+      "name": "Player",
+      "elementType": 2,
+      "vr": null
+    },
+    {
+      "screenType": 14,
+      "name": "Access control",
+      "elementType": 2,
+      "vr": null
+    },
+    {
+      "screenType": 15,
+      "name": "Xpool",
+      "elementType": 2,
+      "vr": null
+    },
+    {
+      "screenType": 16,
+      "name": "Weather",
+      "elementType": 2,
+      "vr": null
+    }
+  ]
+}

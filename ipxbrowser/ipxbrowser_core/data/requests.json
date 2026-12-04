@@ -1,0 +1,467 @@
+{
+ "meta": {
+  "source": "IpxBrowser 5.6.2.xlsm",
+  "sheet": "requests",
+  "ipxBrowserVersion": "5.6.2",
+  "generatedAt": "2026-10-23T08:41Z",
+  "description": "Liste ordonnée des requêtes GET envoyées à l'IPX800V5 pour télécharger la configuration. L'ordre est significatif (voir note)."
+ },
+ "requests": [
+  {
+   "order": 1,
+   "apiPath": "system",
+   "apiName": "info",
+   "option": null,
+   "note": null,
+   "url": "/api/system/info"
+  },
+  {
+   "order": 2,
+   "apiPath": "core",
+   "apiName": "io",
+   "option": null,
+   "note": null,
+   "url": "/api/core/io"
+  },
+  {
+   "order": 3,
+   "apiPath": "core/ana",
+   "apiName": "ana8",
+   "option": null,
+   "note": null,
+   "url": "/api/core/ana/ana8"
+  },
+  {
+   "order": 4,
+   "apiPath": "core/ana",
+   "apiName": "ana16",
+   "option": null,
+   "note": null,
+   "url": "/api/core/ana/ana16"
+  },
+  {
+   "order": 5,
+   "apiPath": "core/ana",
+   "apiName": "ana32",
+   "option": null,
+   "note": null,
+   "url": "/api/core/ana/ana32"
+  },
+  {
+   "order": 6,
+   "apiPath": "core/ana",
+   "apiName": "unit",
+   "option": null,
+   "note": null,
+   "url": "/api/core/ana/unit"
+  },
+  {
+   "order": 7,
+   "apiPath": "core/str",
+   "apiName": "str32",
+   "option": null,
+   "note": null,
+   "url": "/api/core/str/str32"
+  },
+  {
+   "order": 8,
+   "apiPath": "core/str",
+   "apiName": "str64",
+   "option": null,
+   "note": null,
+   "url": "/api/core/str/str64"
+  },
+  {
+   "order": 9,
+   "apiPath": "core/str",
+   "apiName": "str128",
+   "option": null,
+   "note": null,
+   "url": "/api/core/str/str128"
+  },
+  {
+   "order": 10,
+   "apiPath": "core/str",
+   "apiName": "str256",
+   "option": null,
+   "note": null,
+   "url": "/api/core/str/str256"
+  },
+  {
+   "order": 11,
+   "apiPath": "core/str",
+   "apiName": "str512",
+   "option": null,
+   "note": "* fin des variables",
+   "url": "/api/core/str/str512"
+  },
+  {
+   "order": 12,
+   "apiPath": "system",
+   "apiName": "ipx",
+   "option": "filter_id",
+   "note": "* system/ipx doit être placé immédiatement après les variables",
+   "url": "/api/system/ipx?option=filter_id"
+  },
+  {
+   "order": 13,
+   "apiPath": "object",
+   "apiName": "calendar",
+   "option": "filter_id",
+   "note": "* les objects doivent être placés avant les autres ressources",
+   "url": "/api/object/calendar?option=filter_id"
+  },
+  {
+   "order": 14,
+   "apiPath": "object",
+   "apiName": "comparator",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/object/comparator?option=filter_id"
+  },
+  {
+   "order": 15,
+   "apiPath": "object",
+   "apiName": "counter",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/object/counter?option=filter_id"
+  },
+  {
+   "order": 16,
+   "apiPath": "object",
+   "apiName": "fader",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/object/fader?option=filter_id"
+  },
+  {
+   "order": 17,
+   "apiPath": "object",
+   "apiName": "function",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/object/function?option=filter_id"
+  },
+  {
+   "order": 18,
+   "apiPath": "object",
+   "apiName": "mail",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/object/mail?option=filter_id"
+  },
+  {
+   "order": 19,
+   "apiPath": "object",
+   "apiName": "modbus",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/object/modbus?option=filter_id"
+  },
+  {
+   "order": 20,
+   "apiPath": "object",
+   "apiName": "mqtt",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/object/mqtt?option=filter_id"
+  },
+  {
+   "order": 21,
+   "apiPath": "object",
+   "apiName": "parserjson",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/object/parserjson?option=filter_id"
+  },
+  {
+   "order": 22,
+   "apiPath": "object",
+   "apiName": "pingwd",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/object/pingwd?option=filter_id"
+  },
+  {
+   "order": 23,
+   "apiPath": "object",
+   "apiName": "planning",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/object/planning?option=filter_id"
+  },
+  {
+   "order": 24,
+   "apiPath": "object",
+   "apiName": "preset",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/object/preset?option=filter_id"
+  },
+  {
+   "order": 25,
+   "apiPath": "object",
+   "apiName": "push",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/object/push?option=filter_id"
+  },
+  {
+   "order": 26,
+   "apiPath": "object",
+   "apiName": "switch",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/object/switch?option=filter_id"
+  },
+  {
+   "order": 27,
+   "apiPath": "object",
+   "apiName": "thermostat",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/object/thermostat?option=filter_id"
+  },
+  {
+   "order": 28,
+   "apiPath": "object",
+   "apiName": "access_control",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/object/access_control?option=filter_id"
+  },
+  {
+   "order": 29,
+   "apiPath": "object",
+   "apiName": "timer",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/object/timer?option=filter_id"
+  },
+  {
+   "order": 30,
+   "apiPath": "ebx",
+   "apiName": "x010v",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/ebx/x010v?option=filter_id"
+  },
+  {
+   "order": 31,
+   "apiPath": "ebx",
+   "apiName": "x200",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/ebx/x200?option=filter_id"
+  },
+  {
+   "order": 32,
+   "apiPath": "ebx",
+   "apiName": "x24d",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/ebx/x24d?option=filter_id"
+  },
+  {
+   "order": 33,
+   "apiPath": "ebx",
+   "apiName": "x400",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/ebx/x400?option=filter_id"
+  },
+  {
+   "order": 34,
+   "apiPath": "ebx",
+   "apiName": "x4fp",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/ebx/x4fp?option=filter_id"
+  },
+  {
+   "order": 35,
+   "apiPath": "ebx",
+   "apiName": "x4vr",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/ebx/x4vr?option=filter_id"
+  },
+  {
+   "order": 36,
+   "apiPath": "ebx",
+   "apiName": "x8d",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/ebx/x8d?option=filter_id"
+  },
+  {
+   "order": 37,
+   "apiPath": "ebx",
+   "apiName": "x8r",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/ebx/x8r?option=filter_id"
+  },
+  {
+   "order": 38,
+   "apiPath": "ebx",
+   "apiName": "xdimmer",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/ebx/xdimmer?option=filter_id"
+  },
+  {
+   "order": 39,
+   "apiPath": "ext",
+   "apiName": "xdmx",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/ext/xdmx?option=filter_id"
+  },
+  {
+   "order": 40,
+   "apiPath": "ext",
+   "apiName": "parsing",
+   "option": "filter_id",
+   "note": "*parsing doit être placé avant xgsm",
+   "url": "/api/ext/parsing?option=filter_id"
+  },
+  {
+   "order": 41,
+   "apiPath": "ext",
+   "apiName": "sending",
+   "option": "filter_id",
+   "note": "*sending doit être placé avant xgsm",
+   "url": "/api/ext/sending?option=filter_id"
+  },
+  {
+   "order": 42,
+   "apiPath": "ext",
+   "apiName": "xgsm",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/ext/xgsm?option=filter_id"
+  },
+  {
+   "order": 43,
+   "apiPath": "ebx",
+   "apiName": "xpwm",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/ebx/xpwm?option=filter_id"
+  },
+  {
+   "order": 44,
+   "apiPath": "ebx",
+   "apiName": "xthl",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/ebx/xthl?option=filter_id"
+  },
+  {
+   "order": 45,
+   "apiPath": "ebx",
+   "apiName": "switchebx",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/ebx/switchebx?option=filter_id"
+  },
+  {
+   "order": 46,
+   "apiPath": "ebx",
+   "apiName": "wiegand",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/ebx/wiegand?option=filter_id"
+  },
+  {
+   "order": 47,
+   "apiPath": "plugin",
+   "apiName": "ipx800v4",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/plugin/ipx800v4?option=filter_id"
+  },
+  {
+   "order": 48,
+   "apiPath": "plugin",
+   "apiName": "weather",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/plugin/weather?option=filter_id"
+  },
+  {
+   "order": 49,
+   "apiPath": "plugin",
+   "apiName": "hue/light",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/plugin/hue/light?option=filter_id"
+  },
+  {
+   "order": 50,
+   "apiPath": "ext",
+   "apiName": "eno/eep",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/ext/eno/eep?option=filter_id"
+  },
+  {
+   "order": 51,
+   "apiPath": "plugin",
+   "apiName": "player",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/plugin/player?option=filter_id"
+  },
+  {
+   "order": 52,
+   "apiPath": "plugin",
+   "apiName": "ecodevice3",
+   "option": null,
+   "note": "Ajoutée : API relevée sur un firmware 5.7.2 (réponse sans option)",
+   "url": "/api/plugin/ecodevice3"
+  },
+  {
+   "order": 53,
+   "apiPath": "xdevice",
+   "apiName": "xpool",
+   "option": "filter_id",
+   "note": null,
+   "url": "/api/xdevice/xpool?option=filter_id"
+  },
+  {
+   "order": 54,
+   "apiPath": "ebx",
+   "apiName": "xdisplay",
+   "option": "filter_id",
+   "note": "* ebx/xdisplay doit être placé à la fin des ressources",
+   "url": "/api/ebx/xdisplay?option=filter_id"
+  },
+  {
+   "order": 55,
+   "apiPath": "x-link",
+   "apiName": "connector",
+   "option": null,
+   "note": "* connector, scene et rules doivent être placés en dernières positions",
+   "url": "/api/x-link/connector"
+  },
+  {
+   "order": 56,
+   "apiPath": "rule-engine",
+   "apiName": "scene",
+   "option": null,
+   "note": null,
+   "url": "/api/rule-engine/scene"
+  },
+  {
+   "order": 57,
+   "apiPath": "rule-engine",
+   "apiName": "rule",
+   "option": null,
+   "note": null,
+   "url": "/api/rule-engine/rule"
+  }
+ ]
+}

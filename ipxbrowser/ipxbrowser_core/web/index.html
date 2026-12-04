@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ipxbrowser : configuration IPX800V5</title>
+<style>
+:root{--bg:#f2f5f8;--panel:#fff;--ink:#16202a;--mut:#566676;--line:#d3dbe3;--acc:#1d5f8a;--acc-ink:#fff;--ok:#17653e;--okbg:#e0f2e7;
+--warn:#7a4a00;--warnbg:#fbeed6;--err:#a3231a;--errbg:#fae2df;--focus:#fff1bf;--rule:#6b3fa0;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f151b;--panel:#17212a;--ink:#e5ebf0;--mut:#93a3b2;--line:#2b3846;--acc:#7db4df;--acc-ink:#0b141c;
+--ok:#7fd8a6;--okbg:#14301f;--warn:#f0b45c;--warnbg:#382a10;--err:#ff9f96;--errbg:#3d1815;--focus:#3a3414;--rule:#c4a2f0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;padding:.6rem 1rem}
+header h1{font-size:1.05rem;margin:0;letter-spacing:.01em}
+nav{display:flex;gap:.25rem;flex-wrap:wrap}
+nav a{color:var(--mut);text-decoration:none;padding:.3rem .7rem;border-radius:4px}
+nav a[aria-current=page]{background:var(--acc);color:var(--acc-ink)}
+nav a:hover:not([aria-current]){background:var(--bg);color:var(--ink)}
+#status{margin-left:auto;font-size:.85rem;color:var(--mut)}
+main{max-width:76rem;margin:0 auto;padding:1rem}
+h2{font-size:1.15rem;margin:0 0 .75rem}h3{font-size:1rem;margin:1.25rem 0 .5rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1rem;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.75rem}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.6rem .8rem}
+.stat b{display:block;font-size:1.5rem;line-height:1.2}.stat span{color:var(--mut);font-size:.85rem}
+.stat a{color:inherit;text-decoration:none}.stat a:hover b{color:var(--acc)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:.2rem 1rem;margin:0}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
+button,select,input,.btn{font:inherit;color:var(--ink)}
+button,.btn{background:var(--acc);color:var(--acc-ink);border:1px solid var(--acc);border-radius:5px;padding:.4rem .8rem;cursor:pointer;text-decoration:none;display:inline-block}
+button.sec,.btn.sec{background:transparent;color:var(--acc)}
+button:disabled{opacity:.5;cursor:not-allowed}
+input[type=text],input[type=search],input[type=password],select{background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:.4rem .6rem;min-width:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0}
+.split{display:grid;grid-template-columns:15rem 1fr;gap:1rem;align-items:start}
+@media (max-width:760px){.split{grid-template-columns:1fr}}
+.types{list-style:none;margin:0;padding:0;max-height:70vh;overflow:auto}
+.types button{width:100%;text-align:left;background:transparent;color:var(--ink);border:0;border-radius:4px;display:flex;justify-content:space-between;gap:.5rem}
+.types button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.types button:hover:not([aria-pressed=true]){background:var(--bg)}
+table.cfg td button{margin:0 .2rem .2rem 0}table.cfg td:nth-child(3),table.cfg td:nth-child(4){white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{text-align:left;color:var(--mut);font-weight:600;border-bottom:2px solid var(--line);padding:.35rem .5rem;position:sticky;top:0;background:var(--panel)}
+td{border-bottom:1px solid var(--line);padding:.35rem .5rem;vertical-align:top}
+tr.sub td{background:var(--bg);border-top:2px solid var(--line);padding:.45rem .5rem}
+tr.click{cursor:pointer}tr.click:hover{background:var(--bg)}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:.85em}
+.badge{display:inline-block;border-radius:4px;padding:0 .4rem;font-size:.78rem;border:1px solid var(--line);background:var(--bg);margin:0 .2rem .2rem 0;white-space:nowrap}
+.b-ok{background:var(--okbg);color:var(--ok);border-color:transparent}.b-warn{background:var(--warnbg);color:var(--warn);border-color:transparent}
+.b-err{background:var(--errbg);color:var(--err);border-color:transparent}.b-acc{background:var(--acc);color:var(--acc-ink);border-color:transparent}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:.15rem .7rem;font-size:.88rem}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.msg{padding:.6rem .8rem;border-radius:6px;margin:.5rem 0}.msg.err{background:var(--errbg);color:var(--err)}.msg.ok{background:var(--okbg);color:var(--ok)}
+.muted{color:var(--mut)}pre{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.7rem;overflow:auto;max-height:22rem;font-size:.82rem}
+a{color:var(--acc)}details{margin:.3rem 0}summary{cursor:pointer}
+.cols{display:flex;gap:3.5rem;align-items:flex-start;position:relative;overflow-x:auto;padding:1rem .5rem 1.5rem}
+.col{display:flex;flex-direction:column;gap:.8rem;min-width:11.5rem;max-width:13.5rem}.col h4{margin:0;color:var(--mut);font-size:.8rem;font-weight:600}
+.node{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:6px;padding:.45rem .6rem;position:relative;z-index:1}
+.node.rule{border-left-color:var(--rule)}.node.scene{border-left-color:var(--warn)}.node.focus{background:var(--focus);outline:2px solid var(--warn)}
+.node small{color:var(--mut);display:block}.node strong{overflow-wrap:anywhere}
+.node .acts{font-size:.8rem;margin-top:.2rem}
+svg.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}svg.links path{fill:none;stroke:var(--mut);stroke-width:1.5;opacity:.8}
+dialog{border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);max-width:24rem}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+:root{--c-var:#f6e58d;--c-itf:#cfe3f4;--c-obj:#d4ebd0;--c-lnk:#ddd3f7;--c-scn:#f5d0e1;--c-rul:#ffdcb8;--c-shr:#e3f1b2;--c-free:#e1e5ea}
+@media (prefers-color-scheme:dark){:root{--c-var:#4d4520;--c-itf:#1f3a52;--c-obj:#243f27;--c-lnk:#3a2f63;--c-scn:#5a2a45;--c-rul:#5b3d1a;--c-shr:#41501c;--c-free:#2b3541}}
+.sel{display:grid;grid-template-columns:15.5rem 1fr;gap:1rem;align-items:start}
+@media (max-width:860px){.sel{grid-template-columns:1fr}.tiles{position:static!important;max-height:none!important}}
+.tiles{position:sticky;top:.5rem;max-height:calc(100vh - 1rem);overflow:auto;display:flex;flex-direction:column;flex-wrap:nowrap;gap:.25rem;padding-right:.2rem}
+.tiles h4{margin:.7rem 0 .15rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}
+.tile{display:flex;justify-content:space-between;gap:.4rem;border:1px solid var(--line);border-radius:4px;padding:.22rem .5rem;font-size:.88rem;text-decoration:none;color:var(--ink);background:var(--t)}
+.tile:hover{filter:brightness(.96)}.tile[aria-current=true]{outline:2px solid var(--acc);font-weight:600}
+.t-var{--t:var(--c-var)}.t-itf{--t:var(--c-itf)}.t-obj{--t:var(--c-obj)}.t-lnk{--t:var(--c-lnk)}.t-scn{--t:var(--c-scn)}.t-rul{--t:var(--c-rul)}.t-shr{--t:var(--c-shr)}.t-free{--t:var(--c-free)}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.75rem}
+.bar .grp{display:flex;gap:.25rem}.bar button.sq{padding:.3rem .6rem}
+.rc{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--cat);border-radius:6px;margin-bottom:.8rem;overflow:hidden}
+.rc-virtual{--cat:#d4b800}.rc-interface{--cat:#4a8fc7}.rc-object{--cat:#4aa64f}.rc-connector{--cat:#8a6fe0}.rc-scene{--cat:#d6588f}.rc-rule{--cat:#f08a24}
+.rc>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .7rem;padding:.4rem .7rem;border-bottom:1px solid var(--line);background:var(--hd,var(--bg))}
+.rc-virtual>header{--hd:var(--c-var)}.rc-interface>header{--hd:var(--c-itf)}.rc-object>header{--hd:var(--c-obj)}.rc-connector>header{--hd:var(--c-lnk)}.rc-scene>header{--hd:var(--c-scn)}.rc-rule>header{--hd:var(--c-rul)}
+.rc>header small{text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-size:.72rem}.rc>header strong{font-size:1rem}.rc>header .sp{margin-left:auto}
+.zone{padding:.3rem .7rem;border-bottom:1px dashed var(--line)}.zone:last-child{border-bottom:0}
+.zone>.zt{font-size:.78rem;color:var(--mut);margin:.1rem 0}
+.vr{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .6rem;padding:.12rem 0}
+.val{display:inline-block;min-width:3.4rem;text-align:center;border:1px solid rgba(0,0,0,.25);border-radius:3px;padding:0 .45rem;font:.85rem ui-monospace,Consolas,monospace;position:relative;color:#101820;vertical-align:middle}
+.val::after{content:"";position:absolute;top:0;right:0;border:4px solid transparent;border-top-color:#d22;border-right-color:#d22}
+.val.on{background:#3fcf7a}.val.off{background:#c9ced4}.val.ana{background:#ffe53b}.val.str{background:#cfe0ff;max-width:16rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.val small{font-size:.7rem;opacity:.75;margin-left:.2rem}
+.fn{font-size:.88rem}.vr .nm{color:var(--mut);font-size:.78rem}
+.prm{color:var(--ok);font-size:.84rem}.sts{color:var(--acc);font-size:.84rem}
+.pt{display:inline-block;font-size:.74rem;border-radius:3px;padding:0 .35rem;margin:0 .1rem;text-decoration:none;color:#101820;white-space:nowrap}
+.pt-link{background:#b9a9ee}.pt-rule{background:#ffa94d}.pt-scene{background:#ec92bc}.pt-share,.pt-tag{background:#b8dd4c}
+.sub{margin-left:1.2rem;font-size:.84rem;color:var(--mut)}
+.flow{display:grid;grid-template-columns:1fr auto 1fr;gap:.5rem 1rem;padding:.6rem .7rem;align-items:center}
+.flow .mid{font-weight:700;color:var(--mut);text-align:center}
+.evt{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.op{font-weight:700;color:var(--rule)}
+.vchip{display:inline-flex;gap:.35rem;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:.1rem .4rem;text-decoration:none;color:var(--ink)}
+.big .val{font-size:1.1rem;padding:.2rem .8rem}
+tr.hl td{background:var(--focus)}
+.fpanel{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.55rem .9rem;margin:.6rem 0}
+.fpanel strong{font-size:1.02rem}.fpanel .cnt{font-variant-numeric:tabular-nums}.fpanel input[type=number]{width:4.5rem}
+.nw{position:relative;z-index:1}.nw>.rc{margin-bottom:0}.nw.focus>.rc{outline:3px solid var(--warn)}.nw .lp{margin:0 0 .25rem}
+.col .nw{margin-bottom:.9rem}
+.pt.off{opacity:.3}.pt[role=button]{cursor:pointer}
+.pt.hl{outline:2px solid #e0b000;animation:blink .6s 4}
+@keyframes blink{50%{background:#fff200}}
+@media (prefers-reduced-motion:reduce){.pt.hl{animation:none;background:#fff200}}
+#hlbar{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.4rem .8rem;display:flex;gap:.6rem;align-items:center;box-shadow:0 4px 16px rgba(0,0,0,.25);z-index:5}
+.col{min-width:19rem;max-width:25rem}.cols{gap:3rem}.live{display:flex;gap:.4rem;align-items:center;font-size:.85rem;color:var(--mut)}.live input[type=number]{width:3.8rem;padding:.2rem .3rem}.live button{padding:.2rem .55rem}
+.chg{animation:flash 1.6s}@keyframes flash{0%{box-shadow:0 0 0 4px #ffd54f}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.chg{animation:none;outline:2px solid #ffd54f}}
+#banner{max-width:76rem;margin:0 auto;padding:0 1rem}
+.addg{font-size:.7rem;padding:0 .35rem;opacity:.55}.addg:hover,.addg:focus-visible{opacity:1}
+.gsplit{display:grid;grid-template-columns:27rem 1fr;gap:1rem;align-items:start}@media (max-width:1000px){.gsplit{grid-template-columns:1fr}}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:middle}td.missing{color:var(--err)}.gsplit>.card:first-child{overflow-x:auto}
+#toast{position:fixed;left:1rem;bottom:1rem;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:6px;padding:.5rem .8rem;box-shadow:0 4px 16px rgba(0,0,0,.25);z-index:6;display:none}#toast.err{border-left-color:var(--err)}
+dialog.wr{max-width:36rem;width:92vw}dialog.wr label.row{flex-wrap:nowrap;align-items:flex-start}.msg.warn{background:var(--warnbg);color:var(--warn)}
+.gridc,.gridn{display:grid;gap:.8rem;align-items:start}.gridc{grid-template-columns:repeat(auto-fill,minmax(21rem,1fr))}.gridn{grid-template-columns:repeat(auto-fill,minmax(30rem,1fr))}
+.gridc>.rc,.gridn>.rc{margin-bottom:0}.gridc>:not(.rc),.gridn>:not(.rc),.gridc>.rc.wide{grid-column:1/-1}
+.nbadge{display:inline-block;min-width:1.2rem;text-align:center;margin-left:.35rem;border-radius:999px;padding:0 .35rem;font-size:.72rem;line-height:1.35;color:#fff;background:#c0392b}.nbadge.id{background:#b86e00}.nbadge:empty{display:none}
+.zone.zerr{background:var(--errbg);border-left:4px solid var(--err)}
+.rc.child{margin:.35rem 0 .35rem 1.1rem;box-shadow:inset 0 0 0 9999px rgba(0,0,0,.035)}.kid>.zt{margin-top:.3rem}
+pre.json{max-height:16rem;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:.8rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>ipxbrowser</h1>
+  <nav aria-label="Sections">
+    <a href="#/home" data-r="home">Accueil</a><a href="#/sel" data-r="sel">Sélecteur</a><a href="#/chain" data-r="chain">Navigateur</a><a href="#/graph" data-r="graph">Graphique</a><a href="#/configs" data-r="configs">Configurations</a><a href="#/errors" data-r="errors">Erreurs<span class="nbadge" id="errBadge"></span></a>
+  </nav>
+  <div class="live" id="live" role="group" aria-label="Actualisation des valeurs"></div>
+  <div id="status" role="status" aria-live="polite">Connexion…</div>
+</header>
+<div id="banner" role="alert"></div>
+<main id="view"></main>
+<dialog id="keyDlg"><form method="dialog" id="keyForm"><h3 style="margin-top:0">Clé d’accès</h3>
+  <p class="muted">Ce service est protégé. La clé reste en mémoire dans cet onglet.</p>
+  <input type="password" id="keyIn" autocomplete="off" aria-label="Clé d’accès" style="width:100%">
+  <div class="row"><button>Valider</button></div></form></dialog>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const h = (tag, attrs, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v === true) e.setAttribute(k, ""); else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return e;
+};
+let KEY = "", HEALTH = {}, VIEW_ID = 0, STATUS_BASE = "", VALS = new Map();
+const LIVE = {auto: false, every: 10, timer: null, busy: false, last: null, can: null, file: ""};
+try { const s = JSON.parse(localStorage.getItem("ipxbrowser.live") || "{}"); LIVE.auto = !!s.auto; LIVE.every = Math.max(5, Math.min(3600, Number(s.every) || 10)); } catch (e) {}
+const saveLive = () => { try { localStorage.setItem("ipxbrowser.live", JSON.stringify({auto: LIVE.auto, every: LIVE.every})); } catch (e) {} };
+const updateErrBadge = () => {
+  const b = document.getElementById("errBadge"), e = (HEALTH.errors || {}), n = HEALTH.configLoaded ? (e.total || 0) : 0;
+  if (!b) return;
+  b.textContent = n || ""; b.className = "nbadge" + (e.configuration ? "" : " id");
+  b.title = n ? n + " erreur(s) : " + (e.configuration || 0) + " de configuration, " + (e.identification || 0) + " d’identification" : "";
+};
+const statusLine = () => { $("#status").textContent = STATUS_BASE + (LIVE.last ? " · actualisé à " + LIVE.last.at.slice(11) + " (" + (LIVE.last.changed + LIVE.last.statusChanged) + " modif.)" : ""); };
+
+function askKey() {
+  return new Promise(res => {
+    const d = $("#keyDlg"); $("#keyIn").value = "";
+    d.addEventListener("close", () => { KEY = $("#keyIn").value.trim(); res(); }, {once: true});
+    d.showModal(); $("#keyIn").focus();
+  });
+}
+async function api(path, o = {}) {
+  const headers = {}; if (KEY) headers["X-Access-Key"] = KEY;
+  if (o.json) headers["Content-Type"] = "application/json";
+  const r = await fetch(path, {method: o.method || "GET", headers, body: o.json ? JSON.stringify(o.json) : o.body});
+  let d = {}; try { d = await r.json(); } catch (e) {}
+  if (r.status === 401) { await askKey(); return api(path, o); }
+  if (!r.ok) throw new Error(d.error || ("HTTP " + r.status));
+  return d;
+}
+async function refreshHealth() {
+  HEALTH = await (await fetch("/api/health")).json();
+  if (HEALTH.file !== LIVE.file) { LIVE.file = HEALTH.file; LIVE.last = null; VALS.clear(); $("#banner").replaceChildren(); }
+  STATUS_BASE = HEALTH.configLoaded ? "Configuration : " + HEALTH.file + " (firmware " + HEALTH.firmware + ")" : "Aucune configuration chargée";
+  statusLine(); updateErrBadge();
+  const can = !!(HEALTH.ipxConfigured && HEALTH.configLoaded);
+  if (can !== LIVE.can) { LIVE.can = can; buildLive(); schedule(); }
+  return HEALTH;
+}
+const need = () => { if (!HEALTH.configLoaded) throw new Error("Aucune configuration chargée : utilisez l’accueil pour en charger une ou télécharger depuis l’IPX."); };
+const link = (hash, text) => h("a", {href: hash}, text);
+const badge = (t, c) => h("span", {class: "badge " + (c || "")}, t);
+const keyHref = k => /_(rl)$/.test(k) ? "#/chain/" + k : "#/resource/" + String(k).split("_")[0];
+
+// ------------------------------------------------------------------ accueil
+async function home(v) {
+  const hl = await refreshHealth();
+  const info = h("dl", null,
+    h("dt", null, "Fichier chargé"), h("dd", null, hl.file || "aucun"),
+    h("dt", null, "Firmware"), h("dd", null, hl.firmware || "n/a"),
+    h("dt", null, "IPX configuré"), h("dd", null, hl.ipxConfigured ? "oui" : "non (IPX_ADDR, IPX_API_KEY)"),
+    h("dt", null, "Accès protégé"), h("dd", null, hl.authRequired ? "oui" : "non"),
+    h("dt", null, "Écriture sur l’IPX"), h("dd", null, hl.writeAllowed ? "activée (confirmation à chaque envoi)" : hl.writeReason),
+    h("dt", null, "Version du service"), h("dd", null, hl.version));
+  const ip = hl.ipx || {}, secs = hl.loadSeconds;
+  const ipxCard = hl.configLoaded ? h("div", {class: "card"}, h("h3", {style: "margin-top:0"}, "Informations de l’IPX"), h("dl", null,
+    h("dt", null, "Produit"), h("dd", null, [ip.productName, ip.familyDevice].filter(Boolean).join(" · ") || "n/a"),
+    h("dt", null, "Nom d’hôte"), h("dd", null, ip.hostName || "n/a"),
+    h("dt", null, "Firmware"), h("dd", null, ip.firmwareVersion || hl.firmware || "n/a"),
+    h("dt", null, "Compilé le"), h("dd", null, ip.compiled || "n/a"),
+    h("dt", null, "Adresse MAC"), h("dd", null, ip.macAdress || "n/a"),
+    h("dt", null, "Fichier"), h("dd", null, hl.file + (hl.fileModified ? " (du " + hl.fileModified.replace("T", " à ") + ")" : "")),
+    h("dt", null, "Chargement"), h("dd", null, secs != null ? secs + " s" : "n/a"))) : null;
+  const out = h("div"), sel = h("select", {"aria-label": "Fichier de configuration"});
+  const files = (await api("/api/configs")).configs;
+  files.forEach(f => sel.append(h("option", {value: f.name, selected: f.name === hl.file}, f.name + "  (" + f.modified.replace("T", " ") + ")")));
+  const anon = h("input", {type: "checkbox", checked: true, disabled: !hl.rawExportAllowed}), names = h("input", {type: "checkbox"});
+  const extra = h("input", {type: "text", placeholder: "plugin/ecodevice3?option=filter_id", "aria-label": "API supplémentaires", size: 30});
+  const run = async (fn, label) => {
+    out.replaceChildren(h("p", {class: "muted"}, label + "…"));
+    try { await fn(); } catch (e) { out.replaceChildren(h("div", {class: "msg err"}, e.message)); }
+  };
+  v.append(h("h2", null, "Accueil"), h("div", {class: "card"}, info), ipxCard,
+    h("div", {class: "card"}, h("h3", {style: "margin-top:0"}, "Configuration ", h("a", {href: "#/configs", style: "font-weight:400;font-size:.85rem"}, "gérer, comparer, anonymiser…")),
+      h("div", {class: "row"}, sel, h("button", {class: "sec", disabled: !files.length, onclick: () => run(async () => {
+        await api("/api/load", {method: "POST", json: {file: sel.value}}); route();
+      }, "Chargement")}, "Charger")),
+      h("div", {class: "row"}, h("label", null, "Envoyer un fichier : ", h("input", {type: "file", accept: ".json", onchange: ev => run(async () => {
+        const f = ev.target.files[0]; if (!f) return;
+        await api("/api/configs?name=" + encodeURIComponent(f.name) + "&overwrite=1", {method: "POST", body: await f.arrayBuffer()});
+        await api("/api/load", {method: "POST", json: {file: f.name}}); route();
+      }, "Envoi")}))),
+      h("div", {class: "row"}, h("button", {disabled: !hl.ipxConfigured, onclick: () => run(async () => {
+        const d = await api("/api/download", {method: "POST", json: {anonymize: anon.checked, maskNames: names.checked,
+          extra: extra.value.split(",").map(s => s.trim()).filter(Boolean)}});
+        out.replaceChildren(h("div", {class: "msg ok"}, d.message + " Fichier courant : " + d.file + " (" + d.apis + " APIs, " + d.maskedValues + " valeurs masquées)."),
+          h("details", null, h("summary", null, "Rapport"), h("pre", null, d.report)));
+        await refreshHealth();
+      }, "Téléchargement depuis l’IPX")}, "Télécharger depuis l’IPX"),
+        h("label", null, anon, " anonymiser"), h("label", null, names, " masquer aussi les noms"), extra),
+      out));
+  if (hl.configLoaded) {
+    const s = await api("/api/stats"), n = Object.values(s.errors).reduce((a, b) => a + b, 0);
+    const stat = (num, lab, href) => h("div", {class: "stat"}, h("a", {href: href || "#/sel"}, h("b", null, num), h("span", null, lab)));
+    v.append(h("h3", null, "Synthèse"), h("div", {class: "grid"},
+      stat(s.variables_total, "variables (" + ["io", "ana", "str"].map(k => (s.variables[k] || 0) + " " + k).join(", ") + ")"),
+      stat(s.containers, "ressources", "#/sel"), stat(s.free_containers, "non interconnectées", "#/sel/free"),
+      stat(s.connectors, "connecteurs", "#/sel/connectors"), stat(s.rules, "règles", "#/sel/rules"), stat(s.scenes, "scènes", "#/sel/scenes"), stat(n, "erreurs", "#/errors")));
+  }
+}
+
+// ------------------------------------------------------------------ sélecteur
+const TYPE_IDS = {"io": 1, "ana8": 3, "ana16": 4, "ana32": 5, "str32": 8, "str64": 9, "str128": 10, "str256": 11, "str512": 12};
+const PT_HREF = {link: "#/sel/connector/", rule: "#/sel/rule/", scene: "#/sel/scene/", share: "#/sel/shares?k=", tag: "#/sel/tags?k="};
+const PT_LABEL = {link: "lien", rule: "règle", scene: "scène", share: "partage", tag: "étiquette"};
+let FILTER = "all", LAST = null, NAV = null;
+const PT_FOCUS = {link: "_lk", rule: "_rl", scene: "_sc", share: "_shr", tag: "_tag"};
+
+function valBox(x, comment) {
+  const prev = VALS.get(x.id); VALS.set(x.id, x.text);
+  const cls = (x.category === "io" ? (x.text === "on" ? "on" : "off") : x.category === "ana" ? "ana" : "str") + (prev !== undefined && prev !== x.text ? " chg" : "");
+  return h("span", {class: "val " + cls, title: (comment || (x.name + " · #" + x.id + (x.raw != null ? " · valeur brute " + x.raw : ""))) + (x.json ? "\n" + x.json.slice(0, 800) : ""), tabindex: 0}, x.text, x.category === "ana" && x.unit && x.raw == null ? h("small", null, x.unit) : null);
+}
+const pastille = p => {
+  const ctx = NAV, ic = p.kind + ":" + p.ref, lab = p.kind + " " + p.ref;
+  if (!ctx) return h("a", {class: "pt pt-" + p.kind, href: PT_HREF[p.kind] + encodeURIComponent(p.ref), title: PT_LABEL[p.kind] + " " + p.ref}, p.text);
+  return h("span", {class: "pt pt-" + p.kind + (ctx.active.has(ic) ? "" : " off"), role: "button", tabindex: 0, "data-ic": ic,
+    title: PT_LABEL[p.kind] + " " + p.ref + " : clic = surligner, double-clic = centrer", onclick: () => ctx.highlight(ic, lab),
+    ondblclick: e => { e.stopPropagation(); location.hash = "#/chain/" + p.ref + PT_FOCUS[p.kind]; }, onkeydown: e => { if (e.key === "Enter") ctx.highlight(ic, lab); }}, p.text);
+};
+const dbl = (el, hash) => { el.addEventListener("dblclick", e => { if (!e.target.closest("a,button,input,select,.pt")) location.hash = hash; }); return el; };
+function varRow(x) {
+  return h("div", null, h("div", {class: "vr"}, valBox(x, x.name + " · #" + x.id + " · " + x.type + (x.access ? " · accès " + x.access : "") + (x.raw != null ? " · valeur brute " + x.raw : "")),
+    h("span", {class: "fn"}, x.function || x.name), x.pastilles.map(pastille),
+    x.category === "str" ? null : h("button", {class: "addg sec", title: "Ajouter au graphique", "aria-label": "Ajouter " + x.name + " au graphique", onclick: () => addToGraph(x)}, "+ graphe"),
+    HEALTH.writeAllowed ? h("button", {class: "addg sec", title: "Modifier la valeur (écriture sur l’IPX)", "aria-label": "Modifier " + x.name, onclick: () => openEditor(x)}, "✎") : null),
+    (x.tags || []).map(t => h("div", {class: "sub"}, h("a", {class: "pt pt-tag", href: "#/sel/tags?k=" + t.ref}, "tag " + t.ref), " ", valBox({category: "ana", text: t.text, unit: t.unit, name: t.name, id: t.id}), " ", t.name)));
+}
+function zone(r, mode, title) {
+  const vars = r.variables.filter(x => mode !== "inter" || x.pastilles.length || (x.tags || []).length);
+  const prm = mode === "all" ? [...Object.entries(r.parameters).map(([k, v]) => ["prm", k, v]), ...Object.entries(r.status).map(([k, v]) => ["sts", k, v])] : [];
+  const kids = r.children || [];
+  const kidCards = kids.flatMap(k => (k.cards || []).map(c => card(c, mode, false, true)).filter(Boolean));
+  if (!vars.length && !prm.length && !kidCards.length) return null;
+  return h("div", {class: "zone"}, title ? h("div", {class: "zt"}, title) : null, vars.map(varRow),
+    prm.map(([c, k, v]) => h("div", {class: c}, k + " : " + v)),
+    kids.filter(k => (k.cards || []).length).map(k => h("div", {class: "kid"}, h("div", {class: "zt"}, "↳ " + k.name), k.cards.map(c => card(c, mode, false, true)).filter(Boolean))));
+}
+function card(c, mode, keep, nested) {
+  const zones = [];
+  if (c.common) zones.push(zone(c.common, mode, "composants communs"));
+  const multi = c.resources.length > 1;
+  c.resources.forEach(r => zones.push(zone(r, mode, multi ? r.name + " · " + r.key : null)));
+  const z = zones.filter(Boolean);
+  if (mode === "inter" && !z.length && !keep) return null;
+  const first = (c.resources[0] || {}).key;
+  return dbl(h("article", {class: "rc rc-" + c.category + (c.resources.length > 6 || (!nested && c.resources.some(r => (r.children || []).some(k => (k.cards || []).length))) ? " wide" : "") + (nested ? " child" : "")}, h("header", null, h("small", null, c.type), h("strong", null, c.name),
+    !c.interconnected && c.category !== "interface" && !nested ? badge("libre", "b-warn") : null, c.errors.map(e => badge(e, "b-err")),
+    h("span", {class: "sp mono muted"}, c.key), first ? h("a", {href: "#/chain/" + first}, "navigateur") : null), z.length ? z : h("div", {class: "zone muted"}, "Aucune variable.")), first ? "#/chain/" + first : "#/sel");
+}
+const vchip = x => !x ? h("span", {class: "muted"}, "—") : h("span", {class: "vchip"}, valBox(x), h("a", {href: "#/sel/variable/" + x.id}, x.name),
+  x.parent ? h("a", {class: "muted", href: "#/sel/card/" + x.parent.key}, "(" + x.parent.name + ")") : null);
+
+function connectorCard(c) {
+  return h("article", {class: "rc rc-connector"}, h("header", null, h("small", null, "connecteur " + c.type), h("strong", null, c.name),
+    c.error ? badge(c.error === 1 ? "sans source" : c.error === 2 ? "sans destination" : "incomplet", "b-err") : null, h("span", {class: "sp mono muted"}, "réf. " + c.ref)),
+    h("div", {class: "flow"}, h("div", null, c.sources.length ? c.sources.map(x => h("div", null, vchip(x))) : h("span", {class: "muted"}, "aucune source")),
+      h("div", {class: "mid"}, c.actions.join(" ") || "→"), h("div", null, c.destinations.length ? c.destinations.map(x => h("div", null, vchip(x))) : h("span", {class: "muted"}, "aucune destination"))));
+}
+function ruleCard(r) {
+  const ev = h("div", {class: "evt"}, r.events.length ? r.events.map(e => e.kind === "variable" ? vchip(e.variable) : h("span", {class: e.kind === "unknown" ? "badge b-err" : "op"}, e.text)) : h("span", {class: "badge b-err"}, "aucun évènement"));
+  const act = r.actions.length ? r.actions.map(a => h("div", {class: "evt"}, h("span", {class: "op"}, a.action), a.text ? h("span", {class: "badge b-err"}, a.text) : null,
+    a.action === "set" && a.source ? [vchip(a.source), h("span", {class: "op"}, "→"), a.destinations.map(vchip)] : a.variables.map(vchip))) : [h("span", {class: "muted"}, "aucune action")];
+  return h("article", {class: "rc rc-rule", id: "rule-" + r.ref}, h("header", null, h("small", null, "règle"), h("strong", null, r.name),
+    r.scene ? h("a", {href: "#/sel/scene/" + r.scene.ref}, "scène " + r.scene.ref + " · " + r.scene.name) : null, r.errors.map(e => badge(e, "b-err")), h("span", {class: "sp mono muted"}, "réf. " + r.ref),
+    h("a", {href: "#/chain/" + r.ref + "_rl"}, "navigateur")),
+    h("div", {class: "zone"}, h("div", {class: "zt"}, "Activation et résultat"), h("div", {class: "evt"}, h("span", null, "Enable"), vchip(r.enable), h("span", null, "Result"), vchip(r.result))),
+    h("div", {class: "zone" + (r.errors.some(e => e.startsWith("events list")) ? " zerr" : "")}, h("div", {class: "zt"}, "Évènements"), ev),
+    h("div", {class: "zone" + (r.errors.some(e => e.startsWith("action list")) ? " zerr" : "")}, h("div", {class: "zt"}, "Actions"), act));
+}
+function sceneCard(s) {
+  return h("article", {class: "rc rc-scene"}, h("header", null, h("small", null, "scène"), h("strong", null, s.name), s.connected ? badge("interconnectée", "b-acc") : null,
+    h("span", {class: "sp mono muted"}, "réf. " + s.ref), h("a", {href: "#/chain/" + s.ref + "_sc"}, "navigateur")),
+    h("div", {class: "zone"}, h("div", {class: "evt"}, h("span", null, "Enable"), vchip(s.enable))),
+    h("div", {class: "zone"}, h("div", {class: "zt"}, "Règles (" + s.rules.length + ")"), s.rules.map(r => h("div", {class: "evt"}, vchip(r.enable),
+      h("a", {href: "#/sel/rule/" + r.ref}, "règle " + r.ref + " · " + r.name), r.errors.map(e => badge(e, "b-err"))))));
+}
+
+async function selector(v, kind, arg, q) {
+  need();
+  const [tl, st] = await Promise.all([api("/api/tiles"), Promise.resolve(null)]);
+  const cur = kind + (arg ? "/" + arg : "");
+  const tile = (cls, label, count, href, id) => h("a", {class: "tile " + cls, href, "aria-current": id === cur || (id === "variable" && kind === "variable")}, h("span", null, label), h("b", null, count));
+  const sp = tl.special, side = h("nav", {class: "tiles", "aria-label": "Types d’éléments"},
+    h("h4", null, "Éléments"), tile("t-var", "Variable…", sp.variables, "#/sel/variable", "variable"), tile("t-free", "Free", sp.free, "#/sel/free", "free"),
+    tile("t-lnk", "Connector", sp.connectors, "#/sel/connectors", "connectors"), tile("t-scn", "Scene", sp.scenes, "#/sel/scenes", "scenes"),
+    tile("t-rul", "Rule", sp.rules, "#/sel/rules", "rules"), tile("t-shr", "Share", sp.shares, "#/sel/shares", "shares"), tile("t-shr", "Tag", sp.tags, "#/sel/tags", "tags"),
+    ...[["virtual", "Variables virtuelles", "t-var"], ["interface", "Interfaces", "t-itf"], ["object", "Objets", "t-obj"]].flatMap(([g, title, cls]) =>
+      tl.groups[g] && tl.groups[g].length ? [h("h4", null, title), ...tl.groups[g].map(t => tile(cls, t.type, t.count, "#/sel/type/" + encodeURIComponent(t.type), "type/" + t.type))] : []));
+  const body = h("div");
+  const mk = (mode, label) => h("button", {class: "chip", "aria-pressed": FILTER === mode, onclick: () => { FILTER = mode; redraw(); }}, label);
+  const search = h("input", {type: "search", placeholder: "Rechercher une ressource, règle ou scène", "aria-label": "Recherche", size: 30, value: kind === "search" ? arg : "",
+    onkeydown: e => { if (e.key === "Enter" && e.target.value.trim()) location.hash = "#/sel/search/" + encodeURIComponent(e.target.value.trim()); }});
+  const bar = h("div", {class: "bar"}, h("div", {class: "grp"}, h("button", {class: "sec sq", title: "Sélection précédente", "aria-label": "Sélection précédente", onclick: () => history.back()}, "◀"),
+    h("button", {class: "sec sq", title: "Sélection suivante", "aria-label": "Sélection suivante", onclick: () => history.forward()}, "▶")), search,
+    h("div", {class: "grp", role: "group", "aria-label": "Filtre d’affichage"}, mk("all", "Tout"), mk("noparam", "Sans paramètres"), mk("inter", "Interconnectées")));
+  const redraw = () => {
+    bar.querySelectorAll(".chip").forEach((b, i) => b.setAttribute("aria-pressed", FILTER === ["all", "noparam", "inter"][i]));
+    if (!LAST) return;
+    const out = [];
+    if (LAST.head) out.push(...LAST.head);
+    const cards = (LAST.cards || []).map(c => card(c, FILTER === "inter" ? "inter" : FILTER === "noparam" ? "noparam" : "all")).filter(Boolean);
+    out.push(...cards, ...(LAST.nodes || []));
+    if (LAST.cards && !cards.length && !(LAST.nodes || []).length) out.push(h("p", {class: "muted"}, "Aucun élément à afficher avec ce filtre."));
+    if (LAST.truncated) out.push(h("div", {class: "msg"}, "Affichage limité aux " + LAST.cards.length + " premiers éléments : affinez la recherche."));
+    body.className = LAST.cards && LAST.cards.length ? "gridc" : (LAST.nodes && LAST.nodes.length && LAST.nodes.every(n => n.classList && n.classList.contains("rc")) ? "gridn" : "");
+    body.replaceChildren(...out);
+  };
+  v.append(h("h2", null, "Sélecteur"), h("div", {class: "sel"}, side, h("div", null, bar, body)));
+  LAST = {head: [], cards: [], nodes: []};
+  if (kind === "type") { const d = await api("/api/cards?type=" + encodeURIComponent(arg) + "&limit=500"); LAST = {head: [h("p", {class: "muted"}, d.count + " élément(s) de type " + arg)], cards: d.cards, truncated: d.truncated}; }
+  else if (kind === "free") { const d = await api("/api/cards?free=1&limit=500"); LAST = {head: [h("p", {class: "muted"}, d.count + " ressource(s) non interconnectée(s) : candidates au nettoyage")], cards: d.cards}; }
+  else if (kind === "card") { const d = await api("/api/cards?keys=" + encodeURIComponent(arg)); LAST = {cards: d.cards}; if (!d.cards.length) throw new Error("Ressource introuvable : " + arg); }
+  else if (kind === "connectors") { const d = await api("/api/connectors"); LAST = {nodes: d.connectors.map(connectorCard)}; }
+  else if (kind === "connector") LAST = {nodes: [connectorCard(await api("/api/connectors/" + encodeURIComponent(arg)))]};
+  else if (kind === "scenes") { const d = await api("/api/scenes"); LAST = {nodes: d.scenes.map(sceneCard)}; }
+  else if (kind === "scene") LAST = {nodes: [sceneCard(await api("/api/scenes/" + encodeURIComponent(arg)))]};
+  else if (kind === "rules") { const d = await api("/api/rules?full=1"); LAST = {nodes: d.rules.map(ruleCard)}; }
+  else if (kind === "rule") LAST = {nodes: [ruleCard(await api("/api/rules/" + encodeURIComponent(arg)))]};
+  else if (kind === "shares") {
+    const d = await api("/api/shares"), k = new URLSearchParams(q || "").get("k");
+    LAST = {nodes: [h("table", null, h("thead", null, h("tr", null, h("th", null, "Partage"), h("th", null, "Variable partagée"), h("th", null, "Ressources hôtes"))),
+      h("tbody", null, d.shares.map(s => h("tr", {class: s.key === k ? "hl" : ""}, h("td", null, h("span", {class: "pt pt-share"}, "shr " + s.key)), h("td", null, vchip(s.variable)),
+        h("td", null, s.hosts.map(x => h("a", {href: "#/sel/card/" + x.key}, x.name + " ")))))))]};
+  } else if (kind === "tags") {
+    const d = await api("/api/tags"), k = new URLSearchParams(q || "").get("k");
+    LAST = {nodes: d.tags.length ? [h("table", null, h("thead", null, h("tr", null, h("th", null, "Étiquette"), h("th", null, "Variable désignée"), h("th", null, "Utilisée dans"))),
+      h("tbody", null, d.tags.map(t => h("tr", {class: t.ref === k ? "hl" : ""}, h("td", null, h("span", {class: "pt pt-tag"}, "tag " + t.ref)), h("td", null, vchip(t.variable)),
+        h("td", null, t.strings.map(vchip))))))] : [h("p", {class: "muted"}, "Aucune étiquette ($id$) dans cette configuration.")]};
+  } else if (kind === "search") {
+    const [c, r] = await Promise.all([api("/api/cards?q=" + encodeURIComponent(arg) + "&limit=200"), api("/api/search?q=" + encodeURIComponent(arg))]);
+    LAST = {head: [h("p", {class: "muted"}, c.count + " ressource(s), " + r.rules.length + " règle(s), " + r.scenes.length + " scène(s) pour « " + arg + " »"),
+      ...r.rules.map(x => h("div", null, h("a", {class: "pt pt-rule", href: "#/sel/rule/" + x.ref}, "règle " + x.ref), " " + x.name)), ...r.scenes.map(x => h("div", null, h("a", {class: "pt pt-scene", href: "#/sel/scene/" + x.ref}, "scène " + x.ref), " " + x.name))],
+      cards: c.cards, truncated: c.truncated};
+  } else if (kind === "variable") {
+    const id = Number(arg) || 0, typ = h("select", {"aria-label": "Type de variable"}, ...Object.keys(TYPE_IDS).map(k => h("option", {value: k, selected: id && (id >> 16) === TYPE_IDS[k]}, k)));
+    const ref = h("input", {type: "text", size: 6, inputmode: "numeric", "aria-label": "Référence", value: id ? id & 0xFFFF : "0"}), idIn = h("input", {type: "text", size: 9, inputmode: "numeric", "aria-label": "Identifiant", value: id || ""});
+    const go = n => { if (n > 0) location.hash = "#/sel/variable/" + n; };
+    const form = h("div", {class: "row card"}, typ, h("label", null, "réf. ", ref), h("button", {class: "sec", onclick: () => go(TYPE_IDS[typ.value] * 65536 + (Number(ref.value) || 0))}, "Afficher"),
+      h("label", null, "id ", idIn), h("button", {class: "sec", onclick: () => go(Number(idIn.value))}, "Afficher"),
+      h("button", {class: "sec sq", "aria-label": "Variable précédente", onclick: () => go(id - 1)}, "◀"), h("button", {class: "sec sq", "aria-label": "Variable suivante", onclick: () => go(id + 1)}, "▶"));
+    LAST = {head: [form], nodes: []};
+    if (id) {
+      try {
+        const d = await api("/api/variables/" + id), x = d.view, w = d.variable;
+        LAST.nodes = [h("article", {class: "rc rc-" + (w.virtual ? "virtual" : "interface")}, h("header", null, h("small", null, x.type), h("strong", null, w.name), h("span", {class: "sp mono muted"}, "id " + id)),
+          h("div", {class: "zone big"}, valBox(x), " ", h("button", {class: "sec", disabled: !HEALTH.writeAllowed, title: HEALTH.writeAllowed ? "Modifier la valeur sur l’IPX" : (HEALTH.writeReason || ""), onclick: () => openEditor(x)}, "Modifier la valeur…"), " ", x.access ? badge("accès " + (x.access === "in" ? "en écriture externe" : "en lecture externe")) : null, w.virtual ? badge("virtuelle") : null),
+          w.category === "str" ? h("div", {class: "zone"}, h("div", {class: "zt"}, x.json ? "Contenu (JSON)" : "Contenu"), h("pre", {class: "json"}, x.json || String(w.value ?? ""))) : null,
+          h("div", {class: "zone"}, h("div", {class: "zt"}, "Ressource parente"), d.parent ? h("a", {href: "#/sel/card/" + d.parent.key}, d.parent.name + " (" + d.parent.type + ") · " + w.function) :
+            (w.parent_key ? h("span", null, w.parent_key + " · " + w.function) : h("span", {class: "muted"}, "aucune"))),
+          h("div", {class: "zone"}, h("div", {class: "zt"}, "Interconnexions"), x.pastilles.length ? x.pastilles.map(pastille) : h("span", {class: "muted"}, "aucune")),
+          x.tags ? h("div", {class: "zone"}, h("div", {class: "zt"}, "Étiquettes contenues"), x.tags.map(t => h("div", null, h("a", {class: "pt pt-tag", href: "#/sel/tags?k=" + t.ref}, "tag " + t.ref), " " + t.name + " = " + t.text))) : null)];
+      } catch (e) { LAST.nodes = [h("div", {class: "msg err"}, e.message)]; }
+    } else LAST.nodes = [h("p", {class: "muted"}, "Choisissez un type et une référence, ou saisissez un identifiant.")];
+  } else if (kind === "") {
+    LAST = {nodes: [h("div", {class: "card"}, h("p", null, "Choisissez un pavé à gauche pour afficher les éléments correspondants."),
+      h("p", {class: "muted"}, "Les valeurs sont celles du dernier téléchargement. Les pastilles colorées indiquent les interconnexions : lien (violet), règle (orange), scène (rose), partage ou étiquette (vert) ; * marque la ressource propriétaire d’un partage. Cliquez dessus pour voir l’élément."))]};
+  } else throw new Error("Page inconnue : sélecteur/" + kind);
+  redraw();
+}
+
+// ------------------------------------------------------------------ navigateur amont/aval
+const getLimit = () => { try { return Math.max(1, Math.min(150, Number(localStorage.getItem("ipxbrowser.limit")) || 30)); } catch (e) { return 30; } };
+const icKey = r => r.startsWith("link ") ? "link:" + r.slice(5) : r.startsWith("shr ") ? "share:" + r.slice(4) : r.startsWith("tag ") ? "tag:" + r.slice(4)
+  : r.startsWith("scn ") ? "scene:" + r.slice(4) : "rule:" + r.split(" ")[0];
+const LOOP_MARK = {start: n => "<" + n + "=", end: n => "=" + n + ">", internal: n => "<=" + n + "=>", member: n => "=" + n + "="};
+const KIND_LABEL = {resource: "ressource", rule: "règle", scene: "scène", connector: "connecteur", share: "partage", tag: "étiquette"};
+const shareNode = s => h("article", {class: "rc rc-connector"}, h("header", null, h("small", null, "partage " + s.direction), h("strong", null, s.variable ? s.variable.name : "?"),
+  h("span", {class: "sp mono muted"}, "shr " + s.key)), h("div", {class: "zone"}, vchip(s.variable)), h("div", {class: "zone"}, h("div", {class: "zt"}, "Ressources hôtes"),
+  s.hosts.map(x => h("div", null, h("a", {href: "#/sel/card/" + x.key}, x.name + " (" + x.type + ")")))));
+const tagNode = t => h("article", {class: "rc rc-connector"}, h("header", null, h("small", null, "étiquette"), h("strong", null, t.variable ? t.variable.name : "?"),
+  h("span", {class: "sp mono muted"}, "tag " + t.ref)), h("div", {class: "zone"}, vchip(t.variable)), h("div", {class: "zone"}, h("div", {class: "zt"}, "Utilisée dans"), t.strings.map(x => h("div", null, vchip(x)))));
+
+async function chain(v, key) {
+  need();
+  const old = document.getElementById("hlbar"); if (old) old.remove();
+  const limit = getLimit();
+  const form = h("form", {class: "row", onsubmit: e => { e.preventDefault(); const k = e.target.k.value.trim(); if (k) location.hash = "#/chain/" + k; }},
+    h("input", {type: "text", name: "k", value: key || "", placeholder: "clé : 9437184_4_1, 3_rl, 2_sc, 5_lk, 1_shr, 1_tag", "aria-label": "Clé de l’élément", size: 36}), h("button", null, "Afficher"));
+  v.append(h("h2", null, "Navigateur amont/aval"), form);
+  if (!key) { v.append(h("p", {class: "muted"}, "Ouvrez un élément depuis le Sélecteur (lien « navigateur » ou double-clic sur une carte), ou saisissez sa clé : ressource <id>_<groupe>_<filtre>, règle <réf>_rl, scène <réf>_sc, connecteur <réf>_lk, partage <clé>_shr, étiquette <réf>_tag.")); return; }
+  const d = await api("/api/chain/" + encodeURIComponent(key) + "?cards=1&limit=" + limit);
+  const focus = d.nodes.find(n => n.key === d.focus);
+  const active = new Set([...d.edges.flatMap(e => e.refs.map(icKey)), ...d.loops.map(l => icKey(/_lk$/.test(l.ref) ? "link " + l.ref.slice(0, -3) : l.ref))]);
+  const fm = /^(\d+)_(lk|shr|tag|rl|sc)$/.exec(d.focus); if (fm) active.add({lk: "link", shr: "share", tag: "tag", rl: "rule", sc: "scene"}[fm[2]] + ":" + fm[1]);
+  let hl = [], hi = 0;
+  const bar = () => document.getElementById("hlbar");
+  const show = () => { hl.forEach(e => e.classList.remove("hl")); const e = hl[hi]; e.classList.add("hl"); e.scrollIntoView({block: "center", inline: "center", behavior: "smooth"}); bar().querySelector("span").textContent = bar().dataset.label + " : " + (hi + 1) + " / " + hl.length; };
+  const highlight = (ic, label) => {
+    document.querySelectorAll(".pt.hl").forEach(e => e.classList.remove("hl"));
+    hl = [...document.querySelectorAll(".pt[data-ic]")].filter(e => e.dataset.ic === ic); hi = 0;
+    if (!bar()) document.body.append(h("div", {id: "hlbar", role: "status"}, h("span"), h("button", {class: "sec sq", "aria-label": "Précédente", onclick: () => { hi = (hi - 1 + hl.length) % hl.length; show(); }}, "◀"),
+      h("button", {class: "sec sq", "aria-label": "Suivante", onclick: () => { hi = (hi + 1) % hl.length; show(); }}, "▶"),
+      h("button", {class: "sec sq", "aria-label": "Fermer", onclick: () => { hl.forEach(e => e.classList.remove("hl")); bar().remove(); }}, "✕")));
+    bar().dataset.label = "Interconnexion " + label; if (hl.length) show();
+  };
+  const mk = (mode, label) => h("button", {class: "chip", "aria-pressed": FILTER === mode, onclick: () => { FILTER = mode; draw(); }}, label);
+  const limIn = h("input", {type: "number", min: 1, max: 150, value: limit, "aria-label": "Éléments affichés de chaque côté", onchange: e => {
+    const n = Math.max(1, Math.min(150, Number(e.target.value) || 30)); try { localStorage.setItem("ipxbrowser.limit", String(n)); } catch (x) {} route(); }});
+  const chips = [["all", "Tout"], ["noparam", "Sans paramètres"], ["inter", "Interconnectées"]].map(([m, l]) => mk(m, l));
+  v.append(h("div", {class: "fpanel"}, h("strong", null, focus.name), h("span", {class: "muted"}, (KIND_LABEL[focus.category] || "") + (focus.type ? " · " + focus.type : "")),
+    h("span", {class: "cnt"}, "▲ " + d.counts.upstream + " en amont"), h("span", {class: "cnt"}, "⟳ " + d.counts.loops + " boucle(s)"), h("span", {class: "cnt"}, "▼ " + d.counts.downstream + " en aval"),
+    h("span", {class: "grp row", role: "group", "aria-label": "Filtre d’affichage"}, chips), h("label", null, "limite ", limIn, " par côté")));
+  if (d.limited) v.append(h("div", {class: "msg"}, "Affichage limité aux " + limit + " éléments les plus proches de chaque côté (réglable jusqu’à 150) : " + d.counts.upstream + " en amont et " + d.counts.downstream + " en aval découverts."));
+  if (d.truncated.before || d.truncated.after) v.append(h("div", {class: "msg"}, "Découverte limitée (300 éléments par côté, 500 au total) : la chaîne est incomplète."));
+  const ranks = [...new Set(d.nodes.map(n => n.rank))].sort((a, b) => a - b), cols = h("div", {class: "cols"}), svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "links");
+  svg.innerHTML = '<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" style="fill:var(--mut);stroke:none"/></marker></defs>';
+  const nodeEl = n => {
+    const mode = FILTER === "inter" ? "inter" : FILTER === "noparam" ? "noparam" : "all";
+    NAV = {active, highlight};
+    let body;
+    try {
+      body = n.kind === "resource" ? card(n.card, mode, true) : n.kind === "rule" ? ruleCard(n.rule) : n.kind === "scene" ? sceneCard(n.scene) : n.kind === "connector" ? connectorCard(n.connector)
+        : n.kind === "share" ? shareNode(n.share) : tagNode(n.tag);
+    } finally { NAV = null; }
+    const loops = Object.entries(n.loops).map(([k, r]) => badge(LOOP_MARK[r](k) + " boucle", "b-warn"));
+    const w = h("div", {class: "nw" + (n.key === d.focus ? " focus" : ""), "data-key": n.key}, loops.length ? h("div", {class: "lp"}, loops) : null, body);
+    w.addEventListener("dblclick", e => { if (!e.target.closest("a,button,input,.pt") && n.key !== d.focus) location.hash = "#/chain/" + n.key; });
+    return w;
+  };
+  const edges = () => {
+    svg.querySelectorAll("path.e").forEach(p => p.remove());
+    const base = cols.getBoundingClientRect(), pos = k => { const el = cols.querySelector('.nw[data-key="' + k + '"]'); return el && el.getBoundingClientRect(); };
+    svg.style.width = cols.scrollWidth + "px"; svg.style.height = cols.scrollHeight + "px";
+    for (const e of d.edges) {
+      const a = pos(e.from), b = pos(e.to); if (!a || !b) continue;
+      const sx = cols.scrollLeft - base.left, x1 = a.right + sx, y1 = a.top + Math.min(a.height / 2, 40) - base.top, x2 = b.left + sx, y2 = b.top + Math.min(b.height / 2, 40) - base.top;
+      const p = document.createElementNS("http://www.w3.org/2000/svg", "path"), dx = Math.max(30, Math.abs(x2 - x1) / 2), lx1 = a.left + sx;
+      p.setAttribute("class", "e"); p.setAttribute("marker-end", "url(#ar)");
+      p.setAttribute("d", x2 > x1 + 4 ? `M${x1} ${y1}C${x1 + dx} ${y1} ${x2 - dx} ${y2} ${x2} ${y2}` : `M${lx1} ${y1}C${lx1 - 40} ${y1} ${x2 - 40} ${y2} ${x2} ${y2}`);
+      const t = document.createElementNS("http://www.w3.org/2000/svg", "title"); t.textContent = e.refs.join(", "); p.append(t); svg.append(p);
+    }
+  };
+  const draw = () => {
+    chips.forEach((b, i) => b.setAttribute("aria-pressed", FILTER === ["all", "noparam", "inter"][i]));
+    cols.replaceChildren(svg, ...ranks.map(rk => h("div", {class: "col"}, h("h4", null, rk === 0 ? "Élément choisi" : rk < 0 ? "Amont " + (-rk) : "Aval " + rk), ...d.nodes.filter(n => n.rank === rk).map(nodeEl))));
+    requestAnimationFrame(edges);
+  };
+  v.append(h("div", {class: "card", style: "padding:0"}, cols)); draw();
+  window.addEventListener("resize", edges, {once: true}); cols.addEventListener("scroll", edges);
+  const name = k => (d.nodes.find(n => n.key === k) || {name: k}).name;
+  if (d.loops.length) v.append(h("h3", null, "Boucles"), h("ul", null, ...d.loops.map(l => h("li", null, "Boucle " + l.key + " : " + name(l.start) + " → " + name(l.end) + " via " + l.ref +
+    (l.members.length ? " (membres : " + l.members.map(name).join(", ") + ")" : "")))));
+  v.append(h("details", null, h("summary", null, "Relations (" + d.edges.length + ")"), h("table", null, h("tbody", null, ...d.edges.map(e =>
+    h("tr", null, h("td", null, name(e.from)), h("td", null, "→"), h("td", null, name(e.to)), h("td", {class: "mono"}, e.refs.join(", ")))))))); 
+}
+
+async function errors(v) {
+  need();
+  const d = await api("/api/errors"), groups = {};
+  d.errors.forEach(e => (groups[e.level + " / " + e.kind] = groups[e.level + " / " + e.kind] || []).push(e));
+  v.append(h("h2", null, "Erreurs (" + d.count + ")"));
+  if (!d.count) v.append(h("div", {class: "msg ok"}, "Aucune erreur détectée."));
+  for (const [g, list] of Object.entries(groups).sort()) {
+    v.append(h("details", {class: "card", open: list.length < 12}, h("summary", null, h("strong", null, g), " ", badge(list.length, list[0].level === "configuration" ? "b-err" : "b-warn")),
+      h("table", null, h("tbody", null, ...list.map(e => h("tr", null,
+        h("td", null, /^(events|action) list/.test(e.kind) ? link("#/chain/" + (Number(e.element_key) & 0xFFFF) + "_rl", e.element_name) : /^\d+$/.test(e.element_key) && e.element_key > 65535 ? link("#/sel/card/" + e.element_key, e.element_name || e.element_key) : e.element_name || e.element_key),
+        h("td", {class: "muted"}, e.api), h("td", null, e.child_name), h("td", {class: "mono"}, String(e.child_value))))))));
+  }
+}
+
+// ------------------------------------------------------------------ graphique
+const PALETTE = ["#1f77b4", "#d62728", "#2ca02c", "#9467bd", "#ff7f0e", "#17becf", "#8c564b", "#e377c2"];
+let GRAPH_POLL = null;
+const hms = s => { s = Math.round(s); return Math.floor(s / 3600) + ":" + String(Math.floor(s / 60) % 60).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+const clock = t => new Date(t * 1000).toLocaleTimeString("fr-FR");
+const fmtNum = x => x == null ? "–" : (Math.abs(x) >= 1000 ? Math.round(x).toString() : String(Math.round(x * 1000) / 1000));
+function toast(text, err, href, label) {
+  let t = document.getElementById("toast");
+  if (!t) { t = h("div", {id: "toast", role: "status"}); document.body.append(t); }
+  t.className = err ? "err" : ""; t.replaceChildren(text, href ? [" ", h("a", {href}, label)] : null); t.style.display = "block";
+  clearTimeout(toast.t); toast.t = setTimeout(() => { t.style.display = "none"; }, 6000);
+}
+async function addToGraph(x) {
+  try { const r = await api("/api/graph/add", {method: "POST", json: {id: x.id}}); toast(x.name + " ajouté en " + r.slot + ".", false, "#/graph", "voir le graphique"); }
+  catch (e) { toast(e.message, true); }
+}
+const niceRange = (lo, hi) => { if (!isFinite(lo) || !isFinite(hi)) return [0, 1]; if (lo === hi) { lo -= 1; hi += 1; } const pad = (hi - lo) * 0.05; return [lo - pad, hi + pad]; };
+
+async function graph(v) {
+  let state = await api("/api/graph"), data = await api("/api/graph/data");
+  let mode = "live", cursor = null, zoom = 1, showData = false;
+  const sc = (() => { try { return JSON.parse(localStorage.getItem("ipxbrowser.scales") || "null"); } catch (e) { return null; } })() ||
+    {y1: {auto: true, min: 0, max: 100}, y2: {auto: true, min: 0, max: 100}};
+  const saveSc = () => { try { localStorage.setItem("ipxbrowser.scales", JSON.stringify(sc)); } catch (e) {} };
+  const canvas = h("canvas", {style: "width:100%;display:block", role: "img", "aria-label": "Courbes capturées"}), info = h("span", {class: "muted"}), prog = h("progress", {max: 1, value: 0, style: "width:12rem"});
+  const chan = h("div"), files = h("div"), tableBox = h("div"), scBox = h("div"), msg = h("div");
+  const say = (cls, t) => msg.replaceChildren(t ? h("div", {class: "msg " + cls}, t) : "");
+  const call = async (path, json) => { try { const r = await api(path, {method: "POST", json: json || {}}); say("", ""); return r; } catch (e) { say("err", e.message); throw e; } };
+  const reload = async () => { state = await api("/api/graph"); data = await api("/api/graph/data"); render(); await drawFiles(); };
+  const intv = h("input", {type: "number", min: 1, step: 1, value: state.interval, "aria-label": "Intervalle de relevé en secondes", style: "width:5rem"});
+  const startBtn = h("button", {onclick: async () => { if (state.running) { state = await call("/api/graph/stop"); mode = "live"; await reload(); } else { mode = "live"; zoom = 1; cursor = null; state = await call("/api/graph/start", {interval: Number(intv.value) || 10}); await reload(); poll(); } }});
+  const modeBtn = h("button", {class: "sec", onclick: () => { mode = mode === "live" ? "analyse" : "live"; if (mode === "live") { cursor = null; zoom = 1; } else cursor = cursor ?? data.count - 1; render(); }});
+  const zoomIn = h("input", {type: "range", min: 1, max: 20, step: 0.5, value: 1, "aria-label": "Zoom", oninput: e => { zoom = Number(e.target.value); draw(); }});
+  const clearZoom = h("button", {class: "sec", onclick: () => { zoom = 1; zoomIn.value = 1; draw(); }}, "Annuler le zoom");
+  async function pull() {
+    try { const d = await api("/api/graph/data?since=" + data.count); if (d.since !== data.count) { data = await api("/api/graph/data"); } else { data.t.push(...d.t); for (const k in d.analog) (data.analog[k] = data.analog[k] || []).push(...d.analog[k]); for (const k in d.digital) (data.digital[k] = data.digital[k] || []).push(...d.digital[k]); data.count = d.count; } state = await api("/api/graph"); } catch (e) { say("err", e.message); }
+  }
+  function poll() { clearTimeout(GRAPH_POLL); GRAPH_POLL = setTimeout(async () => { await pull(); if (mode === "live") render(); else updateTop(); if (state.running) poll(); else await reload(); }, Math.max(1000, state.interval * 500)); }
+  const colorOf = slot => PALETTE[(parseInt(slot.slice(1)) - 1) % 8];
+  const valAt = (slot, kind) => { const arr = (kind === "A" ? data.analog : data.digital)[slot] || [], i = cursor == null ? arr.length - 1 : Math.min(cursor, arr.length - 1); return i < 0 ? null : arr[i]; };
+  function drawChannels() {
+    const axes = async (c, y1, y2) => { await call("/api/graph/axes", {slot: c.slot, y1, y2}); await reload(); };
+    const row = (c, kind) => { const val = valAt(c.slot, kind);
+      return h("tr", null, h("td", null, h("span", {class: "sw", style: "background:" + colorOf(c.slot)}), " ", h("strong", null, c.slot)), h("td", {title: "#" + c.id, class: c.missing ? "missing" : ""}, c.missing ? "variable absente (#" + c.id + ")" : c.name),
+        h("td", {class: "mono"}, kind === "A" ? fmtNum(val) + (val != null && c.unit ? " " + c.unit : "") : val == null ? "–" : val ? "on" : "off"),
+        kind === "A" ? [h("td", null, h("input", {type: "checkbox", checked: c.y1, disabled: state.running, "aria-label": c.slot + " échelle Y1", onchange: e => axes(c, e.target.checked, c.y2)})), h("td", null, h("input", {type: "checkbox", checked: c.y2, disabled: state.running, "aria-label": c.slot + " échelle Y2", onchange: e => axes(c, c.y1, e.target.checked)}))] : [h("td"), h("td")],
+        h("td", null, h("button", {class: "sec sq", disabled: state.running, "aria-label": "Retirer " + c.slot, onclick: async () => { await call("/api/graph/remove", {slot: c.slot}); await reload(); }}, "✕")));
+    };
+    const n = state.analog.length + state.digital.length;
+    chan.replaceChildren(n ? h("table", null, h("thead", null, h("tr", null, h("th", null, "Voie"), h("th", null, "Variable"), h("th", null, cursor == null ? "Dernière" : "Curseur"), h("th", null, "Y1"), h("th", null, "Y2"), h("th"))),
+      h("tbody", null, state.analog.map(c => row(c, "A")), state.digital.map(c => row(c, "D")))) : h("p", {class: "muted"}, "Aucune voie. Ajoutez des variables avec le bouton « + graphe » du Sélecteur."),
+      n ? h("button", {class: "sec", disabled: state.running, onclick: async () => { await call("/api/graph/clear"); await reload(); }}, "Tout supprimer") : null);
+    const side = k => { const s = sc[k]; return h("div", {class: "row"}, h("strong", null, k.toUpperCase()), h("label", null, h("input", {type: "checkbox", checked: s.auto, onchange: e => { s.auto = e.target.checked; saveSc(); drawChannels(); draw(); }}), " auto"),
+      h("label", null, "mini ", h("input", {type: "number", value: s.min, disabled: s.auto, style: "width:5rem", onchange: e => { s.min = Number(e.target.value); saveSc(); draw(); }})),
+      h("label", null, "maxi ", h("input", {type: "number", value: s.max, disabled: s.auto, style: "width:5rem", onchange: e => { s.max = Number(e.target.value); saveSc(); draw(); }}))); };
+    scBox.replaceChildren(side("y1"), side("y2"));
+  }
+  function win() { const n = data.count; if (zoom <= 1 || mode !== "analyse" || n <= 200) return [0, n - 1]; const w = Math.max(10, Math.floor(n / zoom)), c = cursor ?? n - 1; let a = Math.max(0, c - Math.floor(w / 2)), b = Math.min(n - 1, a + w); a = Math.max(0, b - w); return [a, b]; }
+  function draw() {
+    const cs = getComputedStyle(document.documentElement), ink = cs.getPropertyValue("--ink").trim() || "#000", mut = cs.getPropertyValue("--mut").trim() || "#666", line = cs.getPropertyValue("--line").trim() || "#ccc";
+    const nD = state.digital.length, W = canvas.clientWidth || 800, plotH = 300, laneH = 18, H = 10 + plotH + 24 + nD * laneH + 8, dpr = window.devicePixelRatio || 1;
+    canvas.width = W * dpr; canvas.height = H * dpr; canvas.style.height = H + "px";
+    const g = canvas.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.font = "12px system-ui"; g.textBaseline = "middle";
+    const L = 58, R = 58, T = 10, pw = W - L - R, [i0, i1] = win();
+    if (data.count < 1) { g.fillStyle = mut; g.fillText("Aucune donnée capturée.", L + 10, T + 20); return; }
+    const t0 = data.t[i0], t1 = data.t[i1] === t0 ? t0 + 1 : data.t[i1], X = t => L + (t - t0) / (t1 - t0) * pw;
+    const range = k => { const slots = state.analog.filter(c => c[k]).map(c => c.slot); let lo = Infinity, hi = -Infinity; for (const s of slots) for (let i = i0; i <= i1; i++) { const x = data.analog[s][i]; if (x != null) { lo = Math.min(lo, x); hi = Math.max(hi, x); } }
+      const [a, b] = niceRange(lo, hi), u = sc[k]; return [u.auto ? a : u.min, u.auto ? b : u.max]; };
+    const r1 = range("y1"), r2 = range("y2");
+    g.strokeStyle = line; g.fillStyle = mut; g.lineWidth = 1;
+    for (let k = 0; k <= 5; k++) { const y = T + plotH * k / 5; g.beginPath(); g.moveTo(L, y); g.lineTo(L + pw, y); g.stroke();
+      g.textAlign = "right"; g.fillText(fmtNum(r1[1] - (r1[1] - r1[0]) * k / 5), L - 6, y); g.textAlign = "left"; g.fillText(fmtNum(r2[1] - (r2[1] - r2[0]) * k / 5), L + pw + 6, y); }
+    g.strokeRect(L, T, pw, plotH); g.textAlign = "center";
+    for (let k = 0; k <= 5; k++) { const t = t0 + (t1 - t0) * k / 5; g.fillText(clock(t), L + pw * k / 5, T + plotH + 14); }
+    for (const c of state.analog) { const k = c.y1 ? "y1" : c.y2 ? "y2" : null; if (!k) continue; const r = k === "y1" ? r1 : r2, arr = data.analog[c.slot] || [];
+      g.strokeStyle = colorOf(c.slot); g.lineWidth = 1.6; g.beginPath(); let pen = false;
+      for (let i = i0; i <= i1; i++) { const x = arr[i]; if (x == null) { pen = false; continue; } const px = X(data.t[i]), py = Math.max(T, Math.min(T + plotH, T + plotH - (x - r[0]) / (r[1] - r[0] || 1) * plotH));
+        if (pen) g.lineTo(px, py); else g.moveTo(px, py); pen = true; } g.stroke(); }
+    state.digital.forEach((c, n) => { const y0 = T + plotH + 26 + n * laneH, arr = data.digital[c.slot] || []; g.strokeStyle = colorOf(c.slot); g.lineWidth = 1.5; g.fillStyle = mut; g.textAlign = "right"; g.fillText(c.slot, L - 6, y0 + laneH / 2 - 2);
+      g.beginPath(); let prev = null; for (let i = i0; i <= i1; i++) { const x = arr[i]; if (x == null) { prev = null; continue; } const px = X(data.t[i]), py = y0 + (x ? 2 : laneH - 4);
+        if (prev == null) g.moveTo(px, py); else { g.lineTo(px, y0 + (prev ? 2 : laneH - 4)); g.lineTo(px, py); } prev = x; } g.stroke(); });
+    if (mode === "analyse" && cursor != null && cursor >= i0 && cursor <= i1) { const cx = X(data.t[cursor]); g.strokeStyle = ink; g.lineWidth = 1; g.setLineDash([4, 3]); g.beginPath(); g.moveTo(cx, T); g.lineTo(cx, T + plotH + 26 + nD * laneH); g.stroke(); g.setLineDash([]);
+      g.fillStyle = ink; g.textAlign = "center"; g.fillText(clock(data.t[cursor]), Math.max(L + 30, Math.min(L + pw - 30, cx)), T + 8);
+      const panel = cs.getPropertyValue("--panel").trim() || "#fff", marks = [];
+      for (const c of state.analog) { const k = c.y1 ? "y1" : c.y2 ? "y2" : null; if (!k) continue; const x = (data.analog[c.slot] || [])[cursor]; if (x == null) continue;
+        const r = k === "y1" ? r1 : r2, py = Math.max(T, Math.min(T + plotH, T + plotH - (x - r[0]) / (r[1] - r[0] || 1) * plotH)); marks.push({c, x, py, y: py}); }
+      marks.sort((a, b) => a.py - b.py); for (let i = 1; i < marks.length; i++) if (marks[i].y - marks[i - 1].y < 15) marks[i].y = marks[i - 1].y + 15;
+      const right = cx > L + pw - 120;
+      for (const m of marks) {
+        g.fillStyle = colorOf(m.c.slot); g.strokeStyle = panel; g.lineWidth = 2; g.beginPath(); g.arc(cx, m.py, 4.5, 0, 6.2832); g.fill(); g.stroke();
+        const txt = fmtNum(m.x) + (m.c.unit ? " " + m.c.unit : ""), w = g.measureText(txt).width + 8, lx = right ? cx - 10 : cx + 10;
+        g.fillStyle = panel; g.globalAlpha = .88; g.fillRect(right ? lx - w + 4 : lx - 4, m.y - 8, w, 16); g.globalAlpha = 1;
+        g.fillStyle = colorOf(m.c.slot); g.textAlign = right ? "right" : "left"; g.fillText(txt, lx, m.y); }
+      state.digital.forEach((c, n) => { const v = (data.digital[c.slot] || [])[cursor]; if (v == null) return; const py = T + plotH + 26 + n * laneH + (v ? 2 : laneH - 4);
+        g.fillStyle = colorOf(c.slot); g.strokeStyle = panel; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, py, 3.8, 0, 6.2832); g.fill(); g.stroke(); }); }
+  }
+  canvas.addEventListener("mousemove", e => { if (mode !== "analyse" || data.count < 1) return; const r = canvas.getBoundingClientRect(), [i0, i1] = win(), f = (e.clientX - r.left - 58) / (r.width - 116);
+    cursor = Math.max(i0, Math.min(i1, Math.round(i0 + f * (i1 - i0)))); drawChannels(); draw(); });
+  function updateTop() {
+    startBtn.textContent = state.running ? "Arrêter la capture" : "Démarrer la capture";
+    modeBtn.textContent = mode === "live" ? "Analyser" : "Temps réel"; modeBtn.disabled = data.count < 1;
+    intv.disabled = state.running; zoomIn.disabled = clearZoom.disabled = !(mode === "analyse" && data.count > 200);
+    prog.value = state.count / state.capacity;
+    info.textContent = (state.running ? "Capture en cours · " : state.full ? "Mémoire pleine · " : "") + state.count + " / " + state.capacity + " relevés · durée maxi " + hms(state.capacity * state.interval) + " · disponible " + hms((state.capacity - state.count) * state.interval)
+      + (state.start ? " · du " + new Date(state.start * 1000).toLocaleString("fr-FR") + " au " + clock(state.last) : "") + (state.error ? " · dernière erreur : " + state.error : "") + (state.loaded ? " · fichier : " + state.loaded : "");
+  }
+  async function drawFiles() {
+    const f = await api("/api/graph/files");
+    const nameG = h("input", {type: "text", size: 26, "aria-label": "Nom du graphique", value: state.start ? (state.template || "Graph") + " " + new Date(state.start * 1000).toLocaleDateString("fr-FR", {day: "2-digit", month: "2-digit", year: "2-digit"}).replace(/\//g, "-") + " (" + clock(state.start).slice(0, 5).replace(":", "-") + " à " + clock(state.last).slice(0, 5).replace(":", "-") + ")" : ""});
+    const nameT = h("input", {type: "text", size: 26, "aria-label": "Nom du modèle", value: state.template || ""});
+    const list = (items, kind) => h("table", null, h("tbody", null, items.map(it => h("tr", null, h("td", null, it.name), h("td", {class: "muted"}, it.modified.replace("T", " ")), h("td", null,
+      h("button", {class: "sec sq", disabled: state.running, onclick: async () => { await call("/api/graph/" + (kind === "template" ? "template/" : "") + "load", {name: it.name}); mode = "live"; await reload(); }}, "Charger"),
+      h("button", {class: "sec sq", onclick: async () => { const n = prompt("Nouveau nom", it.name); if (n && n !== it.name) { await call("/api/graph/rename", {kind, name: it.name, newName: n}); await drawFiles(); } }}, "Renommer"),
+      h("button", {class: "sec sq", onclick: async () => { if (confirm("Supprimer « " + it.name + " » ?")) { await call("/api/graph/delete", {kind, names: [it.name]}); await drawFiles(); } }}, "Supprimer"))))));
+    const importer = kind => h("label", {class: "muted"}, "Importer un CSV (par exemple d’IpxBrowser) : ", h("input", {type: "file", accept: ".csv,text/csv", onchange: async ev => {
+      const file = ev.target.files[0]; if (!file) return; ev.target.value = "";
+      const url = "/api/graph/import?name=" + encodeURIComponent(file.name.replace(/\.csv$/i, "")) + "&kind=" + kind, body = await file.arrayBuffer();
+      try { const r = await api(url, {method: "POST", body}); say("ok", "Importé : " + r.saved); }
+      catch (e) { if (/porte déjà ce nom/.test(e.message) && confirm("Un fichier porte déjà ce nom. Le remplacer ?")) { try { const r = await api(url + "&overwrite=1", {method: "POST", body}); say("ok", "Remplacé : " + r.saved); } catch (e2) { say("err", e2.message); } } else say("err", e.message); }
+      await drawFiles(); }}));
+    files.replaceChildren(h("h3", null, "Graphiques sauvegardés"), h("div", {class: "row"}, nameG, h("button", {class: "sec", disabled: state.running || !data.count, onclick: async () => { const r = await call("/api/graph/save", {name: nameG.value.trim()}); say("ok", "Enregistré : " + r.saved); await drawFiles(); }}, "Enregistrer sous")), list(f.graphs, "graph"), h("div", {class: "row"}, importer("graph")),
+      h("h3", null, "Modèles de capture"), h("div", {class: "row"}, nameT, h("button", {class: "sec", disabled: !(state.analog.length + state.digital.length), onclick: async () => { const r = await call("/api/graph/template/save", {name: nameT.value.trim()}); say("ok", "Modèle enregistré : " + r.saved); await drawFiles(); }}, "Enregistrer le modèle")), list(f.templates, "template"), h("div", {class: "row"}, importer("template")));
+  }
+  function drawTable() {
+    if (!showData) { tableBox.replaceChildren(); return; }
+    const slots = [...state.analog.map(c => ["A", c]), ...state.digital.map(c => ["D", c])], n = data.count, from = Math.max(0, n - 200);
+    const rows = Array.from({length: n - from}, (_, j) => { const i = n - 1 - j; return h("tr", null, h("td", {class: "mono"}, clock(data.t[i])), slots.map(([k, c]) => h("td", {class: "mono"}, fmtNum((k === "A" ? data.analog : data.digital)[c.slot][i])))); });
+    tableBox.replaceChildren(h("div", {class: "card"}, h("p", {class: "muted"}, "Les 200 derniers relevés (le fichier CSV contient tout)."),
+      h("div", {style: "overflow:auto;max-height:22rem"}, h("table", null, h("thead", null, h("tr", null, h("th", null, "Heure"), slots.map(([k, c]) => h("th", {title: c.name}, c.slot)))), h("tbody", null, rows)))));
+  }
+  function render() { updateTop(); drawChannels(); draw(); drawTable(); }
+  const csvBtn = h("button", {class: "sec", onclick: async () => { const r = await fetch("/api/graph/csv", {headers: KEY ? {"X-Access-Key": KEY} : {}}); const a = h("a", {href: URL.createObjectURL(await r.blob()), download: "graph.csv"}); document.body.append(a); a.click(); a.remove(); }}, "Télécharger le CSV");
+  const dataBtn = h("button", {class: "sec", onclick: () => { showData = !showData; drawTable(); }}, "Afficher les données");
+  v.append(h("h2", null, "Graphique"), msg, h("div", {class: "card"}, h("div", {class: "row"}, startBtn, h("label", null, "intervalle ", intv, " s"), prog, info), h("div", {class: "row"}, modeBtn, h("label", null, "zoom ", zoomIn), clearZoom, dataBtn, csvBtn)),
+    h("div", {class: "gsplit"}, h("div", {class: "card"}, chan, h("h3", null, "Échelles"), scBox), h("div", {class: "card"}, canvas)), tableBox, h("div", {class: "card"}, files));
+  render(); await drawFiles();
+  window.addEventListener("resize", () => { if (canvas.isConnected) draw(); });
+  if (state.running) poll();
+}
+
+// ------------------------------------------------------------------ configurations
+const fmtDiff = x => { const s = typeof x === "string" ? x : JSON.stringify(x); return s.length > 160 ? s.slice(0, 157) + "…" : s; };
+function reportView(r) {
+  if (r.identical) return h("div", {class: "msg ok"}, "Configurations identiques (les valeurs et les états ne sont pas comparés).");
+  const s = r.summary, url = URL.createObjectURL(new Blob([r.text], {type: "text/plain;charset=utf-8"}));
+  return h("div", null, h("div", {class: "row"}, badge(s.onlyIn1 + " seulement dans la 1re", "b-warn"), badge(s.onlyIn2 + " seulement dans la 2e", "b-acc"), badge(s.changed + " modifié(s)", "b-err"),
+    h("a", {class: "btn sec", href: url, download: "comparaison.txt"}, "Télécharger le rapport (.txt)")),
+    ...r.sections.map(sec => h("details", {class: "card", open: sec.items.length < 15}, h("summary", null, h("strong", null, sec.section), " ", badge(sec.items.length)),
+      h("table", null, h("tbody", null, sec.items.flatMap(it => [
+        h("tr", null, h("td", {class: "mono"}, it.api + " #" + it.id), h("td", null, it.status === "only1" ? badge("seulement dans la 1re", "b-warn") : it.status === "only2" ? badge("seulement dans la 2e", "b-acc") : badge("modifié", "b-err")),
+          h("td", null, it.name1 || it.name2 || "")),
+        ...(it.changes || []).map(c => h("tr", null, h("td"), h("td", {class: "mono"}, c.key), h("td", null, fmtDiff(c.old), " → ", fmtDiff(c.new))))])))
+    )));
+}
+async function configs(v) {
+  const out = h("div"), maskNames = h("input", {type: "checkbox"}), sel = new Set(), body = h("tbody");
+  const allBox = h("input", {type: "checkbox", "aria-label": "Tout sélectionner (sauf la configuration chargée)", onchange: async e => {
+    sel.clear(); if (e.target.checked) (await api("/api/configs")).configs.forEach(f => { if (!f.loaded) sel.add(f.name); }); await draw(); allBox.checked = e.target.checked; }});
+  const msg = (cls, text) => out.replaceChildren(h("div", {class: "msg " + cls}, text));
+  let loadedName = "";
+  const cmp = h("button", {class: "sec", disabled: true, onclick: () => act(async () => { const [a, b] = [...sel]; out.replaceChildren(reportView(await api("/api/compare", {method: "POST", json: {file1: a, file2: b}}))); }, null, true)}, "Comparer (0)");
+  const del = h("button", {class: "sec", disabled: true, onclick: () => { const names = [...sel]; if (names.length && confirm("Supprimer définitivement " + names.length + " fichier(s) ?\n\n" + names.join("\n"))) act(async () => { const r = await api("/api/configs/delete", {method: "POST", json: {files: names}}); sel.clear(); return r; }, r => r.deleted.length + " fichier(s) supprimé(s)"); }}, "Supprimer la sélection");
+  const saveBtn = h("button", {class: "sec", onclick: () => act(() => api("/api/configs/copy", {method: "POST", json: {}}), r => "Copie enregistrée : " + r.saved)}, "Sauvegarder la configuration courante");
+  async function act(fn, ok, silent) { try { const r = await fn(); if (!silent) await draw(); if (ok) msg("ok", ok(r)); } catch (e) { msg("err", e.message); } }
+  const upd = () => {
+    cmp.disabled = sel.size !== 2; cmp.textContent = "Comparer (" + sel.size + ")";
+    const hasLoaded = sel.has(loadedName); del.disabled = !sel.size || hasLoaded; del.textContent = "Supprimer la sélection" + (sel.size ? " (" + sel.size + ")" : "");
+    del.title = hasLoaded ? "La configuration chargée ne peut pas être supprimée : décochez-la" : "Supprimer les fichiers cochés";
+  };
+  const row = f => {
+    const cb = h("input", {type: "checkbox", checked: sel.has(f.name), "aria-label": "Sélectionner " + f.name, onchange: e => {
+      if (e.target.checked) sel.add(f.name); else sel.delete(f.name); upd(); }});
+    const name = h("td", null, f.name, " ", f.loaded ? badge("chargée", "b-acc") : null, f.current ? badge("courante", "b-ok") : null, f.anonymized ? badge("anonymisée", "b-ok") : badge("brute", "b-warn"), /^copy_/.test(f.name) ? badge("copie") : null);
+    const b = (label, fn, o = {}) => h("button", {class: "sec sq", onclick: fn, ...o}, label);
+    const rename = () => { const inp = h("input", {type: "text", value: f.name, size: 38, "aria-label": "Nouveau nom", onkeydown: e => {
+      if (e.key === "Enter") act(() => api("/api/configs/rename", {method: "POST", json: {file: f.name, newName: inp.value.trim()}}), r => "Renommé en " + r.renamed); if (e.key === "Escape") draw(); }});
+      name.replaceChildren(inp, " Entrée pour valider, Échap pour annuler"); inp.focus(); inp.select(); };
+    return h("tr", null, h("td", null, cb), name, h("td", null, f.modified.replace("T", " ")), h("td", {class: "mono"}, Math.round(f.size / 1024) + " Ko"), h("td", null,
+      b("Charger", () => act(() => api("/api/load", {method: "POST", json: {file: f.name}}), r => "Chargé : " + r.file), {disabled: f.loaded}), b("Renommer", rename),
+      b("Copier", () => act(() => api("/api/configs/copy", {method: "POST", json: {file: f.name}}), r => "Copie enregistrée : " + r.saved)),
+      b("Anonymiser", () => act(() => api("/api/configs/anonymize", {method: "POST", json: {file: f.name, maskNames: maskNames.checked}}), r => "Créé : " + r.file + " (" + r.maskedValues + " valeurs masquées, " + r.residual + " reste(s) suspect(s))")),
+      b("Supprimer", () => { if (confirm("Supprimer définitivement « " + f.name + " » ?")) act(() => api("/api/configs/delete", {method: "POST", json: {files: [f.name]}}), () => "Supprimé : " + f.name); },
+        {disabled: f.loaded, title: f.loaded ? "Impossible de supprimer la configuration chargée" : "Supprimer"})));
+  };
+  async function draw() {
+    const files = (await api("/api/configs")).configs; await refreshHealth();
+    [...sel].forEach(n => { if (!files.some(f => f.name === n)) sel.delete(n); });
+    loadedName = (files.find(f => f.loaded) || {}).name || "";
+    allBox.checked = false;
+    body.replaceChildren(...files.map(row)); upd(); saveBtn.disabled = !HEALTH.configLoaded;
+  }
+  v.append(h("h2", null, "Configurations"), h("div", {class: "card"}, h("div", {class: "row"}, saveBtn,
+    h("label", null, "Envoyer un fichier : ", h("input", {type: "file", accept: ".json", onchange: ev => act(async () => { const f = ev.target.files[0]; if (f) return api("/api/configs?name=" + encodeURIComponent(f.name), {method: "POST", body: await f.arrayBuffer()}); },
+      r => r ? "Fichier enregistré : " + r.saved : "")})), h("label", null, maskNames, " masquer aussi les noms (anonymisation)"), cmp, del),
+    h("table", {class: "cfg"}, h("thead", null, h("tr", null, h("th", null, allBox), h("th", null, "Fichier"), h("th", null, "Modifié"), h("th", null, "Taille"), h("th", null, "Actions"))), body),
+    h("p", {class: "muted"}, "Cochez deux fichiers pour les comparer, ou plusieurs pour les supprimer. « current_ » est le dernier téléchargement (remplacé à chaque fois) ; une copie datée n’est conservée que si la configuration a changé. Les fichiers « copy_ » ne sont jamais écrasés ; « xxx_ » désigne un fichier anonymisé.")), out);
+  await draw();
+}
+
+// ------------------------------------------------------------------ écriture d’une variable
+async function openEditor(x) {
+  let d;
+  try { d = await api("/api/variables/" + x.id); } catch (e) { toast(e.message, true); return; }
+  const w = d.variable, cat = w.category, cap = cat === "str" ? Number((String(x.type).match(/\d+/) || [512])[0]) : 0;
+  const dlg = h("dialog", {class: "wr", "aria-labelledby": "wrT"}), out = h("div"), prev = h("div"), state = {previewed: false};
+  const cur = cat === "io" ? (w.value ? "on" : "off") : String(w.value ?? "");
+  const inp = cat === "io" ? h("select", {"aria-label": "Nouvelle valeur"}, ["on", "off"].map(o => h("option", {value: o, selected: o !== cur}, o)))
+    : cat === "ana" ? h("input", {type: "number", step: "any", value: cur, "aria-label": "Nouvelle valeur"})
+    : h("textarea", {rows: 3, maxlength: cap, "aria-label": "Nouveau texte", style: "width:100%"}, cur);
+  const confirmBox = h("input", {type: "checkbox", disabled: true, onchange: () => sync()}), send = h("button", {disabled: true}, "Envoyer à l’IPX");
+  const sync = () => { send.disabled = !(state.previewed && confirmBox.checked); confirmBox.disabled = !state.previewed; };
+  const value = () => cat === "ana" ? (inp.value.trim() === "" || isNaN(Number(inp.value)) ? NaN : Number(inp.value)) : inp.value;
+  const reset = () => { state.previewed = false; confirmBox.checked = false; prev.replaceChildren(); out.replaceChildren(); sync(); };
+  inp.addEventListener("input", reset); inp.addEventListener("change", reset);
+  const call = async dry => {
+    const val = value();
+    if (Number.isNaN(val)) { out.replaceChildren(h("div", {class: "msg err"}, "Saisissez un nombre valide.")); return null; }
+    try { return await api("/api/variables/" + x.id + "/write", {method: "POST", json: dry ? {value: val, dryRun: true} : {value: val, confirm: true}}); }
+    catch (e) { out.replaceChildren(h("div", {class: "msg err"}, e.message)); return null; }
+  };
+  const preview = h("button", {class: "sec", onclick: async () => {
+    reset(); const r = await call(true); if (!r) return;
+    state.previewed = true; sync();
+    prev.replaceChildren(h("div", {class: "msg " + (r.isolated ? "ok" : "warn")}, r.isolated ? "Variable virtuelle non interconnectée : sans effet sur l’installation." :
+        "Cette variable n’est pas isolée : l’envoi peut agir sur votre installation. " + r.effects.join(" · ")),
+      r.noop ? h("p", null, "La variable est déjà à cette valeur : aucune requête ne sera envoyée.") : h("p", null, "Requête envoyée à l’IPX : ", h("code", null, r.request.method + " " + r.request.path + " " + JSON.stringify(r.request.body))));
+  }}, "Prévisualiser");
+  send.addEventListener("click", async () => {
+    send.disabled = true; const r = await call(false); if (!r) { sync(); return; }
+    out.replaceChildren(h("div", {class: r.verified ? "msg ok" : "msg warn"}, (r.sent ? "Envoyé. " : "Aucune requête nécessaire. ") + "Avant : " + fmtDiff(r.before) + " → après : " + fmtDiff(r.after) +
+      (r.verified ? " (vérifié par relecture)." : " : l’IPX n’a pas pris la valeur demandée, vérifiez la variable.")));
+    prev.replaceChildren(); confirmBox.checked = false; confirmBox.disabled = true; route(true);
+  });
+  dlg.append(h("h3", {id: "wrT", style: "margin-top:0"}, "Modifier une variable"), h("p", null, h("strong", null, w.name), " ", h("span", {class: "mono muted"}, "#" + w.id + " · " + x.type)),
+    h("p", null, "Valeur actuelle : ", cat === "str" && d.view.json ? null : h("span", {class: "mono"}, cur)), cat === "str" && d.view.json ? h("pre", {class: "json"}, d.view.json) : null, h("div", {class: "row"}, inp), h("div", {class: "row"}, preview), prev,
+    h("label", {class: "row"}, confirmBox, " Je confirme l’envoi de cette valeur à l’IPX (action enregistrée dans le journal)"),
+    h("div", {class: "row"}, send, h("button", {class: "sec", onclick: () => dlg.close()}, "Fermer")), out);
+  dlg.addEventListener("close", () => dlg.remove()); document.body.append(dlg); dlg.showModal(); inp.focus();
+}
+
+// ------------------------------------------------------------------ actualisation en direct
+function buildLive() {
+  const can = LIVE.can, box = $("#live");
+  const btn = h("button", {class: "sec sq", disabled: !can, "aria-label": "Actualiser les valeurs", title: can ? "Actualiser les valeurs et les états depuis l’IPX (lecture seule)" : "Nécessite IPX_ADDR et IPX_API_KEY, et une configuration chargée",
+    onclick: () => doRefresh(true)}, "⟳");
+  const auto = h("input", {type: "checkbox", checked: LIVE.auto && can, disabled: !can, onchange: e => { LIVE.auto = e.target.checked; saveLive(); schedule(); }});
+  const ev = h("input", {type: "number", min: 5, max: 3600, value: LIVE.every, disabled: !can, "aria-label": "Intervalle d’actualisation en secondes",
+    onchange: e => { LIVE.every = Math.max(5, Math.min(3600, Number(e.target.value) || 10)); e.target.value = LIVE.every; saveLive(); schedule(); }});
+  box.replaceChildren(btn, h("label", null, auto, " auto "), ev, " s");
+}
+function schedule() {
+  clearTimeout(LIVE.timer);
+  if (LIVE.auto && LIVE.can) LIVE.timer = setTimeout(async () => { await doRefresh(false); schedule(); }, LIVE.every * 1000);
+}
+function banner(r) {
+  const b = $("#banner");
+  if (!r.configChanged) { b.replaceChildren(); return; }
+  b.replaceChildren(h("div", {class: "msg err"}, "La configuration de l’IPX a changé (" + r.added.length + " variable(s) ajoutée(s), " + r.removed.length + " supprimée(s)" +
+    (r.paramsChanged ? ", " + r.paramsChanged + " paramètre(s) modifié(s)" : "") + ") : les cartes affichées peuvent être périmées. ",
+    h("button", {class: "sec", onclick: async () => { try { const d = await api("/api/download", {method: "POST", json: {}}); b.replaceChildren(); await refreshHealth(); toast(d.message); route(); } catch (e) { b.append(h("div", null, e.message)); } }}, "Télécharger à nouveau")));
+}
+async function doRefresh(manual) {
+  if (LIVE.busy || !LIVE.can) return;
+  LIVE.busy = true;
+  try {
+    const r = await api("/api/refresh", {method: "POST"});
+    LIVE.last = r; statusLine(); banner(r);
+    const ae = document.activeElement, idle = !document.getElementById("hlbar") && !document.querySelector("dialog[open]") && !(ae && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName));
+    if ((r.changed || r.statusChanged) && !r.skipped && (manual || idle)) await route(true);
+  } catch (e) { $("#status").textContent = STATUS_BASE.split(" · ")[0] + " · actualisation impossible : " + e.message; }
+  finally { LIVE.busy = false; }
+}
+
+// ------------------------------------------------------------------ routage
+const ROUTES = {
+  home, chain, errors, configs, graph,
+  sel: (out, rest, q) => { const i = rest.indexOf("/"); return selector(out, i < 0 ? rest : rest.slice(0, i), i < 0 ? "" : rest.slice(i + 1), q); },
+};
+const LEGACY = {resources: () => "#/sel", resource: k => "#/sel/card/" + k, rules: () => "#/sel/rules"};
+async function route(keep) {
+  const id = ++VIEW_ID, [path, q] = (location.hash.slice(2) || "home").split("?"), [name, ...rest] = path.split("/");
+  if (LEGACY[name]) { location.replace(LEGACY[name](rest.join("/"))); return; }
+  try { await refreshHealth(); } catch (e) {}
+  const hb = document.getElementById("hlbar"); if (hb && !keep) hb.remove();
+  clearTimeout(GRAPH_POLL);
+  const view = $("#view"); if (!keep) view.replaceChildren(h("p", {class: "muted"}, "Chargement…"));
+  document.querySelectorAll("nav a").forEach(a => { if (a.dataset.r === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  const out = h("div");
+  try {
+    if (!ROUTES[name]) throw new Error("Page inconnue : " + name);
+    await ROUTES[name](out, decodeURIComponent(rest.join("/")), q);
+  } catch (e) { out.replaceChildren(h("h2", null, "Erreur"), h("div", {class: "msg err"}, e.message), link("#/home", "Retour à l’accueil")); }
+  if (id === VIEW_ID) { const y = window.scrollY; view.replaceChildren(out); window.scrollTo(0, keep ? y : 0); }
+}
+window.addEventListener("hashchange", () => route());
+(async () => { try { await refreshHealth(); } catch (e) { $("#status").textContent = "Service injoignable"; } route(); })();
+</script>
+</body>
+</html>

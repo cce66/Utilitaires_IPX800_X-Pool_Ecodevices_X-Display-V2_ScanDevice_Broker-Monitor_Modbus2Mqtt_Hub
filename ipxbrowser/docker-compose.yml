@@ -1,0 +1,30 @@
+# Lancement : docker compose up -d --build   (configuration dans le fichier .env, voir .env.example)
+services:
+  ipxbrowser:
+    build:
+      context: .
+    image: ipxbrowser:0.15.1
+    container_name: ipxbrowser
+    restart: unless-stopped
+    ports:
+      - "${IPXBROWSER_HOST_PORT:-8086}:8081"
+    environment:
+      SERVICE_HOST: "0.0.0.0"
+      SERVICE_PORT: "8081"
+      IPXBROWSER_DATA_DIR: "/app/data"
+      IPX_ADDR: "${IPX_ADDR:-}"
+      IPX_API_KEY: "${IPX_API_KEY:-}"
+      IPXBROWSER_ACCESS_KEY: "${IPXBROWSER_ACCESS_KEY:-}"
+      IPXBROWSER_ALLOW_RAW: "${IPXBROWSER_ALLOW_RAW:-0}"
+      IPXBROWSER_REFRESH_MIN_INTERVAL: "${IPXBROWSER_REFRESH_MIN_INTERVAL:-1.5}"
+      IPXBROWSER_ALLOW_WRITE: "${IPXBROWSER_ALLOW_WRITE:-0}"
+      LOG_LEVEL: "${LOG_LEVEL:-INFO}"
+      TZ: "${TZ:-Europe/Paris}"
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8081/api/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

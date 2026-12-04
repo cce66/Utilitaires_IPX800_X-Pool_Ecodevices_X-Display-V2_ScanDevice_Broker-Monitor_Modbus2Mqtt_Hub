@@ -1,0 +1,3095 @@
+{
+ "meta": {
+  "source": "IpxBrowser 5.6.2.xlsm",
+  "sheet": "mapping",
+  "ipxBrowserVersion": "5.6.2",
+  "generatedAt": "2026-10-23T08:41Z",
+  "description": "Plan d'adressage : un identifiant API = (type << 16) | référence. Chaque ligne décrit un type (octet de poids fort)."
+ },
+ "categories": {
+  "V": "variable",
+  "R": "ressource",
+  "G": "API générique",
+  "Cn": "élément d'interconnexion (connecteur, scène, règle)",
+  "D": "driver",
+  "unit": "unité analogique",
+  "Ihm": "dashboard ou liveview"
+ },
+ "types": [
+  {
+   "type": 1,
+   "hex": "1",
+   "firstId": 65536,
+   "displayName": "IO",
+   "category": "V",
+   "collection": {
+    "typeId": 1,
+    "apiPath": "core",
+    "apiName": "io"
+   },
+   "element": {
+    "typeId": 1,
+    "name": "IO",
+    "capacity": 3072,
+    "lastId": 68607
+   },
+   "defined": true
+  },
+  {
+   "type": 2,
+   "hex": "2",
+   "firstId": 131072,
+   "defined": false
+  },
+  {
+   "type": 3,
+   "hex": "3",
+   "firstId": 196608,
+   "displayName": "Analog 8",
+   "category": "V",
+   "collection": {
+    "typeId": 3,
+    "apiPath": "core/ana",
+    "apiName": "ana8"
+   },
+   "element": {
+    "typeId": 3,
+    "name": "Analog 8",
+    "capacity": 1024,
+    "lastId": 197631
+   },
+   "defined": true
+  },
+  {
+   "type": 4,
+   "hex": "4",
+   "firstId": 262144,
+   "displayName": "Analog 16",
+   "category": "V",
+   "collection": {
+    "typeId": 4,
+    "apiPath": "core/ana",
+    "apiName": "ana16"
+   },
+   "element": {
+    "typeId": 4,
+    "name": "Analog 16",
+    "capacity": 1024,
+    "lastId": 263167
+   },
+   "defined": true
+  },
+  {
+   "type": 5,
+   "hex": "5",
+   "firstId": 327680,
+   "displayName": "Analog 32",
+   "category": "V",
+   "collection": {
+    "typeId": 5,
+    "apiPath": "core/ana",
+    "apiName": "ana32"
+   },
+   "element": {
+    "typeId": 5,
+    "name": "Analog 32",
+    "capacity": 512,
+    "lastId": 328191
+   },
+   "defined": true
+  },
+  {
+   "type": 6,
+   "hex": "6",
+   "firstId": 393216,
+   "displayName": "unit",
+   "category": "unit",
+   "collection": {
+    "typeId": 6,
+    "apiPath": "core/ana",
+    "apiName": "unit"
+   },
+   "element": {
+    "typeId": 6,
+    "name": "unit",
+    "capacity": 32,
+    "lastId": 393247
+   },
+   "defined": true
+  },
+  {
+   "type": 7,
+   "hex": "7",
+   "firstId": 458752,
+   "defined": false
+  },
+  {
+   "type": 8,
+   "hex": "8",
+   "firstId": 524288,
+   "displayName": "String 32",
+   "category": "V",
+   "collection": {
+    "typeId": 8,
+    "apiPath": "core/str",
+    "apiName": "str32"
+   },
+   "element": {
+    "typeId": 8,
+    "name": "String 32",
+    "capacity": 512,
+    "lastId": 524799
+   },
+   "defined": true
+  },
+  {
+   "type": 9,
+   "hex": "9",
+   "firstId": 589824,
+   "displayName": "String 64",
+   "category": "V",
+   "collection": {
+    "typeId": 9,
+    "apiPath": "core/str",
+    "apiName": "str64"
+   },
+   "element": {
+    "typeId": 9,
+    "name": "String 64",
+    "capacity": 512,
+    "lastId": 590335
+   },
+   "defined": true
+  },
+  {
+   "type": 10,
+   "hex": "A",
+   "firstId": 655360,
+   "displayName": "String 128",
+   "category": "V",
+   "collection": {
+    "typeId": 10,
+    "apiPath": "core/str",
+    "apiName": "str128"
+   },
+   "element": {
+    "typeId": 10,
+    "name": "String 128",
+    "capacity": 256,
+    "lastId": 655615
+   },
+   "defined": true
+  },
+  {
+   "type": 11,
+   "hex": "B",
+   "firstId": 720896,
+   "displayName": "String 256",
+   "category": "V",
+   "collection": {
+    "typeId": 11,
+    "apiPath": "core/str",
+    "apiName": "str256"
+   },
+   "element": {
+    "typeId": 11,
+    "name": "String 256",
+    "capacity": 512,
+    "lastId": 721407
+   },
+   "defined": true
+  },
+  {
+   "type": 12,
+   "hex": "C",
+   "firstId": 786432,
+   "displayName": "String 512",
+   "category": "V",
+   "collection": {
+    "typeId": 12,
+    "apiPath": "core/str",
+    "apiName": "str512"
+   },
+   "element": {
+    "typeId": 12,
+    "name": "String 512",
+    "capacity": 1024,
+    "lastId": 787455
+   },
+   "defined": true
+  },
+  {
+   "type": 13,
+   "hex": "D",
+   "firstId": 851968,
+   "defined": false
+  },
+  {
+   "type": 14,
+   "hex": "E",
+   "firstId": 917504,
+   "defined": false
+  },
+  {
+   "type": 15,
+   "hex": "F",
+   "firstId": 983040,
+   "defined": false
+  },
+  {
+   "type": 16,
+   "hex": "10",
+   "firstId": 1048576,
+   "displayName": "Function",
+   "category": "R",
+   "collection": {
+    "typeId": 16,
+    "apiPath": "object",
+    "apiName": "function"
+   },
+   "element": {
+    "typeId": 16,
+    "name": "Function",
+    "capacity": 64,
+    "lastId": 1048639
+   },
+   "defined": true
+  },
+  {
+   "type": 17,
+   "hex": "11",
+   "firstId": 1114112,
+   "displayName": "Push",
+   "category": "R",
+   "collection": {
+    "typeId": 17,
+    "apiPath": "object",
+    "apiName": "push"
+   },
+   "element": {
+    "typeId": 17,
+    "name": "Push",
+    "capacity": 128,
+    "lastId": 1114239
+   },
+   "defined": true
+  },
+  {
+   "type": 18,
+   "hex": "12",
+   "firstId": 1179648,
+   "displayName": "Mail",
+   "category": "R",
+   "collection": {
+    "typeId": 18,
+    "apiPath": "object",
+    "apiName": "mail"
+   },
+   "element": {
+    "typeId": 18,
+    "name": "Mail",
+    "capacity": 96,
+    "lastId": 1179743
+   },
+   "defined": true
+  },
+  {
+   "type": 19,
+   "hex": "13",
+   "firstId": 1245184,
+   "displayName": "Counter",
+   "category": "R",
+   "collection": {
+    "typeId": 19,
+    "apiPath": "object",
+    "apiName": "counter"
+   },
+   "element": {
+    "typeId": 19,
+    "name": "Counter",
+    "capacity": 64,
+    "lastId": 1245247
+   },
+   "defined": true
+  },
+  {
+   "type": 20,
+   "hex": "14",
+   "firstId": 1310720,
+   "displayName": "timer",
+   "category": "G",
+   "collection": {
+    "typeId": 20,
+    "apiPath": "object",
+    "apiName": "timer",
+    "func": "func"
+   },
+   "element": {
+    "name": "timer",
+    "capacity": 128,
+    "lastId": 1310847
+   },
+   "defined": true
+  },
+  {
+   "type": 21,
+   "hex": "15",
+   "firstId": 1376256,
+   "displayName": "Comparator",
+   "category": "R",
+   "collection": {
+    "typeId": 21,
+    "apiPath": "object",
+    "apiName": "comparator"
+   },
+   "element": {
+    "typeId": 21,
+    "name": "Comparator",
+    "capacity": 64,
+    "lastId": 1376319
+   },
+   "defined": true
+  },
+  {
+   "type": 22,
+   "hex": "16",
+   "firstId": 1441792,
+   "displayName": "mqtt",
+   "category": "G",
+   "collection": {
+    "typeId": 22,
+    "apiPath": "object",
+    "apiName": "mqtt",
+    "func": "func"
+   },
+   "element": {
+    "name": "mqtt",
+    "capacity": 64,
+    "lastId": 1441855
+   },
+   "defined": true
+  },
+  {
+   "type": 23,
+   "hex": "17",
+   "firstId": 1507328,
+   "displayName": "Calendar",
+   "category": "R",
+   "collection": {
+    "typeId": 23,
+    "apiPath": "object",
+    "apiName": "calendar"
+   },
+   "element": {
+    "typeId": 23,
+    "name": "Calendar",
+    "capacity": 70,
+    "lastId": 1507397
+   },
+   "defined": true
+  },
+  {
+   "type": 24,
+   "hex": "18",
+   "firstId": 1572864,
+   "displayName": "Preset",
+   "category": "R",
+   "collection": {
+    "typeId": 24,
+    "apiPath": "object",
+    "apiName": "preset"
+   },
+   "element": {
+    "typeId": 24,
+    "name": "Preset",
+    "capacity": 128,
+    "lastId": 1572991
+   },
+   "defined": true
+  },
+  {
+   "type": 25,
+   "hex": "19",
+   "firstId": 1638400,
+   "displayName": "Thermostat",
+   "category": "R",
+   "collection": {
+    "typeId": 25,
+    "apiPath": "object",
+    "apiName": "thermostat"
+   },
+   "element": {
+    "typeId": 25,
+    "name": "Thermostat",
+    "capacity": 16,
+    "lastId": 1638415
+   },
+   "defined": true
+  },
+  {
+   "type": 26,
+   "hex": "1A",
+   "firstId": 1703936,
+   "displayName": "switch",
+   "category": "G",
+   "collection": {
+    "typeId": 26,
+    "apiPath": "object",
+    "apiName": "switch",
+    "func": "func"
+   },
+   "element": {
+    "name": "switch",
+    "capacity": 128,
+    "lastId": 1704063
+   },
+   "defined": true
+  },
+  {
+   "type": 27,
+   "hex": "1B",
+   "firstId": 1769472,
+   "displayName": "Fader",
+   "category": "R",
+   "collection": {
+    "typeId": 27,
+    "apiPath": "object",
+    "apiName": "fader"
+   },
+   "element": {
+    "typeId": 27,
+    "name": "Fader",
+    "capacity": 64,
+    "lastId": 1769535
+   },
+   "defined": true
+  },
+  {
+   "type": 28,
+   "hex": "1C",
+   "firstId": 1835008,
+   "displayName": "Ping watchdog",
+   "category": "R",
+   "collection": {
+    "typeId": 28,
+    "apiPath": "object",
+    "apiName": "pingwd"
+   },
+   "element": {
+    "typeId": 28,
+    "name": "Ping watchdog",
+    "capacity": 32,
+    "lastId": 1835039
+   },
+   "defined": true
+  },
+  {
+   "type": 29,
+   "hex": "1D",
+   "firstId": 1900544,
+   "displayName": "planning",
+   "category": "G",
+   "collection": {
+    "typeId": 29,
+    "apiPath": "object",
+    "apiName": "planning",
+    "func": "func"
+   },
+   "element": {
+    "name": "planning",
+    "capacity": 50,
+    "lastId": 1900593
+   },
+   "defined": true
+  },
+  {
+   "type": 30,
+   "hex": "1E",
+   "firstId": 1966080,
+   "displayName": "Parser JSON",
+   "category": "R",
+   "collection": {
+    "typeId": 30,
+    "apiPath": "object",
+    "apiName": "parserjson"
+   },
+   "element": {
+    "typeId": 30,
+    "name": "Parser JSON",
+    "capacity": 64,
+    "lastId": 1966143
+   },
+   "defined": true
+  },
+  {
+   "type": 31,
+   "hex": "1F",
+   "firstId": 2031616,
+   "displayName": "IPX800 v4",
+   "category": "R",
+   "collection": {
+    "typeId": 31,
+    "apiPath": "plugin",
+    "apiName": "ipx800v4"
+   },
+   "element": {
+    "typeId": 31,
+    "name": "IPX800 v4",
+    "capacity": 4,
+    "lastId": 2031619
+   },
+   "defined": true
+  },
+  {
+   "type": 32,
+   "hex": "20",
+   "firstId": 2097152,
+   "displayName": "Modbus write",
+   "category": "R",
+   "collection": {
+    "typeId": 112,
+    "apiPath": "object",
+    "apiName": "modbus",
+    "func": "write"
+   },
+   "element": {
+    "typeId": 32,
+    "name": "Modbus write",
+    "capacity": 96,
+    "lastId": 2097247
+   },
+   "defined": true
+  },
+  {
+   "type": 33,
+   "hex": "21",
+   "firstId": 2162688,
+   "displayName": "Planning TOR",
+   "category": "R",
+   "collection": {
+    "typeId": 29,
+    "apiPath": "object",
+    "apiName": "planning",
+    "func": "tor"
+   },
+   "element": {
+    "typeId": 33,
+    "name": "Planning TOR",
+    "capacity": 50,
+    "lastId": 2162737
+   },
+   "defined": true
+  },
+  {
+   "type": 34,
+   "hex": "22",
+   "firstId": 2228224,
+   "displayName": "Planning ana",
+   "category": "R",
+   "collection": {
+    "typeId": 29,
+    "apiPath": "object",
+    "apiName": "planning",
+    "func": "analog"
+   },
+   "element": {
+    "typeId": 34,
+    "name": "Planning ana",
+    "capacity": 50,
+    "lastId": 2228273
+   },
+   "defined": true
+  },
+  {
+   "type": 35,
+   "hex": "23",
+   "firstId": 2293760,
+   "displayName": "Rs latch",
+   "category": "R",
+   "collection": {
+    "typeId": 26,
+    "apiPath": "object",
+    "apiName": "switch",
+    "func": "rs latch"
+   },
+   "element": {
+    "typeId": 35,
+    "name": "Rs latch",
+    "capacity": 128,
+    "lastId": 2293887
+   },
+   "defined": true
+  },
+  {
+   "type": 36,
+   "hex": "24",
+   "firstId": 2359296,
+   "displayName": "x-pool relay state",
+   "category": "D",
+   "collection": {
+    "typeId": 80,
+    "apiPath": "xdevice",
+    "apiName": "xpool"
+   },
+   "element": {
+    "typeId": 80,
+    "name": "x-pool",
+    "capacity": 4,
+    "lastId": 2359299
+   },
+   "defined": true
+  },
+  {
+   "type": 37,
+   "hex": "25",
+   "firstId": 2424832,
+   "displayName": "x-pool input",
+   "category": "D",
+   "collection": {
+    "typeId": 80,
+    "apiPath": "xdevice",
+    "apiName": "xpool"
+   },
+   "element": {
+    "typeId": 80,
+    "name": "x-pool",
+    "capacity": 2,
+    "lastId": 2424833
+   },
+   "defined": true
+  },
+  {
+   "type": 38,
+   "hex": "26",
+   "firstId": 2490368,
+   "displayName": "x-pool probe",
+   "category": "D",
+   "collection": {
+    "typeId": 80,
+    "apiPath": "xdevice",
+    "apiName": "xpool"
+   },
+   "element": {
+    "typeId": 80,
+    "name": "x-pool",
+    "capacity": 2,
+    "lastId": 2490369
+   },
+   "defined": true
+  },
+  {
+   "type": 39,
+   "hex": "27",
+   "firstId": 2555904,
+   "displayName": "x-pool notif",
+   "category": "D",
+   "collection": {
+    "typeId": 80,
+    "apiPath": "xdevice",
+    "apiName": "xpool"
+   },
+   "element": {
+    "typeId": 80,
+    "name": "x-pool",
+    "capacity": 2,
+    "lastId": 2555905
+   },
+   "defined": true
+  },
+  {
+   "type": 40,
+   "hex": "28",
+   "firstId": 2621440,
+   "displayName": "x-pool relay cmd",
+   "category": "D",
+   "collection": {
+    "typeId": 80,
+    "apiPath": "xdevice",
+    "apiName": "xpool"
+   },
+   "element": {
+    "typeId": 80,
+    "name": "x-pool",
+    "capacity": 4,
+    "lastId": 2621443
+   },
+   "defined": true
+  },
+  {
+   "type": 41,
+   "hex": "29",
+   "firstId": 2686976,
+   "displayName": "ipx-opto frequency",
+   "category": "D",
+   "collection": {
+    "typeId": 144,
+    "apiPath": "system",
+    "apiName": "ipx"
+   },
+   "element": {
+    "typeId": 144,
+    "name": "ipx800",
+    "capacity": 4,
+    "lastId": 2686979
+   },
+   "defined": true
+  },
+  {
+   "type": 42,
+   "hex": "2A",
+   "firstId": 2752512,
+   "defined": false
+  },
+  {
+   "type": 43,
+   "hex": "2B",
+   "firstId": 2818048,
+   "defined": false
+  },
+  {
+   "type": 44,
+   "hex": "2C",
+   "firstId": 2883584,
+   "defined": false
+  },
+  {
+   "type": 45,
+   "hex": "2D",
+   "firstId": 2949120,
+   "defined": false
+  },
+  {
+   "type": 46,
+   "hex": "2E",
+   "firstId": 3014656,
+   "defined": false
+  },
+  {
+   "type": 47,
+   "hex": "2F",
+   "firstId": 3080192,
+   "defined": false
+  },
+  {
+   "type": 48,
+   "hex": "30",
+   "firstId": 3145728,
+   "displayName": "Access Control",
+   "category": "R",
+   "collection": {
+    "typeId": 48,
+    "apiPath": "object",
+    "apiName": "access_control"
+   },
+   "element": {
+    "typeId": 48,
+    "name": "Access Control",
+    "capacity": 32,
+    "lastId": 3145759
+   },
+   "defined": true
+  },
+  {
+   "type": 49,
+   "hex": "31",
+   "firstId": 3211264,
+   "displayName": "Ecodevice3",
+   "category": "R",
+   "collection": {
+    "typeId": 49,
+    "apiPath": "plugin",
+    "apiName": "ecodevice3"
+   },
+   "element": {
+    "typeId": 49,
+    "name": "Ecodevice3"
+   },
+   "defined": true,
+   "observed": "plugin/ecodevice3 relevé le 2026-11-19 (firmware 5.7.2)"
+  },
+  {
+   "type": 50,
+   "hex": "32",
+   "firstId": 3276800,
+   "defined": false
+  },
+  {
+   "type": 51,
+   "hex": "33",
+   "firstId": 3342336,
+   "defined": false
+  },
+  {
+   "type": 52,
+   "hex": "34",
+   "firstId": 3407872,
+   "defined": false
+  },
+  {
+   "type": 53,
+   "hex": "35",
+   "firstId": 3473408,
+   "defined": false
+  },
+  {
+   "type": 54,
+   "hex": "36",
+   "firstId": 3538944,
+   "defined": false
+  },
+  {
+   "type": 55,
+   "hex": "37",
+   "firstId": 3604480,
+   "defined": false
+  },
+  {
+   "type": 56,
+   "hex": "38",
+   "firstId": 3670016,
+   "defined": false
+  },
+  {
+   "type": 57,
+   "hex": "39",
+   "firstId": 3735552,
+   "defined": false
+  },
+  {
+   "type": 58,
+   "hex": "3A",
+   "firstId": 3801088,
+   "defined": false
+  },
+  {
+   "type": 59,
+   "hex": "3B",
+   "firstId": 3866624,
+   "defined": false
+  },
+  {
+   "type": 60,
+   "hex": "3C",
+   "firstId": 3932160,
+   "defined": false
+  },
+  {
+   "type": 61,
+   "hex": "3D",
+   "firstId": 3997696,
+   "defined": false
+  },
+  {
+   "type": 62,
+   "hex": "3E",
+   "firstId": 4063232,
+   "defined": false
+  },
+  {
+   "type": 63,
+   "hex": "3F",
+   "firstId": 4128768,
+   "defined": false
+  },
+  {
+   "type": 64,
+   "hex": "40",
+   "firstId": 4194304,
+   "displayName": "ebx",
+   "defined": true
+  },
+  {
+   "type": 65,
+   "hex": "41",
+   "firstId": 4259840,
+   "displayName": "X-8R",
+   "category": "R",
+   "collection": {
+    "typeId": 65,
+    "apiPath": "ebx",
+    "apiName": "x8r"
+   },
+   "element": {
+    "typeId": 65,
+    "name": "X-8R",
+    "capacity": 10,
+    "lastId": 4259849
+   },
+   "defined": true
+  },
+  {
+   "type": 66,
+   "hex": "42",
+   "firstId": 4325376,
+   "displayName": "X-24D",
+   "category": "R",
+   "collection": {
+    "typeId": 66,
+    "apiPath": "ebx",
+    "apiName": "x24d"
+   },
+   "element": {
+    "typeId": 66,
+    "name": "X-24D",
+    "capacity": 4,
+    "lastId": 4325379
+   },
+   "defined": true
+  },
+  {
+   "type": 67,
+   "hex": "43",
+   "firstId": 4390912,
+   "displayName": "X-8D",
+   "category": "R",
+   "collection": {
+    "typeId": 67,
+    "apiPath": "ebx",
+    "apiName": "x8d"
+   },
+   "element": {
+    "typeId": 67,
+    "name": "X-8D",
+    "capacity": 6,
+    "lastId": 4390917
+   },
+   "defined": true
+  },
+  {
+   "type": 68,
+   "hex": "44",
+   "firstId": 4456448,
+   "displayName": "X-4VR",
+   "category": "R",
+   "collection": {
+    "typeId": 68,
+    "apiPath": "ebx",
+    "apiName": "x4vr"
+   },
+   "element": {
+    "typeId": 68,
+    "name": "X-4VR",
+    "capacity": 8,
+    "lastId": 4456455
+   },
+   "defined": true
+  },
+  {
+   "type": 69,
+   "hex": "45",
+   "firstId": 4521984,
+   "displayName": "X-THL",
+   "category": "R",
+   "collection": {
+    "typeId": 69,
+    "apiPath": "ebx",
+    "apiName": "xthl"
+   },
+   "element": {
+    "typeId": 69,
+    "name": "X-THL",
+    "capacity": 16,
+    "lastId": 4521999
+   },
+   "defined": true
+  },
+  {
+   "type": 70,
+   "hex": "46",
+   "firstId": 4587520,
+   "displayName": "X-DMX",
+   "category": "R",
+   "collection": {
+    "typeId": 70,
+    "apiPath": "ext",
+    "apiName": "xdmx"
+   },
+   "element": {
+    "typeId": 70,
+    "name": "X-DMX",
+    "capacity": 64,
+    "lastId": 4587583
+   },
+   "defined": true
+  },
+  {
+   "type": 71,
+   "hex": "47",
+   "firstId": 4653056,
+   "displayName": "X-PWM",
+   "category": "R",
+   "collection": {
+    "typeId": 71,
+    "apiPath": "ebx",
+    "apiName": "xpwm"
+   },
+   "element": {
+    "typeId": 71,
+    "name": "X-PWM",
+    "capacity": 2,
+    "lastId": 4653057
+   },
+   "defined": true
+  },
+  {
+   "type": 72,
+   "hex": "48",
+   "firstId": 4718592,
+   "displayName": "X-010V",
+   "category": "R",
+   "collection": {
+    "typeId": 72,
+    "apiPath": "ebx",
+    "apiName": "x010v"
+   },
+   "element": {
+    "typeId": 72,
+    "name": "X-010V",
+    "capacity": 4,
+    "lastId": 4718595
+   },
+   "defined": true
+  },
+  {
+   "type": 73,
+   "hex": "49",
+   "firstId": 4784128,
+   "displayName": "X-4FP",
+   "category": "R",
+   "collection": {
+    "typeId": 73,
+    "apiPath": "ebx",
+    "apiName": "x4fp"
+   },
+   "element": {
+    "typeId": 73,
+    "name": "X-4FP",
+    "capacity": 4,
+    "lastId": 4784131
+   },
+   "defined": true
+  },
+  {
+   "type": 74,
+   "hex": "4A",
+   "firstId": 4849664,
+   "displayName": "X-Dimmer",
+   "category": "R",
+   "collection": {
+    "typeId": 74,
+    "apiPath": "ebx",
+    "apiName": "xdimmer"
+   },
+   "element": {
+    "typeId": 74,
+    "name": "X-Dimmer",
+    "capacity": 12,
+    "lastId": 4849675
+   },
+   "defined": true
+  },
+  {
+   "type": 75,
+   "hex": "4B",
+   "firstId": 4915200,
+   "displayName": "X-Display",
+   "category": "R",
+   "collection": {
+    "typeId": 75,
+    "apiPath": "ebx",
+    "apiName": "xdisplay"
+   },
+   "element": {
+    "typeId": 75,
+    "name": "X-Display",
+    "capacity": 16,
+    "lastId": 4915215
+   },
+   "defined": true
+  },
+  {
+   "type": 76,
+   "hex": "4C",
+   "firstId": 4980736,
+   "displayName": "x-400",
+   "category": "G",
+   "collection": {
+    "typeId": 76,
+    "apiPath": "ebx",
+    "apiName": "x400",
+    "func": "func"
+   },
+   "element": {
+    "capacity": 4,
+    "lastId": 4980739
+   },
+   "defined": true
+  },
+  {
+   "type": 77,
+   "hex": "4D",
+   "firstId": 5046272,
+   "displayName": "X-200 Ph",
+   "category": "R",
+   "collection": {
+    "typeId": 77,
+    "apiPath": "ebx",
+    "apiName": "x200"
+   },
+   "element": {
+    "typeId": 77,
+    "name": "X-200 Ph",
+    "capacity": 2,
+    "lastId": 5046273
+   },
+   "defined": true
+  },
+  {
+   "type": 78,
+   "hex": "4E",
+   "firstId": 5111808,
+   "displayName": "X-Dali",
+   "collection": {
+    "typeId": 78,
+    "apiPath": "ebx",
+    "apiName": "xdali"
+   },
+   "element": {
+    "typeId": 78,
+    "name": "X-Dali"
+   },
+   "defined": true
+  },
+  {
+   "type": 79,
+   "hex": "4F",
+   "firstId": 5177344,
+   "displayName": "X-Dali Ballast",
+   "collection": {
+    "typeId": 79,
+    "apiPath": "ebx",
+    "apiName": "ballast"
+   },
+   "element": {
+    "typeId": 79,
+    "name": "X-Dali Ballast"
+   },
+   "defined": true
+  },
+  {
+   "type": 80,
+   "hex": "50",
+   "firstId": 5242880,
+   "displayName": "X-Pool",
+   "category": "R",
+   "collection": {
+    "typeId": 80,
+    "apiPath": "xdevice",
+    "apiName": "xpool"
+   },
+   "element": {
+    "typeId": 80,
+    "name": "X-Pool",
+    "capacity": 2,
+    "lastId": 5242881
+   },
+   "defined": true
+  },
+  {
+   "type": 81,
+   "hex": "51",
+   "firstId": 5308416,
+   "displayName": "Switch-EBX",
+   "category": "R",
+   "collection": {
+    "typeId": 81,
+    "apiPath": "ebx",
+    "apiName": "switchebx"
+   },
+   "element": {
+    "typeId": 81,
+    "name": "Switch-EBX",
+    "capacity": 4,
+    "lastId": 5308419
+   },
+   "defined": true
+  },
+  {
+   "type": 82,
+   "hex": "52",
+   "firstId": 5373952,
+   "displayName": "X-GSM",
+   "category": "R",
+   "collection": {
+    "typeId": 82,
+    "apiPath": "ext",
+    "apiName": "xgsm"
+   },
+   "element": {
+    "typeId": 82,
+    "name": "X-GSM",
+    "capacity": 1,
+    "lastId": 5373952
+   },
+   "defined": true
+  },
+  {
+   "type": 83,
+   "hex": "53",
+   "firstId": 5439488,
+   "displayName": "X-GSM-Parsing",
+   "category": "R",
+   "collection": {
+    "typeId": 83,
+    "apiPath": "ext",
+    "apiName": "parsing"
+   },
+   "element": {
+    "typeId": 83,
+    "name": "X-GSM-Parsing"
+   },
+   "defined": true
+  },
+  {
+   "type": 84,
+   "hex": "54",
+   "firstId": 5505024,
+   "displayName": "X-GSM-Sending",
+   "category": "R",
+   "collection": {
+    "typeId": 84,
+    "apiPath": "ext",
+    "apiName": "sending"
+   },
+   "element": {
+    "typeId": 84,
+    "name": "X-GSM-Sending"
+   },
+   "defined": true
+  },
+  {
+   "type": 85,
+   "hex": "55",
+   "firstId": 5570560,
+   "displayName": "Wiegand",
+   "category": "R",
+   "collection": {
+    "typeId": 85,
+    "apiPath": "ext",
+    "apiName": "wiegand"
+   },
+   "element": {
+    "typeId": 85,
+    "name": "Wiegand",
+    "capacity": 20,
+    "lastId": 5570579
+   },
+   "defined": true
+  },
+  {
+   "type": 86,
+   "hex": "56",
+   "firstId": 5636096,
+   "defined": false
+  },
+  {
+   "type": 87,
+   "hex": "57",
+   "firstId": 5701632,
+   "defined": false
+  },
+  {
+   "type": 88,
+   "hex": "58",
+   "firstId": 5767168,
+   "defined": false
+  },
+  {
+   "type": 89,
+   "hex": "59",
+   "firstId": 5832704,
+   "defined": false
+  },
+  {
+   "type": 90,
+   "hex": "5A",
+   "firstId": 5898240,
+   "defined": false
+  },
+  {
+   "type": 91,
+   "hex": "5B",
+   "firstId": 5963776,
+   "defined": false
+  },
+  {
+   "type": 92,
+   "hex": "5C",
+   "firstId": 6029312,
+   "defined": false
+  },
+  {
+   "type": 93,
+   "hex": "5D",
+   "firstId": 6094848,
+   "defined": false
+  },
+  {
+   "type": 94,
+   "hex": "5E",
+   "firstId": 6160384,
+   "defined": false
+  },
+  {
+   "type": 95,
+   "hex": "5F",
+   "firstId": 6225920,
+   "defined": false
+  },
+  {
+   "type": 96,
+   "hex": "60",
+   "firstId": 6291456,
+   "displayName": "Enocean",
+   "category": "R",
+   "collection": {
+    "typeId": 96,
+    "apiPath": "ext",
+    "apiName": "eno/eep"
+   },
+   "element": {
+    "typeId": 96,
+    "name": "Enocean",
+    "capacity": 244,
+    "lastId": 6291699
+   },
+   "defined": true
+  },
+  {
+   "type": 97,
+   "hex": "61",
+   "firstId": 6356992,
+   "displayName": "Enocean f6",
+   "category": "R",
+   "collection": {
+    "typeId": 97,
+    "apiPath": "ext",
+    "apiName": "eno/eep"
+   },
+   "element": {
+    "typeId": 97,
+    "name": "Enocean f6"
+   },
+   "defined": true
+  },
+  {
+   "type": 98,
+   "hex": "62",
+   "firstId": 6422528,
+   "displayName": "Enocean d201",
+   "category": "R",
+   "collection": {
+    "typeId": 98,
+    "apiPath": "ext",
+    "apiName": "eno/eep"
+   },
+   "element": {
+    "typeId": 98,
+    "name": "Enocean d201"
+   },
+   "defined": true
+  },
+  {
+   "type": 99,
+   "hex": "63",
+   "firstId": 6488064,
+   "displayName": "Enocean d2",
+   "category": "R",
+   "collection": {
+    "typeId": 99,
+    "apiPath": "ext",
+    "apiName": "eno/eep"
+   },
+   "element": {
+    "typeId": 99,
+    "name": "Enocean d2"
+   },
+   "defined": true
+  },
+  {
+   "type": 100,
+   "hex": "64",
+   "firstId": 6553600,
+   "displayName": "Enocean d5",
+   "category": "R",
+   "collection": {
+    "typeId": 100,
+    "apiPath": "ext",
+    "apiName": "eno/eep"
+   },
+   "element": {
+    "typeId": 100,
+    "name": "Enocean d5"
+   },
+   "defined": true
+  },
+  {
+   "type": 101,
+   "hex": "65",
+   "firstId": 6619136,
+   "defined": false
+  },
+  {
+   "type": 102,
+   "hex": "66",
+   "firstId": 6684672,
+   "displayName": "Enocean a5",
+   "category": "R",
+   "collection": {
+    "typeId": 102,
+    "apiPath": "ext",
+    "apiName": "eno/eep"
+   },
+   "element": {
+    "typeId": 102,
+    "name": "Enocean a5"
+   },
+   "defined": true
+  },
+  {
+   "type": 103,
+   "hex": "67",
+   "firstId": 6750208,
+   "displayName": "Enocean d205",
+   "category": "R",
+   "collection": {
+    "typeId": 103,
+    "apiPath": "ext",
+    "apiName": "eno/eep"
+   },
+   "element": {
+    "typeId": 103,
+    "name": "Enocean d205"
+   },
+   "defined": true
+  },
+  {
+   "type": 104,
+   "hex": "68",
+   "firstId": 6815744,
+   "displayName": "Enocean d214",
+   "category": "R",
+   "collection": {
+    "typeId": 104,
+    "apiPath": "ext",
+    "apiName": "eno/eep"
+   },
+   "element": {
+    "typeId": 104,
+    "name": "Enocean d214"
+   },
+   "defined": true
+  },
+  {
+   "type": 105,
+   "hex": "69",
+   "firstId": 6881280,
+   "displayName": "Enocean a512",
+   "category": "R",
+   "collection": {
+    "typeId": 105,
+    "apiPath": "ext",
+    "apiName": "eno/eep"
+   },
+   "element": {
+    "typeId": 105,
+    "name": "Enocean a512"
+   },
+   "defined": true
+  },
+  {
+   "type": 106,
+   "hex": "6A",
+   "firstId": 6946816,
+   "displayName": "Enocean 520",
+   "category": "R",
+   "collection": {
+    "typeId": 106,
+    "apiPath": "ext",
+    "apiName": "eno/eep"
+   },
+   "element": {
+    "typeId": 106,
+    "name": "Enocean 520"
+   },
+   "defined": true
+  },
+  {
+   "type": 107,
+   "hex": "6B",
+   "firstId": 7012352,
+   "displayName": "Enocean d203",
+   "category": "R",
+   "collection": {
+    "typeId": 107,
+    "apiPath": "ext",
+    "apiName": "eno/eep"
+   },
+   "element": {
+    "typeId": 107,
+    "name": "Enocean d203"
+   },
+   "defined": true
+  },
+  {
+   "type": 108,
+   "hex": "6C",
+   "firstId": 7077888,
+   "defined": false
+  },
+  {
+   "type": 109,
+   "hex": "6D",
+   "firstId": 7143424,
+   "defined": false
+  },
+  {
+   "type": 110,
+   "hex": "6E",
+   "firstId": 7208960,
+   "defined": false
+  },
+  {
+   "type": 111,
+   "hex": "6F",
+   "firstId": 7274496,
+   "defined": false
+  },
+  {
+   "type": 112,
+   "hex": "70",
+   "firstId": 7340032,
+   "displayName": "modbus",
+   "category": "G",
+   "collection": {
+    "typeId": 112,
+    "apiPath": "object",
+    "apiName": "modbus",
+    "func": "func"
+   },
+   "element": {
+    "capacity": 96,
+    "lastId": 7340127
+   },
+   "defined": true
+  },
+  {
+   "type": 113,
+   "hex": "71",
+   "firstId": 7405568,
+   "displayName": "modbus setting",
+   "collection": {
+    "apiPath": "sytem",
+    "apiName": "modbus"
+   },
+   "defined": true
+  },
+  {
+   "type": 114,
+   "hex": "72",
+   "firstId": 7471104,
+   "defined": false
+  },
+  {
+   "type": 115,
+   "hex": "73",
+   "firstId": 7536640,
+   "defined": false
+  },
+  {
+   "type": 116,
+   "hex": "74",
+   "firstId": 7602176,
+   "defined": false
+  },
+  {
+   "type": 117,
+   "hex": "75",
+   "firstId": 7667712,
+   "defined": false
+  },
+  {
+   "type": 118,
+   "hex": "76",
+   "firstId": 7733248,
+   "defined": false
+  },
+  {
+   "type": 119,
+   "hex": "77",
+   "firstId": 7798784,
+   "defined": false
+  },
+  {
+   "type": 120,
+   "hex": "78",
+   "firstId": 7864320,
+   "defined": false
+  },
+  {
+   "type": 121,
+   "hex": "79",
+   "firstId": 7929856,
+   "defined": false
+  },
+  {
+   "type": 122,
+   "hex": "7A",
+   "firstId": 7995392,
+   "defined": false
+  },
+  {
+   "type": 123,
+   "hex": "7B",
+   "firstId": 8060928,
+   "defined": false
+  },
+  {
+   "type": 124,
+   "hex": "7C",
+   "firstId": 8126464,
+   "defined": false
+  },
+  {
+   "type": 125,
+   "hex": "7D",
+   "firstId": 8192000,
+   "defined": false
+  },
+  {
+   "type": 126,
+   "hex": "7E",
+   "firstId": 8257536,
+   "defined": false
+  },
+  {
+   "type": 127,
+   "hex": "7F",
+   "firstId": 8323072,
+   "defined": false
+  },
+  {
+   "type": 128,
+   "hex": "80",
+   "firstId": 8388608,
+   "displayName": "plugins",
+   "defined": true
+  },
+  {
+   "type": 129,
+   "hex": "81",
+   "firstId": 8454144,
+   "displayName": "Weather",
+   "category": "R",
+   "collection": {
+    "typeId": 129,
+    "apiPath": "plugin",
+    "apiName": "weather"
+   },
+   "element": {
+    "typeId": 129,
+    "name": "weather",
+    "capacity": 1,
+    "lastId": 8454144
+   },
+   "defined": true
+  },
+  {
+   "type": 130,
+   "hex": "82",
+   "firstId": 8519680,
+   "displayName": "HUE light",
+   "category": "R",
+   "collection": {
+    "typeId": 130,
+    "apiPath": "plugin",
+    "apiName": "hue/light"
+   },
+   "element": {
+    "typeId": 130,
+    "name": "hue light"
+   },
+   "defined": true
+  },
+  {
+   "type": 131,
+   "hex": "83",
+   "firstId": 8585216,
+   "displayName": "HUE light",
+   "category": "R",
+   "collection": {
+    "typeId": 131,
+    "apiPath": "plugin",
+    "apiName": "hue/light"
+   },
+   "element": {
+    "typeId": 131,
+    "name": "hue light",
+    "capacity": 32,
+    "lastId": 8585247
+   },
+   "defined": true
+  },
+  {
+   "type": 132,
+   "hex": "84",
+   "firstId": 8650752,
+   "displayName": "Player",
+   "category": "R",
+   "collection": {
+    "typeId": 132,
+    "apiPath": "plugin",
+    "apiName": "player"
+   },
+   "element": {
+    "typeId": 132,
+    "name": "player",
+    "capacity": 6,
+    "lastId": 8650757
+   },
+   "defined": true
+  },
+  {
+   "type": 133,
+   "hex": "85",
+   "firstId": 8716288,
+   "defined": false
+  },
+  {
+   "type": 134,
+   "hex": "86",
+   "firstId": 8781824,
+   "defined": false
+  },
+  {
+   "type": 135,
+   "hex": "87",
+   "firstId": 8847360,
+   "defined": false
+  },
+  {
+   "type": 136,
+   "hex": "88",
+   "firstId": 8912896,
+   "defined": false
+  },
+  {
+   "type": 137,
+   "hex": "89",
+   "firstId": 8978432,
+   "defined": false
+  },
+  {
+   "type": 138,
+   "hex": "8A",
+   "firstId": 9043968,
+   "defined": false
+  },
+  {
+   "type": 139,
+   "hex": "8B",
+   "firstId": 9109504,
+   "defined": false
+  },
+  {
+   "type": 140,
+   "hex": "8C",
+   "firstId": 9175040,
+   "defined": false
+  },
+  {
+   "type": 141,
+   "hex": "8D",
+   "firstId": 9240576,
+   "defined": false
+  },
+  {
+   "type": 142,
+   "hex": "8E",
+   "firstId": 9306112,
+   "defined": false
+  },
+  {
+   "type": 143,
+   "hex": "8F",
+   "firstId": 9371648,
+   "defined": false
+  },
+  {
+   "type": 144,
+   "hex": "90",
+   "firstId": 9437184,
+   "displayName": "IPX800",
+   "category": "R",
+   "collection": {
+    "typeId": 144,
+    "apiPath": "system",
+    "apiName": "ipx"
+   },
+   "element": {
+    "typeId": 144,
+    "name": "ipx800",
+    "capacity": 1,
+    "lastId": 9437184
+   },
+   "defined": true
+  },
+  {
+   "type": 145,
+   "hex": "91",
+   "firstId": 9502720,
+   "displayName": "system",
+   "defined": true
+  },
+  {
+   "type": 146,
+   "hex": "92",
+   "firstId": 9568256,
+   "displayName": "network",
+   "collection": {
+    "apiPath": "system",
+    "apiName": "network"
+   },
+   "defined": true
+  },
+  {
+   "type": 147,
+   "hex": "93",
+   "firstId": 9633792,
+   "displayName": "certificat",
+   "collection": {
+    "apiPath": "cert",
+    "apiName": "config"
+   },
+   "defined": true
+  },
+  {
+   "type": 148,
+   "hex": "94",
+   "firstId": 9699328,
+   "displayName": "security",
+   "collection": {
+    "apiPath": "system",
+    "apiName": "security"
+   },
+   "defined": true
+  },
+  {
+   "type": 149,
+   "hex": "95",
+   "firstId": 9764864,
+   "displayName": "time",
+   "collection": {
+    "apiPath": "system",
+    "apiName": "time"
+   },
+   "defined": true
+  },
+  {
+   "type": 150,
+   "hex": "96",
+   "firstId": 9830400,
+   "displayName": "authentification",
+   "defined": true
+  },
+  {
+   "type": 151,
+   "hex": "97",
+   "firstId": 9895936,
+   "displayName": "smtp",
+   "collection": {
+    "apiPath": "sytem",
+    "apiName": "smtp"
+   },
+   "defined": true
+  },
+  {
+   "type": 152,
+   "hex": "98",
+   "firstId": 9961472,
+   "displayName": "ddns",
+   "collection": {
+    "apiPath": "system",
+    "apiName": "ddns"
+   },
+   "defined": true
+  },
+  {
+   "type": 153,
+   "hex": "99",
+   "firstId": 10027008,
+   "displayName": "mqtt setting",
+   "collection": {
+    "apiPath": "sytem",
+    "apiName": "mqtt"
+   },
+   "defined": true
+  },
+  {
+   "type": 154,
+   "hex": "9A",
+   "firstId": 10092544,
+   "displayName": "gce server",
+   "defined": true
+  },
+  {
+   "type": 155,
+   "hex": "9B",
+   "firstId": 10158080,
+   "defined": false
+  },
+  {
+   "type": 156,
+   "hex": "9C",
+   "firstId": 10223616,
+   "displayName": "settings",
+   "collection": {
+    "apiPath": "sytem",
+    "apiName": "setting"
+   },
+   "defined": true
+  },
+  {
+   "type": 157,
+   "hex": "9D",
+   "firstId": 10289152,
+   "defined": false
+  },
+  {
+   "type": 158,
+   "hex": "9E",
+   "firstId": 10354688,
+   "defined": false
+  },
+  {
+   "type": 159,
+   "hex": "9F",
+   "firstId": 10420224,
+   "defined": false
+  },
+  {
+   "type": 160,
+   "hex": "A0",
+   "firstId": 10485760,
+   "displayName": "Connector",
+   "category": "Cn",
+   "collection": {
+    "typeId": 160,
+    "apiPath": "x-link",
+    "apiName": "connector"
+   },
+   "element": {
+    "typeId": 160,
+    "name": "connector",
+    "capacity": 512,
+    "lastId": 10486271
+   },
+   "defined": true
+  },
+  {
+   "type": 161,
+   "hex": "A1",
+   "firstId": 10551296,
+   "displayName": "Scene",
+   "category": "Cn",
+   "collection": {
+    "typeId": 161,
+    "apiPath": "rule-engine",
+    "apiName": "scene"
+   },
+   "element": {
+    "typeId": 161,
+    "name": "scene",
+    "capacity": 64,
+    "lastId": 10551359
+   },
+   "defined": true
+  },
+  {
+   "type": 162,
+   "hex": "A2",
+   "firstId": 10616832,
+   "displayName": "Rule",
+   "category": "Cn",
+   "collection": {
+    "typeId": 162,
+    "apiPath": "rule-engine",
+    "apiName": "rule"
+   },
+   "element": {
+    "typeId": 162,
+    "name": "rule",
+    "capacity": 512,
+    "lastId": 10617343
+   },
+   "defined": true
+  },
+  {
+   "type": 163,
+   "hex": "A3",
+   "firstId": 10682368,
+   "displayName": "users",
+   "collection": {
+    "apiPath": "system",
+    "apiName": "user"
+   },
+   "element": {
+    "capacity": 6,
+    "lastId": 10682373
+   },
+   "defined": true
+  },
+  {
+   "type": 164,
+   "hex": "A4",
+   "firstId": 10747904,
+   "displayName": "apikey",
+   "collection": {
+    "apiPath": "system",
+    "apiName": "apikey"
+   },
+   "element": {
+    "capacity": 4,
+    "lastId": 10747907
+   },
+   "defined": true
+  },
+  {
+   "type": 165,
+   "hex": "A5",
+   "firstId": 10813440,
+   "displayName": "dashboard",
+   "category": "Ihm",
+   "collection": {
+    "apiPath": "ihm",
+    "apiName": "dashboard"
+   },
+   "element": {
+    "capacity": 12,
+    "lastId": 10813451
+   },
+   "defined": true
+  },
+  {
+   "type": 166,
+   "hex": "A6",
+   "firstId": 10878976,
+   "displayName": "liveview",
+   "category": "Ihm",
+   "collection": {
+    "apiPath": "ihm",
+    "apiName": "liveview"
+   },
+   "element": {
+    "capacity": 6,
+    "lastId": 10878981
+   },
+   "defined": true
+  },
+  {
+   "type": 167,
+   "hex": "A7",
+   "firstId": 10944512,
+   "displayName": "dash ws",
+   "defined": true
+  },
+  {
+   "type": 168,
+   "hex": "A8",
+   "firstId": 11010048,
+   "displayName": "theme",
+   "collection": {
+    "apiPath": "ihm",
+    "apiName": "theme"
+   },
+   "element": {
+    "capacity": 6,
+    "lastId": 11010053
+   },
+   "defined": true
+  },
+  {
+   "type": 169,
+   "hex": "A9",
+   "firstId": 11075584,
+   "displayName": "syslog",
+   "collection": {
+    "apiPath": "system",
+    "apiName": "log"
+   },
+   "element": {
+    "capacity": 4096,
+    "lastId": 11079679
+   },
+   "defined": true
+  },
+  {
+   "type": 170,
+   "hex": "AA",
+   "firstId": 11141120,
+   "displayName": "filepload",
+   "defined": true
+  },
+  {
+   "type": 171,
+   "hex": "AB",
+   "firstId": 11206656,
+   "defined": false
+  },
+  {
+   "type": 172,
+   "hex": "AC",
+   "firstId": 11272192,
+   "defined": false
+  },
+  {
+   "type": 173,
+   "hex": "AD",
+   "firstId": 11337728,
+   "defined": false
+  },
+  {
+   "type": 174,
+   "hex": "AE",
+   "firstId": 11403264,
+   "defined": false
+  },
+  {
+   "type": 175,
+   "hex": "AF",
+   "firstId": 11468800,
+   "defined": false
+  },
+  {
+   "type": 176,
+   "hex": "B0",
+   "firstId": 11534336,
+   "defined": false
+  },
+  {
+   "type": 177,
+   "hex": "B1",
+   "firstId": 11599872,
+   "defined": false
+  },
+  {
+   "type": 178,
+   "hex": "B2",
+   "firstId": 11665408,
+   "defined": false
+  },
+  {
+   "type": 179,
+   "hex": "B3",
+   "firstId": 11730944,
+   "defined": false
+  },
+  {
+   "type": 180,
+   "hex": "B4",
+   "firstId": 11796480,
+   "defined": false
+  },
+  {
+   "type": 181,
+   "hex": "B5",
+   "firstId": 11862016,
+   "defined": false
+  },
+  {
+   "type": 182,
+   "hex": "B6",
+   "firstId": 11927552,
+   "defined": false
+  },
+  {
+   "type": 183,
+   "hex": "B7",
+   "firstId": 11993088,
+   "defined": false
+  },
+  {
+   "type": 184,
+   "hex": "B8",
+   "firstId": 12058624,
+   "defined": false
+  },
+  {
+   "type": 185,
+   "hex": "B9",
+   "firstId": 12124160,
+   "defined": false
+  },
+  {
+   "type": 186,
+   "hex": "BA",
+   "firstId": 12189696,
+   "defined": false
+  },
+  {
+   "type": 187,
+   "hex": "BB",
+   "firstId": 12255232,
+   "defined": false
+  },
+  {
+   "type": 188,
+   "hex": "BC",
+   "firstId": 12320768,
+   "defined": false
+  },
+  {
+   "type": 189,
+   "hex": "BD",
+   "firstId": 12386304,
+   "defined": false
+  },
+  {
+   "type": 190,
+   "hex": "BE",
+   "firstId": 12451840,
+   "defined": false
+  },
+  {
+   "type": 191,
+   "hex": "BF",
+   "firstId": 12517376,
+   "defined": false
+  },
+  {
+   "type": 192,
+   "hex": "C0",
+   "firstId": 12582912,
+   "displayName": "ipx-din",
+   "category": "D",
+   "collection": {
+    "typeId": 144,
+    "apiPath": "system",
+    "apiName": "ipx"
+   },
+   "element": {
+    "typeId": 144,
+    "name": "ipx800",
+    "capacity": 8,
+    "lastId": 12582919
+   },
+   "defined": true
+  },
+  {
+   "type": 193,
+   "hex": "C1",
+   "firstId": 12648448,
+   "displayName": "ipx-relay cmd",
+   "category": "D",
+   "collection": {
+    "typeId": 144,
+    "apiPath": "system",
+    "apiName": "ipx"
+   },
+   "element": {
+    "typeId": 144,
+    "name": "ipx800",
+    "capacity": 8,
+    "lastId": 12648455
+   },
+   "defined": true
+  },
+  {
+   "type": 194,
+   "hex": "C2",
+   "firstId": 12713984,
+   "displayName": "ipx-in ana",
+   "category": "D",
+   "collection": {
+    "typeId": 144,
+    "apiPath": "system",
+    "apiName": "ipx"
+   },
+   "element": {
+    "typeId": 144,
+    "name": "ipx800",
+    "capacity": 4,
+    "lastId": 12713987
+   },
+   "defined": true
+  },
+  {
+   "type": 195,
+   "hex": "C3",
+   "firstId": 12779520,
+   "displayName": "ipx-reboot",
+   "category": "D",
+   "collection": {
+    "typeId": 144,
+    "apiPath": "system",
+    "apiName": "ipx"
+   },
+   "element": {
+    "typeId": 144,
+    "name": "ipx800",
+    "capacity": 1,
+    "lastId": 12779520
+   },
+   "defined": true
+  },
+  {
+   "type": 196,
+   "hex": "C4",
+   "firstId": 12845056,
+   "displayName": "x8r-relay cmd",
+   "category": "D",
+   "collection": {
+    "typeId": 65,
+    "apiPath": "ebx",
+    "apiName": "x8r"
+   },
+   "element": {
+    "typeId": 65,
+    "name": "x-8r",
+    "capacity": 8,
+    "lastId": 12845063
+   },
+   "defined": true
+  },
+  {
+   "type": 197,
+   "hex": "C5",
+   "firstId": 12910592,
+   "displayName": "x8r-long push",
+   "category": "D",
+   "collection": {
+    "typeId": 65,
+    "apiPath": "ebx",
+    "apiName": "x8r"
+   },
+   "element": {
+    "typeId": 65,
+    "name": "x-8r",
+    "capacity": 8,
+    "lastId": 12910599
+   },
+   "defined": true
+  },
+  {
+   "type": 198,
+   "hex": "C6",
+   "firstId": 12976128,
+   "displayName": "x24d-din",
+   "category": "D",
+   "collection": {
+    "typeId": 66,
+    "apiPath": "ebx",
+    "apiName": "x24d"
+   },
+   "element": {
+    "typeId": 66,
+    "name": "x-24d",
+    "capacity": 24,
+    "lastId": 12976151
+   },
+   "defined": true
+  },
+  {
+   "type": 199,
+   "hex": "C7",
+   "firstId": 13041664,
+   "displayName": "x24d-long push",
+   "category": "D",
+   "collection": {
+    "typeId": 66,
+    "apiPath": "ebx",
+    "apiName": "x24d"
+   },
+   "element": {
+    "typeId": 66,
+    "name": "x-24d",
+    "capacity": 24,
+    "lastId": 13041687
+   },
+   "defined": true
+  },
+  {
+   "type": 200,
+   "hex": "C8",
+   "firstId": 13107200,
+   "displayName": "x8d-din",
+   "category": "D",
+   "collection": {
+    "typeId": 67,
+    "apiPath": "ebx",
+    "apiName": "x8d"
+   },
+   "element": {
+    "typeId": 67,
+    "name": "x-8d",
+    "capacity": 8,
+    "lastId": 13107207
+   },
+   "defined": true
+  },
+  {
+   "type": 201,
+   "hex": "C9",
+   "firstId": 13172736,
+   "displayName": "x8d-long push",
+   "category": "D",
+   "collection": {
+    "typeId": 67,
+    "apiPath": "ebx",
+    "apiName": "x8d"
+   },
+   "element": {
+    "typeId": 67,
+    "name": "x-8d",
+    "capacity": 8,
+    "lastId": 13172743
+   },
+   "defined": true
+  },
+  {
+   "type": 202,
+   "hex": "CA",
+   "firstId": 13238272,
+   "displayName": "ipx-fuse",
+   "collection": {
+    "typeId": 144,
+    "apiPath": "system",
+    "apiName": "ipx"
+   },
+   "element": {
+    "typeId": 144,
+    "name": "ipx800"
+   },
+   "defined": true
+  },
+  {
+   "type": 203,
+   "hex": "CB",
+   "firstId": 13303808,
+   "displayName": "ipx-power",
+   "collection": {
+    "typeId": 144,
+    "apiPath": "system",
+    "apiName": "ipx"
+   },
+   "element": {
+    "typeId": 144,
+    "name": "ipx800"
+   },
+   "defined": true
+  },
+  {
+   "type": 204,
+   "hex": "CC",
+   "firstId": 13369344,
+   "displayName": "X-400 CT",
+   "category": "R",
+   "collection": {
+    "typeId": 76,
+    "apiPath": "ebx",
+    "apiName": "x400",
+    "func": "x400 CT"
+   },
+   "element": {
+    "typeId": 204,
+    "name": "X-400 CT",
+    "capacity": 4,
+    "lastId": 13369347
+   },
+   "defined": true
+  },
+  {
+   "type": 205,
+   "hex": "CD",
+   "firstId": 13434880,
+   "displayName": "X-400 Ana",
+   "category": "R",
+   "collection": {
+    "typeId": 76,
+    "apiPath": "ebx",
+    "apiName": "x400",
+    "func": "x400 Ana"
+   },
+   "element": {
+    "typeId": 205,
+    "name": "X-400 Ana",
+    "capacity": 4,
+    "lastId": 13434883
+   },
+   "defined": true
+  },
+  {
+   "type": 206,
+   "hex": "CE",
+   "firstId": 13500416,
+   "displayName": "ipx-relay state",
+   "category": "D",
+   "collection": {
+    "typeId": 144,
+    "apiPath": "system",
+    "apiName": "ipx"
+   },
+   "element": {
+    "typeId": 144,
+    "name": "ipx800",
+    "capacity": 8,
+    "lastId": 13500423
+   },
+   "defined": true
+  },
+  {
+   "type": 207,
+   "hex": "CF",
+   "firstId": 13565952,
+   "displayName": "x8r-relay state",
+   "category": "D",
+   "collection": {
+    "typeId": 65,
+    "apiPath": "ebx",
+    "apiName": "x8r"
+   },
+   "element": {
+    "typeId": 65,
+    "name": "x-8r",
+    "capacity": 8,
+    "lastId": 13565959
+   },
+   "defined": true
+  },
+  {
+   "type": 208,
+   "hex": "D0",
+   "firstId": 13631488,
+   "displayName": "Delay",
+   "category": "R",
+   "collection": {
+    "typeId": 20,
+    "apiPath": "object",
+    "apiName": "timer",
+    "func": "delay"
+   },
+   "element": {
+    "typeId": 208,
+    "name": "Delay",
+    "capacity": 128,
+    "lastId": 13631615
+   },
+   "defined": true
+  },
+  {
+   "type": 209,
+   "hex": "D1",
+   "firstId": 13697024,
+   "displayName": "Tempo",
+   "category": "R",
+   "collection": {
+    "typeId": 20,
+    "apiPath": "object",
+    "apiName": "timer",
+    "func": "tempo"
+   },
+   "element": {
+    "typeId": 209,
+    "name": "Tempo",
+    "capacity": 128,
+    "lastId": 13697151
+   },
+   "defined": true
+  },
+  {
+   "type": 210,
+   "hex": "D2",
+   "firstId": 13762560,
+   "displayName": "Chrono",
+   "category": "R",
+   "collection": {
+    "typeId": 20,
+    "apiPath": "object",
+    "apiName": "timer",
+    "func": "chrono"
+   },
+   "element": {
+    "typeId": 210,
+    "name": "Chrono",
+    "capacity": 128,
+    "lastId": 13762687
+   },
+   "defined": true
+  },
+  {
+   "type": 211,
+   "hex": "D3",
+   "firstId": 13828096,
+   "displayName": "Pulse",
+   "category": "R",
+   "collection": {
+    "typeId": 20,
+    "apiPath": "object",
+    "apiName": "timer",
+    "func": "pulse"
+   },
+   "element": {
+    "typeId": 211,
+    "name": "Pulse",
+    "capacity": 128,
+    "lastId": 13828223
+   },
+   "defined": true
+  },
+  {
+   "type": 212,
+   "hex": "D4",
+   "firstId": 13893632,
+   "displayName": "Blinker",
+   "category": "R",
+   "collection": {
+    "typeId": 20,
+    "apiPath": "object",
+    "apiName": "timer",
+    "func": "blinker"
+   },
+   "element": {
+    "typeId": 212,
+    "name": "Blinker",
+    "capacity": 128,
+    "lastId": 13893759
+   },
+   "defined": true
+  },
+  {
+   "type": 213,
+   "hex": "D5",
+   "firstId": 13959168,
+   "displayName": "MQTT publish",
+   "category": "R",
+   "collection": {
+    "typeId": 22,
+    "apiPath": "object",
+    "apiName": "mqtt",
+    "func": "pub"
+   },
+   "element": {
+    "typeId": 213,
+    "name": "MQTT publish",
+    "capacity": 64,
+    "lastId": 13959231
+   },
+   "defined": true
+  },
+  {
+   "type": 214,
+   "hex": "D6",
+   "firstId": 14024704,
+   "displayName": "MQTT subscribe",
+   "category": "R",
+   "collection": {
+    "typeId": 22,
+    "apiPath": "object",
+    "apiName": "mqtt",
+    "func": "sub"
+   },
+   "element": {
+    "typeId": 214,
+    "name": "MQTT subscribe",
+    "capacity": 64,
+    "lastId": 14024767
+   },
+   "defined": true
+  },
+  {
+   "type": 215,
+   "hex": "D7",
+   "firstId": 14090240,
+   "displayName": "MQTT all",
+   "category": "R",
+   "collection": {
+    "typeId": 22,
+    "apiPath": "object",
+    "apiName": "mqtt",
+    "func": "all"
+   },
+   "element": {
+    "typeId": 215,
+    "name": "MQTT all",
+    "capacity": 64,
+    "lastId": 14090303
+   },
+   "defined": true
+  },
+  {
+   "type": 216,
+   "hex": "D8",
+   "firstId": 14155776,
+   "displayName": "Stepping switch",
+   "category": "R",
+   "collection": {
+    "typeId": 26,
+    "apiPath": "object",
+    "apiName": "switch",
+    "func": "stepping switch"
+   },
+   "element": {
+    "typeId": 216,
+    "name": "Stepping switch",
+    "capacity": 128,
+    "lastId": 14155903
+   },
+   "defined": true
+  },
+  {
+   "type": 217,
+   "hex": "D9",
+   "firstId": 14221312,
+   "displayName": "Monostable",
+   "category": "R",
+   "collection": {
+    "typeId": 26,
+    "apiPath": "object",
+    "apiName": "switch",
+    "func": "monostable"
+   },
+   "element": {
+    "typeId": 217,
+    "name": "Monostable",
+    "capacity": 128,
+    "lastId": 14221439
+   },
+   "defined": true
+  },
+  {
+   "type": 218,
+   "hex": "DA",
+   "firstId": 14286848,
+   "displayName": "Long click",
+   "category": "R",
+   "collection": {
+    "typeId": 26,
+    "apiPath": "object",
+    "apiName": "switch",
+    "func": "long click"
+   },
+   "element": {
+    "typeId": 218,
+    "name": "Long click",
+    "capacity": 128,
+    "lastId": 14286975
+   },
+   "defined": true
+  },
+  {
+   "type": 219,
+   "hex": "DB",
+   "firstId": 14352384,
+   "displayName": "Double click",
+   "category": "R",
+   "collection": {
+    "typeId": 26,
+    "apiPath": "object",
+    "apiName": "switch",
+    "func": "double click"
+   },
+   "element": {
+    "typeId": 219,
+    "name": "Double click",
+    "capacity": 128,
+    "lastId": 14352511
+   },
+   "defined": true
+  },
+  {
+   "type": 220,
+   "hex": "DC",
+   "firstId": 14417920,
+   "displayName": "ipx-opto din",
+   "category": "D",
+   "collection": {
+    "typeId": 144,
+    "apiPath": "system",
+    "apiName": "ipx"
+   },
+   "element": {
+    "typeId": 144,
+    "name": "ipx800",
+    "capacity": 4,
+    "lastId": 14417923
+   },
+   "defined": true
+  },
+  {
+   "type": 221,
+   "hex": "DD",
+   "firstId": 14483456,
+   "displayName": "ipx-coll cmd",
+   "category": "D",
+   "collection": {
+    "typeId": 144,
+    "apiPath": "system",
+    "apiName": "ipx"
+   },
+   "element": {
+    "typeId": 144,
+    "name": "ipx800",
+    "capacity": 4,
+    "lastId": 14483459
+   },
+   "defined": true
+  },
+  {
+   "type": 222,
+   "hex": "DE",
+   "firstId": 14548992,
+   "displayName": "ipx-coll state",
+   "category": "D",
+   "collection": {
+    "typeId": 144,
+    "apiPath": "system",
+    "apiName": "ipx"
+   },
+   "element": {
+    "typeId": 144,
+    "name": "ipx800",
+    "capacity": 4,
+    "lastId": 14548995
+   },
+   "defined": true
+  },
+  {
+   "type": 223,
+   "hex": "DF",
+   "firstId": 14614528,
+   "displayName": "Modbus read",
+   "category": "R",
+   "collection": {
+    "typeId": 112,
+    "apiPath": "object",
+    "apiName": "modbus",
+    "func": "read"
+   },
+   "element": {
+    "typeId": 223,
+    "name": "Modbus read",
+    "capacity": 96,
+    "lastId": 14614623
+   },
+   "defined": true
+  },
+  {
+   "type": 224,
+   "hex": "E0",
+   "firstId": 14680064,
+   "displayName": "Contacts mail",
+   "category": "R",
+   "collection": {
+    "typeId": 224,
+    "apiPath": "noApi!",
+    "apiName": "contact"
+   },
+   "element": {
+    "typeId": 224,
+    "name": "Contacts mail",
+    "capacity": 1,
+    "lastId": 14680064
+   },
+   "defined": true
+  },
+  {
+   "type": 225,
+   "hex": "E1",
+   "firstId": 14745600,
+   "defined": false
+  },
+  {
+   "type": 226,
+   "hex": "E2",
+   "firstId": 14811136,
+   "defined": false
+  },
+  {
+   "type": 227,
+   "hex": "E3",
+   "firstId": 14876672,
+   "defined": false
+  },
+  {
+   "type": 228,
+   "hex": "E4",
+   "firstId": 14942208,
+   "defined": false
+  },
+  {
+   "type": 229,
+   "hex": "E5",
+   "firstId": 15007744,
+   "defined": false
+  },
+  {
+   "type": 230,
+   "hex": "E6",
+   "firstId": 15073280,
+   "defined": false
+  },
+  {
+   "type": 231,
+   "hex": "E7",
+   "firstId": 15138816,
+   "defined": false
+  },
+  {
+   "type": 232,
+   "hex": "E8",
+   "firstId": 15204352,
+   "defined": false
+  },
+  {
+   "type": 233,
+   "hex": "E9",
+   "firstId": 15269888,
+   "defined": false
+  },
+  {
+   "type": 234,
+   "hex": "EA",
+   "firstId": 15335424,
+   "defined": false
+  },
+  {
+   "type": 235,
+   "hex": "EB",
+   "firstId": 15400960,
+   "defined": false
+  },
+  {
+   "type": 236,
+   "hex": "EC",
+   "firstId": 15466496,
+   "defined": false
+  },
+  {
+   "type": 237,
+   "hex": "ED",
+   "firstId": 15532032,
+   "defined": false
+  },
+  {
+   "type": 238,
+   "hex": "EE",
+   "firstId": 15597568,
+   "defined": false
+  },
+  {
+   "type": 239,
+   "hex": "EF",
+   "firstId": 15663104,
+   "defined": false
+  },
+  {
+   "type": 240,
+   "hex": "F0",
+   "firstId": 15728640,
+   "displayName": "utils",
+   "defined": true
+  },
+  {
+   "type": 241,
+   "hex": "F1",
+   "firstId": 15794176,
+   "displayName": "stack ip",
+   "defined": true
+  },
+  {
+   "type": 242,
+   "hex": "F2",
+   "firstId": 15859712,
+   "displayName": "drivers",
+   "defined": true
+  },
+  {
+   "type": 243,
+   "hex": "F3",
+   "firstId": 15925248,
+   "defined": false
+  },
+  {
+   "type": 244,
+   "hex": "F4",
+   "firstId": 15990784,
+   "defined": false
+  },
+  {
+   "type": 245,
+   "hex": "F5",
+   "firstId": 16056320,
+   "defined": false
+  },
+  {
+   "type": 246,
+   "hex": "F6",
+   "firstId": 16121856,
+   "defined": false
+  },
+  {
+   "type": 247,
+   "hex": "F7",
+   "firstId": 16187392,
+   "defined": false
+  },
+  {
+   "type": 248,
+   "hex": "F8",
+   "firstId": 16252928,
+   "defined": false
+  },
+  {
+   "type": 249,
+   "hex": "F9",
+   "firstId": 16318464,
+   "defined": false
+  },
+  {
+   "type": 250,
+   "hex": "FA",
+   "firstId": 16384000,
+   "defined": false
+  },
+  {
+   "type": 251,
+   "hex": "FB",
+   "firstId": 16449536,
+   "defined": false
+  },
+  {
+   "type": 252,
+   "hex": "FC",
+   "firstId": 16515072,
+   "defined": false
+  },
+  {
+   "type": 253,
+   "hex": "FD",
+   "firstId": 16580608,
+   "defined": false
+  },
+  {
+   "type": 254,
+   "hex": "FE",
+   "firstId": 16646144,
+   "defined": false
+  },
+  {
+   "type": 255,
+   "hex": "FF",
+   "firstId": 16711680,
+   "defined": false
+  }
+ ]
+}

@@ -1,0 +1,6029 @@
+{
+ "meta": {
+  "source": "IpxBrowser 5.6.2.xlsm",
+  "sheet": "instructions",
+  "ipxBrowserVersion": "5.6.2",
+  "generatedAt": "2026-10-23T08:41Z",
+  "description": "Table des consignes : affecte chaque composant (clé JSON) de chaque API à un type d'élément, un nom d'affichage et un groupe."
+ },
+ "elementTypes": {
+  "0": "paramètre",
+  "1": "variable",
+  "2": "ressource enfant",
+  "3": "traitement spécifique (décodeur)",
+  "4": "ressource parente",
+  "5": "status",
+  "9": "pas d'affichage"
+ },
+ "instructions": [
+  {
+   "row": 4,
+   "apiName": "access_control",
+   "nameInApi": "bindCurrentCode_id",
+   "elementType": 1,
+   "displayName": "Current code",
+   "anonymize": "xxxx",
+   "xdisplay": 1
+  },
+  {
+   "row": 5,
+   "apiName": "access_control",
+   "nameInApi": "strPoolCode_id",
+   "elementType": 1,
+   "displayName": "Pool Code",
+   "anonymize": "xxxx"
+  },
+  {
+   "row": 6,
+   "apiName": "access_control",
+   "nameInApi": "ioOut_id",
+   "elementType": 1,
+   "displayName": "Output",
+   "xdisplay": 1
+  },
+  {
+   "row": 7,
+   "apiName": "access_control",
+   "nameInApi": "ioFault_id",
+   "elementType": 1,
+   "displayName": "Fault"
+  },
+  {
+   "row": 8,
+   "apiName": "ana16",
+   "nameInApi": "virtualVariable_Id",
+   "elementType": 1
+  },
+  {
+   "row": 9,
+   "apiName": "ana32",
+   "nameInApi": "virtualVariable_Id",
+   "elementType": 1
+  },
+  {
+   "row": 10,
+   "apiName": "ana8",
+   "nameInApi": "virtualVariable_Id",
+   "elementType": 1
+  },
+  {
+   "row": 11,
+   "apiName": "ballast",
+   "nameInApi": "DeviceType",
+   "elementType": 0,
+   "displayName": "DeviceType",
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 0,
+      "label": "fluorescent"
+     },
+     {
+      "value": 1,
+      "label": "Self-contained emergency"
+     },
+     {
+      "value": 2,
+      "label": "Discharge (HID)"
+     },
+     {
+      "value": 3,
+      "label": "Low-voltage halogen"
+     },
+     {
+      "value": 4,
+      "label": "Incandescent lamp"
+     },
+     {
+      "value": 5,
+      "label": "Conversion to D.C. voltage"
+     },
+     {
+      "value": 6,
+      "label": "LED"
+     },
+     {
+      "value": 7,
+      "label": "Switching"
+     },
+     {
+      "value": 8,
+      "label": "Colour"
+     }
+    ],
+    "raw": "fluorescent=0,Self-contained emergency=1,Discharge (HID)=2,Low-voltage halogen=3,Incandescent lamp=4,Conversion to D.C. voltage=5,LED=6,Switching=7,Colour=8"
+   }
+  },
+  {
+   "row": 12,
+   "apiName": "ballast",
+   "nameInApi": "minIntensityLevel",
+   "elementType": 0,
+   "displayName": "Min intensity"
+  },
+  {
+   "row": 13,
+   "apiName": "ballast",
+   "nameInApi": "maxIntensityLevel",
+   "elementType": 0,
+   "displayName": "Max intensity"
+  },
+  {
+   "row": 14,
+   "apiName": "ballast",
+   "nameInApi": "PowerOnLevel",
+   "elementType": 0,
+   "displayName": "Power ON level"
+  },
+  {
+   "row": 15,
+   "apiName": "ballast",
+   "nameInApi": "SystemFailureLevel",
+   "elementType": 0,
+   "displayName": "System failure level"
+  },
+  {
+   "row": 16,
+   "apiName": "ballast",
+   "nameInApi": "GroupNumber",
+   "elementType": 0,
+   "displayName": "Groups"
+  },
+  {
+   "row": 17,
+   "apiName": "calendar",
+   "nameInApi": "end_date",
+   "elementType": 0,
+   "displayName": "End date"
+  },
+  {
+   "row": 18,
+   "apiName": "calendar",
+   "nameInApi": "end_time",
+   "elementType": 0,
+   "displayName": "End time"
+  },
+  {
+   "row": 19,
+   "apiName": "calendar",
+   "nameInApi": "ioEnable_id",
+   "elementType": 1,
+   "displayName": "Enable"
+  },
+  {
+   "row": 20,
+   "apiName": "calendar",
+   "nameInApi": "ioState_id",
+   "elementType": 1,
+   "displayName": "State"
+  },
+  {
+   "row": 21,
+   "apiName": "calendar",
+   "nameInApi": "level2_id",
+   "elementType": 4,
+   "displayName": "Level2"
+  },
+  {
+   "row": 22,
+   "apiName": "calendar",
+   "nameInApi": "mode",
+   "elementType": 0,
+   "displayName": "Reccurence",
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 0,
+      "label": "no reccurence"
+     },
+     {
+      "value": 1,
+      "label": "every monday"
+     },
+     {
+      "value": 2,
+      "label": "every tuesday"
+     },
+     {
+      "value": 3,
+      "label": "every wednesda"
+     },
+     {
+      "value": 4,
+      "label": "every thursday"
+     },
+     {
+      "value": 5,
+      "label": "every friday"
+     },
+     {
+      "value": 6,
+      "label": "every saturday"
+     },
+     {
+      "value": 7,
+      "label": "every sunday"
+     },
+     {
+      "value": 10,
+      "label": "every day"
+     },
+     {
+      "value": 20,
+      "label": "every workday"
+     },
+     {
+      "value": 21,
+      "label": "every workday eve"
+     },
+     {
+      "value": 30,
+      "label": "every weekend"
+     },
+     {
+      "value": 31,
+      "label": "every weekend eve"
+     }
+    ],
+    "raw": "no reccurence=0,every monday=1,every tuesday=2,every wednesda =3,every thursday=4,every friday=5,every saturday=6,every sunday=7,every day=10,every workday=20,every workday eve=21,every weekend=30,every weekend eve=31"
+   }
+  },
+  {
+   "row": 23,
+   "apiName": "calendar",
+   "nameInApi": "start_date",
+   "elementType": 0,
+   "displayName": "Start date"
+  },
+  {
+   "row": 24,
+   "apiName": "calendar",
+   "nameInApi": "start_time",
+   "elementType": 0,
+   "displayName": "Start time"
+  },
+  {
+   "row": 25,
+   "apiName": "comparator",
+   "nameInApi": "anaInA_id",
+   "elementType": 1,
+   "displayName": "Input A"
+  },
+  {
+   "row": 26,
+   "apiName": "comparator",
+   "nameInApi": "anaInB_id",
+   "elementType": 1,
+   "displayName": "Input B"
+  },
+  {
+   "row": 27,
+   "apiName": "comparator",
+   "nameInApi": "ioOut_id",
+   "elementType": 1,
+   "displayName": "Output"
+  },
+  {
+   "row": 28,
+   "apiName": "comparator",
+   "nameInApi": "operator",
+   "elementType": 0,
+   "displayName": "Comparison",
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 0,
+      "label": "A == B"
+     },
+     {
+      "value": 1,
+      "label": "A != B"
+     },
+     {
+      "value": 2,
+      "label": "A > B"
+     },
+     {
+      "value": 3,
+      "label": "A < B"
+     },
+     {
+      "value": 4,
+      "label": "A >= B"
+     },
+     {
+      "value": 5,
+      "label": "A <= B"
+     }
+    ],
+    "raw": "A == B=0,A != B=1,A > B=2,A < B=3,A >= B=4,A <= B=5"
+   }
+  },
+  {
+   "row": 29,
+   "apiName": "comparator",
+   "nameInApi": "ioEnable_id",
+   "elementType": 1,
+   "displayName": "Enable"
+  },
+  {
+   "row": 30,
+   "apiName": "contact",
+   "nameInApi": "New contact_id",
+   "elementType": 1,
+   "displayName": "contact",
+   "group": {
+    "id": 1,
+    "name": "dest",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 31,
+   "apiName": "counter",
+   "nameInApi": "anaOut_id",
+   "elementType": 1,
+   "displayName": "Counter"
+  },
+  {
+   "row": 32,
+   "apiName": "counter",
+   "nameInApi": "anaPulseValue_id",
+   "elementType": 1,
+   "displayName": "Step value"
+  },
+  {
+   "row": 33,
+   "apiName": "counter",
+   "nameInApi": "anaSetValue_id",
+   "elementType": 1,
+   "displayName": "Set value"
+  },
+  {
+   "row": 34,
+   "apiName": "counter",
+   "nameInApi": "ioAdd_id",
+   "elementType": 1,
+   "displayName": "Inc +"
+  },
+  {
+   "row": 35,
+   "apiName": "counter",
+   "nameInApi": "ioEnable_id",
+   "elementType": 1,
+   "displayName": "Enable"
+  },
+  {
+   "row": 36,
+   "apiName": "counter",
+   "nameInApi": "ioReset_id",
+   "elementType": 1,
+   "displayName": "Reset"
+  },
+  {
+   "row": 37,
+   "apiName": "counter",
+   "nameInApi": "ioSet_id",
+   "elementType": 1,
+   "displayName": "Set"
+  },
+  {
+   "row": 38,
+   "apiName": "counter",
+   "nameInApi": "ioSub_id",
+   "elementType": 1,
+   "displayName": "Dec -"
+  },
+  {
+   "row": 39,
+   "apiName": "eno/epp",
+   "nameInApi": "id_eno",
+   "elementType": 1,
+   "displayName": "Eno id"
+  },
+  {
+   "row": 40,
+   "apiName": "eno/epp",
+   "nameInApi": "epp",
+   "elementType": 0,
+   "displayName": "Epp"
+  },
+  {
+   "row": 41,
+   "apiName": "eno/epp",
+   "nameInApi": "paired",
+   "elementType": 0,
+   "displayName": "Paired"
+  },
+  {
+   "row": 42,
+   "apiName": "fader",
+   "nameInApi": "anaFadeTime_id",
+   "elementType": 1,
+   "displayName": "Fade time"
+  },
+  {
+   "row": 43,
+   "apiName": "fader",
+   "nameInApi": "anaOutput_id",
+   "elementType": 1,
+   "displayName": "Output"
+  },
+  {
+   "row": 44,
+   "apiName": "fader",
+   "nameInApi": "bFadeDown",
+   "elementType": 0,
+   "displayName": "Fade down"
+  },
+  {
+   "row": 45,
+   "apiName": "fader",
+   "nameInApi": "bFadeUp",
+   "elementType": 0,
+   "displayName": "Fade up"
+  },
+  {
+   "row": 46,
+   "apiName": "fader",
+   "nameInApi": "ioInput_id",
+   "elementType": 1,
+   "displayName": "Start"
+  },
+  {
+   "row": 47,
+   "apiName": "fader",
+   "nameInApi": "max",
+   "elementType": 0,
+   "displayName": "max"
+  },
+  {
+   "row": 48,
+   "apiName": "fader",
+   "nameInApi": "min",
+   "elementType": 0,
+   "displayName": "min"
+  },
+  {
+   "row": 49,
+   "apiName": "fader",
+   "nameInApi": "ioFade_id",
+   "elementType": 1,
+   "displayName": "Loop On/Off"
+  },
+  {
+   "row": 50,
+   "apiName": "function",
+   "nameInApi": "anaIn_id",
+   "elementType": 1,
+   "displayName": "Input (x)"
+  },
+  {
+   "row": 51,
+   "apiName": "function",
+   "nameInApi": "anaRealValue_id",
+   "elementType": 1,
+   "displayName": "Result"
+  },
+  {
+   "row": 52,
+   "apiName": "function",
+   "nameInApi": "Formula_id",
+   "elementType": 1,
+   "displayName": "Formula"
+  },
+  {
+   "row": 53,
+   "apiName": "function",
+   "nameInApi": "ioEnable_id",
+   "elementType": 1,
+   "displayName": "Enable"
+  },
+  {
+   "row": 54,
+   "apiName": "function",
+   "nameInApi": "transfertFunction",
+   "elementType": 9,
+   "displayName": "Formula"
+  },
+  {
+   "row": 55,
+   "apiName": "function",
+   "nameInApi": "type",
+   "elementType": 0,
+   "displayName": "Type",
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 0,
+      "label": "custom"
+     },
+     {
+      "value": 1,
+      "label": "TC4012"
+     },
+     {
+      "value": 2,
+      "label": "RHSH100"
+     },
+     {
+      "value": 3,
+      "label": "LS100"
+     },
+     {
+      "value": 4,
+      "label": "TC5050"
+     },
+     {
+      "value": 5,
+      "label": "TC100"
+     },
+     {
+      "value": 6,
+      "label": "ValueToVolt"
+     },
+     {
+      "value": 7,
+      "label": "X400_TC4012"
+     },
+     {
+      "value": 8,
+      "label": "X400_RHSH100"
+     },
+     {
+      "value": 9,
+      "label": "X400_LS100"
+     },
+     {
+      "value": 10,
+      "label": "X400_TC5050"
+     },
+     {
+      "value": 11,
+      "label": "X400_TC100"
+     },
+     {
+      "value": 12,
+      "label": "X400_ValueToVolt"
+     },
+     {
+      "value": 13,
+      "label": "boolean"
+     }
+    ],
+    "raw": "custom = 0,TC4012 = 1,RHSH100 = 2,LS100 = 3,TC5050 = 4,TC100 = 5,ValueToVolt = 6,X400_TC4012 = 7,X400_RHSH100 = 8,X400_LS100 = 9,X400_TC5050 = 10,X400_TC100 = 11,X400_ValueToVolt = 12,boolean=13"
+   }
+  },
+  {
+   "row": 56,
+   "apiName": "hue/light",
+   "nameInApi": "name",
+   "elementType": 0,
+   "displayName": "Name"
+  },
+  {
+   "row": 57,
+   "apiName": "hue/light",
+   "nameInApi": "productName",
+   "elementType": 0,
+   "displayName": "Product"
+  },
+  {
+   "row": 58,
+   "apiName": "hue/light",
+   "nameInApi": "type",
+   "elementType": 0,
+   "displayName": "Type"
+  },
+  {
+   "row": 59,
+   "apiName": "hue/light",
+   "nameInApi": "modelId",
+   "elementType": 0,
+   "displayName": "Model"
+  },
+  {
+   "row": 60,
+   "apiName": "hue/light",
+   "nameInApi": "uniqueId",
+   "elementType": 0,
+   "displayName": "Unique Id"
+  },
+  {
+   "row": 61,
+   "apiName": "info",
+   "nameInApi": "macAdress",
+   "elementType": 0,
+   "displayName": "macAdress",
+   "anonymize": "xx-xx-xx-xx-xx-xx"
+  },
+  {
+   "row": 62,
+   "apiName": "info",
+   "nameInApi": "productName",
+   "elementType": 0,
+   "displayName": "Product name"
+  },
+  {
+   "row": 63,
+   "apiName": "io",
+   "nameInApi": "virtualVariable_Id",
+   "elementType": 1
+  },
+  {
+   "row": 64,
+   "apiName": "ipx",
+   "nameInApi": "anaDeltaHeapFree_id",
+   "elementType": 1,
+   "displayName": "Delta Heap Free",
+   "group": {
+    "id": 6,
+    "name": "diag",
+    "mode": "id"
+   }
+  },
+  {
+   "row": 65,
+   "apiName": "ipx",
+   "nameInApi": "anaHeapFree_id",
+   "elementType": 1,
+   "displayName": "Heap Free",
+   "group": {
+    "id": 6,
+    "name": "diag",
+    "mode": "id"
+   }
+  },
+  {
+   "row": 66,
+   "apiName": "ipx",
+   "nameInApi": "anaCurrent_id",
+   "elementType": 1,
+   "displayName": "Current",
+   "group": {
+    "id": 9,
+    "name": "power",
+    "mode": "id"
+   }
+  },
+  {
+   "row": 67,
+   "apiName": "ipx",
+   "nameInApi": "anaVoltage_id",
+   "elementType": 1,
+   "displayName": "Voltage",
+   "group": {
+    "id": 9,
+    "name": "power",
+    "mode": "id"
+   }
+  },
+  {
+   "row": 68,
+   "apiName": "ipx",
+   "nameInApi": "anaAppPower_id",
+   "elementType": 1,
+   "displayName": "App. power",
+   "group": {
+    "id": 9,
+    "name": "power",
+    "mode": "id"
+   }
+  },
+  {
+   "row": 69,
+   "apiName": "ipx",
+   "nameInApi": "anaRealPower_id",
+   "elementType": 1,
+   "displayName": "Real power",
+   "group": {
+    "id": 9,
+    "name": "power",
+    "mode": "id"
+   }
+  },
+  {
+   "row": 70,
+   "apiName": "ipx",
+   "nameInApi": "anaCosPhi_id",
+   "elementType": 1,
+   "displayName": "Cos phi",
+   "group": {
+    "id": 9,
+    "name": "power",
+    "mode": "id"
+   }
+  },
+  {
+   "row": 71,
+   "apiName": "ipx",
+   "nameInApi": "ana_IPX_Input",
+   "elementType": 1,
+   "displayName": "Analog input",
+   "group": {
+    "id": 3,
+    "name": "ana",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 72,
+   "apiName": "ipx",
+   "nameInApi": "anaIPXChargeApp_id",
+   "elementType": 1,
+   "displayName": "App (charge)",
+   "group": {
+    "id": 6,
+    "name": "diag",
+    "mode": "id"
+   }
+  },
+  {
+   "row": 73,
+   "apiName": "ipx",
+   "nameInApi": "anaIPXChargeBsp_id",
+   "elementType": 1,
+   "displayName": "Bsp (charge)",
+   "group": {
+    "id": 6,
+    "name": "diag",
+    "mode": "id"
+   }
+  },
+  {
+   "row": 74,
+   "apiName": "ipx",
+   "nameInApi": "anaIPXChargeEbx_id",
+   "elementType": 1,
+   "displayName": "Ebx (charge)",
+   "group": {
+    "id": 6,
+    "name": "diag",
+    "mode": "id"
+   }
+  },
+  {
+   "row": 75,
+   "apiName": "ipx",
+   "nameInApi": "anaIPXChargePeriod_id",
+   "elementType": 1,
+   "displayName": "Period (charge)",
+   "group": {
+    "id": 6,
+    "name": "diag",
+    "mode": "id"
+   }
+  },
+  {
+   "row": 76,
+   "apiName": "ipx",
+   "nameInApi": "anaIPXChargeRules_id",
+   "elementType": 1,
+   "displayName": "Rules (charge)",
+   "group": {
+    "id": 6,
+    "name": "diag",
+    "mode": "id"
+   }
+  },
+  {
+   "row": 77,
+   "apiName": "ipx",
+   "nameInApi": "anaIPXClock_id",
+   "elementType": 1,
+   "displayName": "Clock",
+   "group": {
+    "id": 7,
+    "name": "status",
+    "mode": "id"
+   }
+  },
+  {
+   "row": 78,
+   "apiName": "ipx",
+   "nameInApi": "anaIPXCycleApp_id",
+   "elementType": 1,
+   "displayName": "App (cycle)",
+   "group": {
+    "id": 6,
+    "name": "diag",
+    "mode": "id"
+   }
+  },
+  {
+   "row": 79,
+   "apiName": "ipx",
+   "nameInApi": "anaIPXCycleBSP_id",
+   "elementType": 1,
+   "displayName": "BSP (cycle)",
+   "group": {
+    "id": 6,
+    "name": "diag",
+    "mode": "id"
+   }
+  },
+  {
+   "row": 80,
+   "apiName": "ipx",
+   "nameInApi": "anaIPXCycleEBX_id",
+   "elementType": 1,
+   "displayName": "EBX (cycle)",
+   "group": {
+    "id": 6,
+    "name": "diag",
+    "mode": "id"
+   }
+  },
+  {
+   "row": 81,
+   "apiName": "ipx",
+   "nameInApi": "anaIPXCyclePeriod_id",
+   "elementType": 1,
+   "displayName": "Period (cycle)",
+   "group": {
+    "id": 6,
+    "name": "diag",
+    "mode": "id"
+   }
+  },
+  {
+   "row": 82,
+   "apiName": "ipx",
+   "nameInApi": "anaIPXCycleRules_id",
+   "elementType": 1,
+   "displayName": "Rules (cycle)",
+   "group": {
+    "id": 6,
+    "name": "diag",
+    "mode": "id"
+   }
+  },
+  {
+   "row": 83,
+   "apiName": "ipx",
+   "nameInApi": "anaMonitorConnections_id",
+   "elementType": 1,
+   "displayName": "Nb connections running",
+   "group": {
+    "id": 6,
+    "name": "diag",
+    "mode": "id"
+   }
+  },
+  {
+   "row": 84,
+   "apiName": "ipx",
+   "nameInApi": "ioCollInput_id",
+   "elementType": 1,
+   "displayName": "Opto input",
+   "group": {
+    "id": 2,
+    "name": "opto",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 85,
+   "apiName": "ipx",
+   "nameInApi": "ioCollOutput_id",
+   "elementType": 1,
+   "displayName": "Coll. Cmd",
+   "group": {
+    "id": 5,
+    "name": "coll",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 86,
+   "apiName": "ipx",
+   "nameInApi": "ioCollOutputState_id",
+   "elementType": 1,
+   "displayName": "State",
+   "group": {
+    "id": 5,
+    "name": "coll",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 87,
+   "apiName": "ipx",
+   "nameInApi": "ioDetectionAC_id",
+   "elementType": 1,
+   "displayName": "AC detection",
+   "group": {
+    "id": 7,
+    "name": "status",
+    "mode": "id"
+   }
+  },
+  {
+   "row": 88,
+   "apiName": "ipx",
+   "nameInApi": "ioDInput_id",
+   "elementType": 1,
+   "displayName": "IO input",
+   "group": {
+    "id": 1,
+    "name": "din",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 89,
+   "apiName": "ipx",
+   "nameInApi": "ioIPXReset_id",
+   "elementType": 1,
+   "displayName": "Reboot",
+   "group": {
+    "id": 8,
+    "name": "cmd",
+    "mode": "id"
+   }
+  },
+  {
+   "row": 90,
+   "apiName": "ipx",
+   "nameInApi": "ioLexanSelBP_id",
+   "elementType": 1,
+   "displayName": "Sel BP",
+   "group": {
+    "id": 8,
+    "name": "cmd",
+    "mode": "id"
+   }
+  },
+  {
+   "row": 91,
+   "apiName": "ipx",
+   "nameInApi": "ioRelays_id",
+   "elementType": 1,
+   "displayName": "Relay cmd",
+   "group": {
+    "id": 4,
+    "name": "relay",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 92,
+   "apiName": "ipx",
+   "nameInApi": "ioRelayState_id",
+   "elementType": 1,
+   "displayName": "State",
+   "group": {
+    "id": 4,
+    "name": "relay",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 93,
+   "apiName": "ipx",
+   "nameInApi": "ioCollInputFreq_id",
+   "elementType": 1,
+   "displayName": "Opto frequency",
+   "group": {
+    "id": 2,
+    "name": "opto",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 94,
+   "apiName": "ipx800v4",
+   "nameInApi": "anaInput_id",
+   "elementType": 1,
+   "displayName": "Analog input",
+   "group": {
+    "id": 2,
+    "name": "ana",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 95,
+   "apiName": "ipx800v4",
+   "nameInApi": "apikey",
+   "elementType": 0,
+   "displayName": "Api key",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "anonymize": "xxx"
+  },
+  {
+   "row": 96,
+   "apiName": "ipx800v4",
+   "nameInApi": "ioDInput_id",
+   "elementType": 1,
+   "displayName": "IO input",
+   "group": {
+    "id": 1,
+    "name": "din",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 97,
+   "apiName": "ipx800v4",
+   "nameInApi": "ioEnable_id",
+   "elementType": 1,
+   "displayName": "Enable",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 98,
+   "apiName": "ipx800v4",
+   "nameInApi": "ioRelays_id",
+   "elementType": 1,
+   "displayName": "Relay cmd",
+   "group": {
+    "id": 3,
+    "name": "relay",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 99,
+   "apiName": "ipx800v4",
+   "nameInApi": "ioRelayState_id",
+   "elementType": 1,
+   "displayName": "State",
+   "group": {
+    "id": 3,
+    "name": "relay",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 100,
+   "apiName": "ipx800v4",
+   "nameInApi": "port",
+   "elementType": 0,
+   "displayName": "Port",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "anonymize": "xx"
+  },
+  {
+   "row": 101,
+   "apiName": "ipx800v4",
+   "nameInApi": "serverName",
+   "elementType": 0,
+   "displayName": "Server",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "anonymize": "xx.xx.xx.xx"
+  },
+  {
+   "row": 102,
+   "apiName": "ipx800v4",
+   "nameInApi": "status",
+   "elementType": 5,
+   "displayName": "Status",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 0,
+      "label": "Connected"
+     },
+     {
+      "value": 1,
+      "label": "Error to send request"
+     },
+     {
+      "value": 2,
+      "label": "Error bad request"
+     },
+     {
+      "value": 3,
+      "label": "Error bad authentification"
+     },
+     {
+      "value": 4,
+      "label": "Error access denied"
+     },
+     {
+      "value": 5,
+      "label": "Error serveur error"
+     },
+     {
+      "value": 6,
+      "label": "Error no response"
+     },
+     {
+      "value": 7,
+      "label": "Error parse json response"
+     },
+     {
+      "value": 8,
+      "label": "Error serveur request"
+     },
+     {
+      "value": 9,
+      "label": "Error invalid configuration"
+     }
+    ],
+    "raw": "Connected=0, Error to send request=1, Error bad request=2, Error bad authentification=3, Error access denied=4, Error serveur error=5, Error no response=6, Error parse json response=7, Error serveur request=8, Error invalid configuration=9"
+   }
+  },
+  {
+   "row": 103,
+   "apiName": "mail",
+   "nameInApi": "defaultSub",
+   "elementType": 0,
+   "displayName": "Subject"
+  },
+  {
+   "row": 104,
+   "apiName": "mail",
+   "nameInApi": "ioMailOn_id",
+   "elementType": 1,
+   "displayName": "On/Off"
+  },
+  {
+   "row": 105,
+   "apiName": "mail",
+   "nameInApi": "level2_id",
+   "elementType": 4,
+   "displayName": "Level2"
+  },
+  {
+   "row": 106,
+   "apiName": "mail",
+   "nameInApi": "mailStatus",
+   "elementType": 5,
+   "displayName": "Mail status",
+   "checksum": true,
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 0,
+      "label": ""
+     },
+     {
+      "value": 1,
+      "label": "Sending Ok"
+     },
+     {
+      "value": 2,
+      "label": "Error server name"
+     },
+     {
+      "value": 3,
+      "label": "Error init TLS callback"
+     },
+     {
+      "value": 4,
+      "label": "Error ste timeout"
+     },
+     {
+      "value": 5,
+      "label": "Error login password"
+     },
+     {
+      "value": 6,
+      "label": "Error set content type"
+     },
+     {
+      "value": 7,
+      "label": "Error write email header"
+     },
+     {
+      "value": 8,
+      "label": "Error multipart header"
+     },
+     {
+      "value": 9,
+      "label": "Error write multipart body"
+     },
+     {
+      "value": 10,
+      "label": "Error close mail body"
+     },
+     {
+      "value": 11,
+      "label": "Errorfailed connect SMTP server"
+     },
+     {
+      "value": 12,
+      "label": "Error  timeout"
+     },
+     {
+      "value": 13,
+      "label": "Error empty from address"
+     },
+     {
+      "value": 14,
+      "label": "Error no recipident"
+     }
+    ],
+    "raw": "=0,Sending Ok=1,Error server name=2;Error init TLS callback=3,Error ste timeout=4,Error login password=5,Error set content type=6,Error write email header=7,Error multipart header=8,Error write multipart body=9,Error close mail body=10,Errorfailed connect SMTP server=11,Error  timeout=12,Error empty from address=13,Error no recipident=14"
+   }
+  },
+  {
+   "row": 107,
+   "apiName": "mail",
+   "nameInApi": "offMode",
+   "elementType": 0,
+   "displayName": "Off mode"
+  },
+  {
+   "row": 108,
+   "apiName": "mail",
+   "nameInApi": "onMode",
+   "elementType": 0,
+   "displayName": "On mode"
+  },
+  {
+   "row": 109,
+   "apiName": "mail",
+   "nameInApi": "strMailOff_id",
+   "elementType": 1,
+   "displayName": "Mail Off"
+  },
+  {
+   "row": 110,
+   "apiName": "mail",
+   "nameInApi": "strMailOn_id",
+   "elementType": 1,
+   "displayName": "Mail On"
+  },
+  {
+   "row": 111,
+   "apiName": "mail",
+   "nameInApi": "strRecipient_id",
+   "elementType": 1,
+   "displayName": "Receiver",
+   "externMode": "in"
+  },
+  {
+   "row": 112,
+   "apiName": "modbus",
+   "nameInApi": "code",
+   "elementType": 0,
+   "displayName": "Code",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 113,
+   "apiName": "modbus",
+   "nameInApi": "communication",
+   "elementType": 0,
+   "displayName": "Comm.",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 114,
+   "apiName": "modbus",
+   "nameInApi": "Dependencies_id",
+   "elementType": 1,
+   "displayName": "Dependency",
+   "genericFunc": true,
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 115,
+   "apiName": "modbus",
+   "nameInApi": "ip",
+   "elementType": 0,
+   "displayName": "Ip",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "anonymize": "xx.xx.xx.xx"
+  },
+  {
+   "row": 116,
+   "apiName": "modbus",
+   "nameInApi": "nbData",
+   "elementType": 0,
+   "displayName": "Data Nb.",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 117,
+   "apiName": "modbus",
+   "nameInApi": "numSlave",
+   "elementType": 0,
+   "displayName": "Slave numb.",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 118,
+   "apiName": "modbus",
+   "nameInApi": "port",
+   "elementType": 0,
+   "displayName": "Port",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "anonymize": "xx"
+  },
+  {
+   "row": 119,
+   "apiName": "modbus",
+   "nameInApi": "Send_id",
+   "elementType": 1,
+   "displayName": "Send",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 120,
+   "apiName": "modbus",
+   "nameInApi": "sendStatus",
+   "elementType": 5,
+   "displayName": "Send status",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 0,
+      "label": "No error"
+     },
+     {
+      "value": 1,
+      "label": "Sending ok"
+     },
+     {
+      "value": 2,
+      "label": "Exception code 01"
+     },
+     {
+      "value": 3,
+      "label": "Exception code 02"
+     },
+     {
+      "value": 4,
+      "label": "Exception code 03"
+     },
+     {
+      "value": 5,
+      "label": "Exception code 04"
+     },
+     {
+      "value": 6,
+      "label": "Unknown exception code"
+     },
+     {
+      "value": 7,
+      "label": "Crc error"
+     },
+     {
+      "value": 8,
+      "label": "Command not supported"
+     }
+    ],
+    "raw": "No error=0, Sending ok=1, Exception code 01=2, Exception code 02=3, Exception code 03=4, Exception code 04=5, Unknown exception code=6, Crc error=7, Command not supported=8"
+   }
+  },
+  {
+   "row": 121,
+   "apiName": "modbus",
+   "nameInApi": "startAddr",
+   "elementType": 0,
+   "displayName": "Start address",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 122,
+   "apiName": "modbus",
+   "nameInApi": "conversion",
+   "elementType": 0,
+   "displayName": "Conversion",
+   "group": {
+    "id": 1,
+    "name": null,
+    "mode": null
+   },
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 0,
+      "label": "None"
+     },
+     {
+      "value": 1,
+      "label": "Two complements"
+     },
+     {
+      "value": 2,
+      "label": "Simple precision"
+     }
+    ],
+    "raw": "None=0, Two complements=1, Simple precision=2"
+   }
+  },
+  {
+   "row": 123,
+   "apiName": "modbus read",
+   "nameInApi": "Dependencies_id",
+   "elementType": 1,
+   "displayName": "Dependency",
+   "externMode": "out",
+   "group": {
+    "id": 1,
+    "name": "out",
+    "mode": "idx"
+   },
+   "listLimit": 0
+  },
+  {
+   "row": 124,
+   "apiName": "modbus write",
+   "nameInApi": "Dependencies_id",
+   "elementType": 1,
+   "displayName": "Dependency",
+   "externMode": "in",
+   "group": {
+    "id": 1,
+    "name": "in",
+    "mode": "idx"
+   },
+   "listLimit": 0
+  },
+  {
+   "row": 125,
+   "apiName": "mqtt",
+   "nameInApi": "bJson",
+   "elementType": 0,
+   "displayName": "Json",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 126,
+   "apiName": "mqtt",
+   "nameInApi": "dependencies_id",
+   "elementType": 0,
+   "displayName": "Dependencies",
+   "genericFunc": true,
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 131071,
+      "label": "io"
+     },
+     {
+      "value": 262143,
+      "label": "ana8"
+     },
+     {
+      "value": 327679,
+      "label": "ana16"
+     },
+     {
+      "value": 393215,
+      "label": "ana32"
+     },
+     {
+      "value": 589823,
+      "label": "str32"
+     },
+     {
+      "value": 655359,
+      "label": "str64"
+     },
+     {
+      "value": 720895,
+      "label": "str128"
+     },
+     {
+      "value": 786431,
+      "label": "str265"
+     },
+     {
+      "value": 851967,
+      "label": "str512"
+     }
+    ],
+    "raw": "io=131071, ana8=262143, ana16=327679, ana32=393215, str32=589823, str64=655359, str128=720895, str265=786431, str512=851967"
+   }
+  },
+  {
+   "row": 127,
+   "apiName": "mqtt",
+   "nameInApi": "dependencies_in_id",
+   "elementType": 1,
+   "displayName": "Output",
+   "genericFunc": true,
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 128,
+   "apiName": "mqtt",
+   "nameInApi": "dependencies_out_id",
+   "elementType": 1,
+   "displayName": "Input",
+   "genericFunc": true,
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 129,
+   "apiName": "mqtt",
+   "nameInApi": "strKey_id",
+   "elementType": 1,
+   "displayName": "Key",
+   "genericFunc": true,
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 130,
+   "apiName": "mqtt",
+   "nameInApi": "strUrl_id",
+   "elementType": 1,
+   "displayName": "Url",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "anonymize": "§pattern§"
+  },
+  {
+   "row": 131,
+   "apiName": "mqtt all",
+   "nameInApi": "strKey_id",
+   "elementType": 1,
+   "displayName": "Key",
+   "group": {
+    "id": 1,
+    "name": "In/out",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 132,
+   "apiName": "mqtt all",
+   "nameInApi": "dependencies_id",
+   "elementType": 0,
+   "displayName": "Dependencies",
+   "group": {
+    "id": 1,
+    "name": "In/out",
+    "mode": "idx"
+   },
+   "listLimit": 0,
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 131071,
+      "label": "io"
+     },
+     {
+      "value": 262143,
+      "label": "ana8"
+     },
+     {
+      "value": 327679,
+      "label": "ana16"
+     },
+     {
+      "value": 393215,
+      "label": "ana32"
+     },
+     {
+      "value": 589823,
+      "label": "str32"
+     },
+     {
+      "value": 655359,
+      "label": "str64"
+     },
+     {
+      "value": 720895,
+      "label": "str128"
+     },
+     {
+      "value": 786431,
+      "label": "str265"
+     },
+     {
+      "value": 851967,
+      "label": "str512"
+     }
+    ],
+    "raw": "io=131071, ana8=262143, ana16=327679, ana32=393215, str32=589823, str64=655359, str128=720895, str265=786431, str512=851967"
+   }
+  },
+  {
+   "row": 133,
+   "apiName": "mqtt all",
+   "nameInApi": "dependencies_in_id",
+   "elementType": 1,
+   "displayName": "Output",
+   "group": {
+    "id": 1,
+    "name": "In/out",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 134,
+   "apiName": "mqtt all",
+   "nameInApi": "dependencies_out_id",
+   "elementType": 1,
+   "displayName": "Input",
+   "group": {
+    "id": 1,
+    "name": "In/out",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 135,
+   "apiName": "mqtt pub",
+   "nameInApi": "strKey_id",
+   "elementType": 1,
+   "displayName": "Key",
+   "group": {
+    "id": 1,
+    "name": "in",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 136,
+   "apiName": "mqtt pub",
+   "nameInApi": "dependencies_id",
+   "elementType": 0,
+   "displayName": "Dependencies",
+   "group": {
+    "id": 1,
+    "name": "in",
+    "mode": "idx"
+   },
+   "listLimit": 0,
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 131071,
+      "label": "io"
+     },
+     {
+      "value": 262143,
+      "label": "ana8"
+     },
+     {
+      "value": 327679,
+      "label": "ana16"
+     },
+     {
+      "value": 393215,
+      "label": "ana32"
+     },
+     {
+      "value": 589823,
+      "label": "str32"
+     },
+     {
+      "value": 655359,
+      "label": "str64"
+     },
+     {
+      "value": 720895,
+      "label": "str128"
+     },
+     {
+      "value": 786431,
+      "label": "str265"
+     },
+     {
+      "value": 851967,
+      "label": "str512"
+     }
+    ],
+    "raw": "io=131071, ana8=262143, ana16=327679, ana32=393215, str32=589823, str64=655359, str128=720895, str265=786431, str512=851967"
+   }
+  },
+  {
+   "row": 137,
+   "apiName": "mqtt pub",
+   "nameInApi": "dependencies_in_id",
+   "elementType": 1,
+   "displayName": "Output",
+   "group": {
+    "id": 1,
+    "name": "in",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 138,
+   "apiName": "mqtt pub",
+   "nameInApi": "dependencies_out_id",
+   "elementType": 1,
+   "displayName": "Input",
+   "group": {
+    "id": 1,
+    "name": "in",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 139,
+   "apiName": "mqtt sub",
+   "nameInApi": "strKey_id",
+   "elementType": 1,
+   "displayName": "Key",
+   "group": {
+    "id": 1,
+    "name": "out",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 140,
+   "apiName": "mqtt sub",
+   "nameInApi": "dependencies_id",
+   "elementType": 0,
+   "displayName": "Dependencies",
+   "group": {
+    "id": 1,
+    "name": "out",
+    "mode": "idx"
+   },
+   "listLimit": 0,
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 131071,
+      "label": "io"
+     },
+     {
+      "value": 262143,
+      "label": "ana8"
+     },
+     {
+      "value": 327679,
+      "label": "ana16"
+     },
+     {
+      "value": 393215,
+      "label": "ana32"
+     },
+     {
+      "value": 589823,
+      "label": "str32"
+     },
+     {
+      "value": 655359,
+      "label": "str64"
+     },
+     {
+      "value": 720895,
+      "label": "str128"
+     },
+     {
+      "value": 786431,
+      "label": "str265"
+     },
+     {
+      "value": 851967,
+      "label": "str512"
+     }
+    ],
+    "raw": "io=131071, ana8=262143, ana16=327679, ana32=393215, str32=589823, str64=655359, str128=720895, str265=786431, str512=851967"
+   }
+  },
+  {
+   "row": 141,
+   "apiName": "mqtt sub",
+   "nameInApi": "dependencies_in_id",
+   "elementType": 1,
+   "displayName": "Output",
+   "group": {
+    "id": 1,
+    "name": "out",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 142,
+   "apiName": "mqtt sub",
+   "nameInApi": "dependencies_out_id",
+   "elementType": 1,
+   "displayName": "Input",
+   "group": {
+    "id": 1,
+    "name": "out",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 143,
+   "apiName": "parserjson",
+   "nameInApi": "dependencies_id",
+   "elementType": 0,
+   "displayName": "Type",
+   "group": {
+    "id": 1,
+    "name": "key",
+    "mode": "idx"
+   },
+   "listLimit": 0,
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 131071,
+      "label": "io"
+     },
+     {
+      "value": 262143,
+      "label": "ana8"
+     },
+     {
+      "value": 327679,
+      "label": "ana16"
+     },
+     {
+      "value": 393215,
+      "label": "ana32"
+     },
+     {
+      "value": 589823,
+      "label": "str32"
+     },
+     {
+      "value": 655359,
+      "label": "str64"
+     },
+     {
+      "value": 720895,
+      "label": "str128"
+     },
+     {
+      "value": 786431,
+      "label": "str265"
+     },
+     {
+      "value": 851967,
+      "label": "str512"
+     }
+    ],
+    "raw": "io=131071, ana8=262143, ana16=327679, ana32=393215, str32=589823, str64=655359, str128=720895, str265=786431, str512=851967"
+   }
+  },
+  {
+   "row": 144,
+   "apiName": "parserjson",
+   "nameInApi": "dependencies_out_id",
+   "elementType": 1,
+   "displayName": "Output",
+   "group": {
+    "id": 1,
+    "name": "key",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 145,
+   "apiName": "parserjson",
+   "nameInApi": "strBody_id",
+   "elementType": 1,
+   "displayName": "Content string",
+   "externMode": "in",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 146,
+   "apiName": "parserjson",
+   "nameInApi": "strKey_id",
+   "elementType": 1,
+   "displayName": "Key",
+   "group": {
+    "id": 1,
+    "name": "key",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 147,
+   "apiName": "parsing",
+   "nameInApi": "type",
+   "elementType": 0,
+   "displayName": "Type",
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 0,
+      "label": "io"
+     },
+     {
+      "value": 1,
+      "label": "ana"
+     }
+    ],
+    "raw": "io=0,ana=1"
+   }
+  },
+  {
+   "row": 148,
+   "apiName": "parsing",
+   "nameInApi": "linkObj_id",
+   "elementType": 1,
+   "displayName": "Destination",
+   "externMode": "out"
+  },
+  {
+   "row": 149,
+   "apiName": "parsing",
+   "nameInApi": "strOn_id",
+   "elementType": 1,
+   "displayName": "Sms On"
+  },
+  {
+   "row": 150,
+   "apiName": "parsing",
+   "nameInApi": "strOff_id",
+   "elementType": 1,
+   "displayName": "Sms Off"
+  },
+  {
+   "row": 151,
+   "apiName": "pingwd",
+   "nameInApi": "Enable_id",
+   "elementType": 1,
+   "displayName": "Enable"
+  },
+  {
+   "row": 152,
+   "apiName": "pingwd",
+   "nameInApi": "Fault_id",
+   "elementType": 1,
+   "displayName": "Fault"
+  },
+  {
+   "row": 153,
+   "apiName": "pingwd",
+   "nameInApi": "ioFault_id",
+   "elementType": 1,
+   "displayName": "Fault"
+  },
+  {
+   "row": 154,
+   "apiName": "pingwd",
+   "nameInApi": "ioInput_id",
+   "elementType": 1,
+   "displayName": "Enable"
+  },
+  {
+   "row": 155,
+   "apiName": "pingwd",
+   "nameInApi": "ipDestination",
+   "elementType": 0,
+   "displayName": "Ip destination",
+   "anonymize": "xx.xx.xx.xx"
+  },
+  {
+   "row": 156,
+   "apiName": "pingwd",
+   "nameInApi": "nbRetry",
+   "elementType": 0,
+   "displayName": "Nb retry"
+  },
+  {
+   "row": 157,
+   "apiName": "pingwd",
+   "nameInApi": "timeInterval",
+   "elementType": 0,
+   "displayName": "Time interv."
+  },
+  {
+   "row": 158,
+   "apiName": "planning",
+   "nameInApi": "endDate",
+   "elementType": 0,
+   "displayName": "End date",
+   "enumOrDecoder": {
+    "kind": "decoder",
+    "decoder": "Decoder_PlanningDate"
+   }
+  },
+  {
+   "row": 159,
+   "apiName": "planning",
+   "nameInApi": "endTime",
+   "elementType": 0,
+   "displayName": "End time",
+   "enumOrDecoder": {
+    "kind": "decoder",
+    "decoder": "Decoder_PlanningTime"
+   }
+  },
+  {
+   "row": 160,
+   "apiName": "planning",
+   "nameInApi": "level2_id",
+   "elementType": 4,
+   "displayName": "Level2"
+  },
+  {
+   "row": 161,
+   "apiName": "planning",
+   "nameInApi": "Output_id",
+   "elementType": 1,
+   "displayName": "Output",
+   "enumOrDecoder": {
+    "kind": "flag",
+    "flag": "not_level2_id"
+   }
+  },
+  {
+   "row": 162,
+   "apiName": "planning",
+   "nameInApi": "rec",
+   "elementType": 0,
+   "displayName": "recurence"
+  },
+  {
+   "row": 163,
+   "apiName": "planning",
+   "nameInApi": "Send_id",
+   "elementType": 1,
+   "displayName": "Enable",
+   "enumOrDecoder": {
+    "kind": "flag",
+    "flag": "not_level2_id"
+   }
+  },
+  {
+   "row": 164,
+   "apiName": "planning",
+   "nameInApi": "startDate",
+   "elementType": 0,
+   "displayName": "Start date",
+   "enumOrDecoder": {
+    "kind": "decoder",
+    "decoder": "Decoder_PlanningDate"
+   }
+  },
+  {
+   "row": 165,
+   "apiName": "planning",
+   "nameInApi": "startTime",
+   "elementType": 0,
+   "displayName": "Start time",
+   "enumOrDecoder": {
+    "kind": "decoder",
+    "decoder": "Decoder_PlanningTime"
+   }
+  },
+  {
+   "row": 166,
+   "apiName": "planning",
+   "nameInApi": "value",
+   "elementType": 0,
+   "displayName": "Value"
+  },
+  {
+   "row": 167,
+   "apiName": "planning",
+   "nameInApi": "bRecAnnual",
+   "elementType": 0,
+   "displayName": "Annual recur."
+  },
+  {
+   "row": 168,
+   "apiName": "player",
+   "nameInApi": "serverName",
+   "elementType": 0,
+   "displayName": "Server name",
+   "anonymize": "xxx"
+  },
+  {
+   "row": 169,
+   "apiName": "player",
+   "nameInApi": "type",
+   "elementType": 9,
+   "displayName": "Type"
+  },
+  {
+   "row": 170,
+   "apiName": "player",
+   "nameInApi": "status",
+   "elementType": 5,
+   "displayName": "Status"
+  },
+  {
+   "row": 171,
+   "apiName": "player",
+   "nameInApi": "strTitre_id",
+   "elementType": 1,
+   "displayName": "Titre",
+   "xdisplay": 1
+  },
+  {
+   "row": 172,
+   "apiName": "player",
+   "nameInApi": "strArtiste_id",
+   "elementType": 1,
+   "displayName": "Artiste",
+   "xdisplay": 1
+  },
+  {
+   "row": 173,
+   "apiName": "player",
+   "nameInApi": "anaTimelapse_id",
+   "elementType": 1,
+   "displayName": "Timelapse",
+   "xdisplay": 1
+  },
+  {
+   "row": 174,
+   "apiName": "player",
+   "nameInApi": "anaLoop_id",
+   "elementType": 1,
+   "displayName": "Loop mode",
+   "xdisplay": 1
+  },
+  {
+   "row": 175,
+   "apiName": "player",
+   "nameInApi": "ioUpVolum_id",
+   "elementType": 1,
+   "displayName": "Up volum",
+   "xdisplay": 1
+  },
+  {
+   "row": 176,
+   "apiName": "player",
+   "nameInApi": "ioDownVolum_id",
+   "elementType": 1,
+   "displayName": "Down Volum",
+   "xdisplay": 1
+  },
+  {
+   "row": 177,
+   "apiName": "player",
+   "nameInApi": "ioMute_id",
+   "elementType": 1,
+   "displayName": "Mute"
+  },
+  {
+   "row": 178,
+   "apiName": "player",
+   "nameInApi": "ioPause_id",
+   "elementType": 1,
+   "displayName": "Pause",
+   "xdisplay": 1
+  },
+  {
+   "row": 179,
+   "apiName": "player",
+   "nameInApi": "ioNext_id",
+   "elementType": 1,
+   "displayName": "Next",
+   "xdisplay": 1
+  },
+  {
+   "row": 180,
+   "apiName": "player",
+   "nameInApi": "ioPrevious_id",
+   "elementType": 1,
+   "displayName": "Previous",
+   "xdisplay": 1
+  },
+  {
+   "row": 181,
+   "apiName": "player",
+   "nameInApi": "ioRandom_id",
+   "elementType": 1,
+   "displayName": "Random",
+   "xdisplay": 1
+  },
+  {
+   "row": 182,
+   "apiName": "preset",
+   "nameInApi": "anaCommand_id",
+   "elementType": 1,
+   "displayName": "Consign"
+  },
+  {
+   "row": 183,
+   "apiName": "preset",
+   "nameInApi": "enableSpeedTrans",
+   "elementType": 0,
+   "displayName": "X Dimmer mode"
+  },
+  {
+   "row": 184,
+   "apiName": "preset",
+   "nameInApi": "ioOnOff_id",
+   "elementType": 1,
+   "displayName": "On/Off"
+  },
+  {
+   "row": 185,
+   "apiName": "preset",
+   "nameInApi": "off",
+   "elementType": 0,
+   "displayName": "Off"
+  },
+  {
+   "row": 186,
+   "apiName": "preset",
+   "nameInApi": "offMode",
+   "elementType": 0,
+   "displayName": "Off value enable"
+  },
+  {
+   "row": 187,
+   "apiName": "preset",
+   "nameInApi": "on",
+   "elementType": 0,
+   "displayName": "On"
+  },
+  {
+   "row": 188,
+   "apiName": "preset",
+   "nameInApi": "speedTransition",
+   "elementType": 0,
+   "displayName": "Speed trans."
+  },
+  {
+   "row": 189,
+   "apiName": "preset",
+   "nameInApi": "unit",
+   "elementType": 0,
+   "displayName": "Unit"
+  },
+  {
+   "row": 190,
+   "apiName": "push",
+   "nameInApi": "address_id",
+   "elementType": 1,
+   "displayName": "Address",
+   "anonymize": "xx.xx.xx.xx"
+  },
+  {
+   "row": 191,
+   "apiName": "push",
+   "nameInApi": "authMode",
+   "elementType": 0,
+   "displayName": "Auth mode"
+  },
+  {
+   "row": 192,
+   "apiName": "push",
+   "nameInApi": "errorCode",
+   "elementType": 9,
+   "displayName": "error code"
+  },
+  {
+   "row": 193,
+   "apiName": "push",
+   "nameInApi": "method",
+   "elementType": 0,
+   "displayName": "Method"
+  },
+  {
+   "row": 194,
+   "apiName": "push",
+   "nameInApi": "minify",
+   "elementType": 0,
+   "displayName": "Minify"
+  },
+  {
+   "row": 195,
+   "apiName": "push",
+   "nameInApi": "offBody_id",
+   "elementType": 1,
+   "displayName": "Off body",
+   "anonymize": "§pattern§"
+  },
+  {
+   "row": 196,
+   "apiName": "push",
+   "nameInApi": "offMode",
+   "elementType": 0,
+   "displayName": "Off mode"
+  },
+  {
+   "row": 197,
+   "apiName": "push",
+   "nameInApi": "offUri_id",
+   "elementType": 1,
+   "displayName": "Off URL",
+   "anonymize": "§pattern§"
+  },
+  {
+   "row": 198,
+   "apiName": "push",
+   "nameInApi": "on_id",
+   "elementType": 1,
+   "displayName": "On/Off"
+  },
+  {
+   "row": 199,
+   "apiName": "push",
+   "nameInApi": "onBody_id",
+   "elementType": 1,
+   "displayName": "On body",
+   "anonymize": "§pattern§"
+  },
+  {
+   "row": 200,
+   "apiName": "push",
+   "nameInApi": "onMode",
+   "elementType": 0,
+   "displayName": "On mode"
+  },
+  {
+   "row": 201,
+   "apiName": "push",
+   "nameInApi": "onUri_id",
+   "elementType": 1,
+   "displayName": "On URL",
+   "anonymize": "§pattern§"
+  },
+  {
+   "row": 202,
+   "apiName": "push",
+   "nameInApi": "password",
+   "elementType": 0,
+   "displayName": "Password",
+   "anonymize": "xxxxx"
+  },
+  {
+   "row": 203,
+   "apiName": "push",
+   "nameInApi": "port",
+   "elementType": 0,
+   "displayName": "Port",
+   "anonymize": "xx"
+  },
+  {
+   "row": 204,
+   "apiName": "push",
+   "nameInApi": "response_id",
+   "elementType": 1,
+   "displayName": "Response"
+  },
+  {
+   "row": 205,
+   "apiName": "push",
+   "nameInApi": "status_id",
+   "elementType": 1,
+   "displayName": "Status"
+  },
+  {
+   "row": 206,
+   "apiName": "push",
+   "nameInApi": "tlsMode",
+   "elementType": 0,
+   "displayName": "Tls mode"
+  },
+  {
+   "row": 207,
+   "apiName": "push",
+   "nameInApi": "username",
+   "elementType": 0,
+   "displayName": "Username",
+   "anonymize": "xxxx"
+  },
+  {
+   "row": 208,
+   "apiName": "rule",
+   "nameInApi": "ioEnable_id",
+   "elementType": 1,
+   "displayName": "Enable"
+  },
+  {
+   "row": 209,
+   "apiName": "rule",
+   "nameInApi": "ioResult_id",
+   "elementType": 1,
+   "displayName": "Result"
+  },
+  {
+   "row": 210,
+   "apiName": "scene",
+   "nameInApi": "ioEnable_id",
+   "elementType": 1,
+   "displayName": "Enable"
+  },
+  {
+   "row": 211,
+   "apiName": "scene",
+   "nameInApi": "ruleList",
+   "elementType": 2,
+   "displayName": "Rules"
+  },
+  {
+   "row": 212,
+   "apiName": "sending",
+   "nameInApi": "linkObj_id",
+   "elementType": 1,
+   "displayName": "Source",
+   "externMode": "in"
+  },
+  {
+   "row": 213,
+   "apiName": "sending",
+   "nameInApi": "strOn_id",
+   "elementType": 1,
+   "displayName": "Sms On"
+  },
+  {
+   "row": 214,
+   "apiName": "sending",
+   "nameInApi": "strOff_id",
+   "elementType": 1,
+   "displayName": "Sms Off"
+  },
+  {
+   "row": 215,
+   "apiName": "sending",
+   "nameInApi": "strRecept_id",
+   "elementType": 1,
+   "displayName": "Phone number",
+   "anonymize": "+xxx xx xx xx"
+  },
+  {
+   "row": 216,
+   "apiName": "str128",
+   "nameInApi": "virtualVariable_Id",
+   "elementType": 1
+  },
+  {
+   "row": 217,
+   "apiName": "str256",
+   "nameInApi": "virtualVariable_Id",
+   "elementType": 1
+  },
+  {
+   "row": 218,
+   "apiName": "str32",
+   "nameInApi": "virtualVariable_Id",
+   "elementType": 1
+  },
+  {
+   "row": 219,
+   "apiName": "str512",
+   "nameInApi": "virtualVariable_Id",
+   "elementType": 1
+  },
+  {
+   "row": 220,
+   "apiName": "str64",
+   "nameInApi": "virtualVariable_Id",
+   "elementType": 1
+  },
+  {
+   "row": 221,
+   "apiName": "switch",
+   "nameInApi": "autoOff",
+   "elementType": 0,
+   "displayName": "Auto off"
+  },
+  {
+   "row": 222,
+   "apiName": "switch",
+   "nameInApi": "clickSpeed",
+   "elementType": 0,
+   "displayName": "Click speed"
+  },
+  {
+   "row": 223,
+   "apiName": "switch",
+   "nameInApi": "ioIn_id",
+   "elementType": 1,
+   "displayName": "Set"
+  },
+  {
+   "row": 224,
+   "apiName": "switch",
+   "nameInApi": "ioIn2_id",
+   "elementType": 1,
+   "displayName": "Reset"
+  },
+  {
+   "row": 225,
+   "apiName": "switch",
+   "nameInApi": "ioOut_id",
+   "elementType": 1,
+   "displayName": "Output"
+  },
+  {
+   "row": 226,
+   "apiName": "switch",
+   "nameInApi": "ioOut2_id",
+   "elementType": 1,
+   "displayName": "Long click"
+  },
+  {
+   "row": 227,
+   "apiName": "switchebx",
+   "nameInApi": "codeExt",
+   "elementType": 0,
+   "displayName": "Code ext",
+   "anonymize": "xx"
+  },
+  {
+   "row": 228,
+   "apiName": "thermostat",
+   "nameInApi": "anaCurrSetPoint_id",
+   "elementType": 1,
+   "displayName": "Set-point",
+   "xdisplay": 1
+  },
+  {
+   "row": 229,
+   "apiName": "thermostat",
+   "nameInApi": "anaMeasure_id",
+   "elementType": 1,
+   "displayName": "Measure",
+   "xdisplay": 1
+  },
+  {
+   "row": 230,
+   "apiName": "thermostat",
+   "nameInApi": "faultTime",
+   "elementType": 0,
+   "displayName": "Fault time"
+  },
+  {
+   "row": 231,
+   "apiName": "thermostat",
+   "nameInApi": "hysteresis",
+   "elementType": 0,
+   "displayName": "Hysteresis"
+  },
+  {
+   "row": 232,
+   "apiName": "thermostat",
+   "nameInApi": "invMode",
+   "elementType": 0,
+   "displayName": "Reverse mode"
+  },
+  {
+   "row": 233,
+   "apiName": "thermostat",
+   "nameInApi": "ioComfort_id",
+   "elementType": 1,
+   "displayName": "Comfort"
+  },
+  {
+   "row": 234,
+   "apiName": "thermostat",
+   "nameInApi": "ioEco_id",
+   "elementType": 1,
+   "displayName": "Eco"
+  },
+  {
+   "row": 235,
+   "apiName": "thermostat",
+   "nameInApi": "ioFault_id",
+   "elementType": 1,
+   "displayName": "Fault"
+  },
+  {
+   "row": 236,
+   "apiName": "thermostat",
+   "nameInApi": "ioNoFrost_id",
+   "elementType": 1,
+   "displayName": "No Frost"
+  },
+  {
+   "row": 237,
+   "apiName": "thermostat",
+   "nameInApi": "ioOnOff_id",
+   "elementType": 1,
+   "displayName": "On/Off"
+  },
+  {
+   "row": 238,
+   "apiName": "thermostat",
+   "nameInApi": "ioOutput_id",
+   "elementType": 1,
+   "displayName": "Output",
+   "xdisplay": 1
+  },
+  {
+   "row": 239,
+   "apiName": "thermostat",
+   "nameInApi": "safeMode",
+   "elementType": 0,
+   "displayName": "Safe mode"
+  },
+  {
+   "row": 240,
+   "apiName": "thermostat",
+   "nameInApi": "setPointComfort",
+   "elementType": 0,
+   "displayName": "Comfort"
+  },
+  {
+   "row": 241,
+   "apiName": "thermostat",
+   "nameInApi": "setPointEco",
+   "elementType": 0,
+   "displayName": "Eco"
+  },
+  {
+   "row": 242,
+   "apiName": "thermostat",
+   "nameInApi": "setPointNoFrost",
+   "elementType": 0,
+   "displayName": "No frost"
+  },
+  {
+   "row": 243,
+   "apiName": "timer",
+   "nameInApi": "anaCounter1_id",
+   "elementType": 1,
+   "displayName": "Count."
+  },
+  {
+   "row": 244,
+   "apiName": "timer",
+   "nameInApi": "anaCounter2_id",
+   "elementType": 1,
+   "displayName": "Count.(Tb)"
+  },
+  {
+   "row": 245,
+   "apiName": "timer",
+   "nameInApi": "anaTime1_id",
+   "elementType": 1,
+   "displayName": "Set(Ta)"
+  },
+  {
+   "row": 246,
+   "apiName": "timer",
+   "nameInApi": "anaTime2_id",
+   "elementType": 1,
+   "displayName": "Set(Tb)"
+  },
+  {
+   "row": 247,
+   "apiName": "timer",
+   "nameInApi": "bOnOff",
+   "elementType": 0,
+   "displayName": "On/Off mode"
+  },
+  {
+   "row": 248,
+   "apiName": "timer",
+   "nameInApi": "bSecond",
+   "elementType": 0,
+   "displayName": "Second"
+  },
+  {
+   "row": 249,
+   "apiName": "timer",
+   "nameInApi": "bSingle",
+   "elementType": 0,
+   "displayName": "Hold mode"
+  },
+  {
+   "row": 250,
+   "apiName": "timer",
+   "nameInApi": "ioEnable_id",
+   "elementType": 1,
+   "displayName": "Enable/Rst"
+  },
+  {
+   "row": 251,
+   "apiName": "timer",
+   "nameInApi": "ioOut_id",
+   "elementType": 1,
+   "displayName": "Output"
+  },
+  {
+   "row": 252,
+   "apiName": "timer",
+   "nameInApi": "ioStart_id",
+   "elementType": 1,
+   "displayName": "Start"
+  },
+  {
+   "row": 253,
+   "apiName": "weather",
+   "nameInApi": "anaClouds_id",
+   "elementType": 1,
+   "displayName": "Clouds day",
+   "group": {
+    "id": 6,
+    "name": "clouds",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 254,
+   "apiName": "weather",
+   "nameInApi": "anaCurentClouds_id",
+   "elementType": 1,
+   "displayName": "Clouds",
+   "group": {
+    "id": 1,
+    "name": "current",
+    "mode": "id"
+   }
+  },
+  {
+   "row": 255,
+   "apiName": "weather",
+   "nameInApi": "anaCurentHumidity_id",
+   "elementType": 1,
+   "displayName": "Humidity",
+   "group": {
+    "id": 1,
+    "name": "current",
+    "mode": "id"
+   },
+   "widget": 1,
+   "xdisplay": 1
+  },
+  {
+   "row": 256,
+   "apiName": "weather",
+   "nameInApi": "anaCurentLevels_id",
+   "elementType": 1,
+   "displayName": "Levels",
+   "group": {
+    "id": 1,
+    "name": "current",
+    "mode": "id"
+   },
+   "widget": 1,
+   "xdisplay": 1,
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 0,
+      "label": "Sun"
+     },
+     {
+      "value": 1,
+      "label": "Sun clouds"
+     },
+     {
+      "value": 2,
+      "label": "Clowed"
+     },
+     {
+      "value": 3,
+      "label": "Mist"
+     },
+     {
+      "value": 4,
+      "label": "Rain"
+     },
+     {
+      "value": 5,
+      "label": "Thunder"
+     },
+     {
+      "value": 6,
+      "label": "Snow"
+     }
+    ],
+    "raw": "Sun=0, Sun clouds=1, Clowed=2, Mist=3 , Rain=4, Thunder=5, Snow=6"
+   }
+  },
+  {
+   "row": 257,
+   "apiName": "weather",
+   "nameInApi": "anaCurentPressure_id",
+   "elementType": 1,
+   "displayName": "Pressure",
+   "group": {
+    "id": 1,
+    "name": "current",
+    "mode": "id"
+   },
+   "widget": 1,
+   "xdisplay": 1
+  },
+  {
+   "row": 258,
+   "apiName": "weather",
+   "nameInApi": "anaCurentSunrise_id",
+   "elementType": 1,
+   "displayName": "Sunrise",
+   "group": {
+    "id": 1,
+    "name": "current",
+    "mode": "id"
+   },
+   "widget": 1,
+   "xdisplay": 1
+  },
+  {
+   "row": 259,
+   "apiName": "weather",
+   "nameInApi": "anaCurentSunset_id",
+   "elementType": 1,
+   "displayName": "Sunset",
+   "group": {
+    "id": 1,
+    "name": "current",
+    "mode": "id"
+   },
+   "widget": 1,
+   "xdisplay": 1
+  },
+  {
+   "row": 260,
+   "apiName": "weather",
+   "nameInApi": "anaCurentTemp_id",
+   "elementType": 1,
+   "displayName": "Temperature",
+   "group": {
+    "id": 1,
+    "name": "current",
+    "mode": "id"
+   },
+   "widget": 1,
+   "xdisplay": 1
+  },
+  {
+   "row": 261,
+   "apiName": "weather",
+   "nameInApi": "anaCurentWindSpeed_id",
+   "elementType": 1,
+   "displayName": "Wind speed",
+   "group": {
+    "id": 1,
+    "name": "current",
+    "mode": "id"
+   },
+   "widget": 1,
+   "xdisplay": 1
+  },
+  {
+   "row": 262,
+   "apiName": "weather",
+   "nameInApi": "anaHumidity_id",
+   "elementType": 1,
+   "displayName": "Humidity day",
+   "group": {
+    "id": 4,
+    "name": "humidity",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 263,
+   "apiName": "weather",
+   "nameInApi": "anaLevels_id",
+   "elementType": 1,
+   "displayName": "Levels day",
+   "group": {
+    "id": 7,
+    "name": "levels",
+    "mode": "idx"
+   },
+   "widget": 4,
+   "xdisplay": 3,
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 0,
+      "label": "Sun"
+     },
+     {
+      "value": 1,
+      "label": "Sun clouds"
+     },
+     {
+      "value": 2,
+      "label": "Clowed"
+     },
+     {
+      "value": 3,
+      "label": "Mist"
+     },
+     {
+      "value": 4,
+      "label": "Rain"
+     },
+     {
+      "value": 5,
+      "label": "Thunder"
+     },
+     {
+      "value": 6,
+      "label": "Snow"
+     }
+    ],
+    "raw": "Sun=0, Sun clouds=1, Clowed=2, Mist=3 , Rain=4, Thunder=5, Snow=6"
+   }
+  },
+  {
+   "row": 264,
+   "apiName": "weather",
+   "nameInApi": "anaPressure_id",
+   "elementType": 1,
+   "displayName": "Pressure day",
+   "group": {
+    "id": 3,
+    "name": "pressure",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 265,
+   "apiName": "weather",
+   "nameInApi": "anaTemp_id",
+   "elementType": 1,
+   "displayName": "Temperature day",
+   "group": {
+    "id": 2,
+    "name": "temperature",
+    "mode": "idx"
+   },
+   "widget": 4,
+   "xdisplay": 3
+  },
+  {
+   "row": 266,
+   "apiName": "weather",
+   "nameInApi": "anaWindSpeed_id",
+   "elementType": 1,
+   "displayName": "Wind speed day",
+   "group": {
+    "id": 5,
+    "name": "wind speed",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 267,
+   "apiName": "weather",
+   "nameInApi": "apiKey",
+   "elementType": 0,
+   "displayName": "Api key",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "anonymize": "xxxx"
+  },
+  {
+   "row": 268,
+   "apiName": "weather",
+   "nameInApi": "bEnable",
+   "elementType": 0,
+   "displayName": "Enable",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 269,
+   "apiName": "weather",
+   "nameInApi": "ioCurentDayOn_id",
+   "elementType": 1,
+   "displayName": "Day/Night",
+   "group": {
+    "id": 1,
+    "name": "current",
+    "mode": "id"
+   }
+  },
+  {
+   "row": 270,
+   "apiName": "weather",
+   "nameInApi": "strPosition_id",
+   "elementType": 1,
+   "displayName": "GPS position",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "anonymize": "xxxxx,xxxxx"
+  },
+  {
+   "row": 271,
+   "apiName": "weather",
+   "nameInApi": "weatherStatus",
+   "elementType": 9,
+   "displayName": "Status",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "checksum": true
+  },
+  {
+   "row": 272,
+   "apiName": "wiegand",
+   "nameInApi": "codeExt",
+   "elementType": 0,
+   "displayName": "Code ext",
+   "anonymize": "xx"
+  },
+  {
+   "row": 273,
+   "apiName": "wiegand",
+   "nameInApi": "bConnect",
+   "elementType": 5,
+   "displayName": "Connect"
+  },
+  {
+   "row": 274,
+   "apiName": "wiegand",
+   "nameInApi": "strCurrentCode_id",
+   "elementType": 1,
+   "displayName": "Current code",
+   "anonymize": "xxxx"
+  },
+  {
+   "row": 275,
+   "apiName": "wiegand",
+   "nameInApi": "ioDoor_id",
+   "elementType": 1,
+   "displayName": "Door"
+  },
+  {
+   "row": 276,
+   "apiName": "wiegand",
+   "nameInApi": "ioAlarm_id",
+   "elementType": 1,
+   "displayName": "Alarm"
+  },
+  {
+   "row": 277,
+   "apiName": "wiegand",
+   "nameInApi": "ioDoorState_id",
+   "elementType": 1,
+   "displayName": "Door state"
+  },
+  {
+   "row": 278,
+   "apiName": "wiegand",
+   "nameInApi": "ioAlarmState_id",
+   "elementType": 1,
+   "displayName": "Alarm state"
+  },
+  {
+   "row": 279,
+   "apiName": "x010v",
+   "nameInApi": "anaCommand_id",
+   "elementType": 1,
+   "displayName": "Consign",
+   "group": {
+    "id": 1,
+    "name": "in",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 280,
+   "apiName": "x010v",
+   "nameInApi": "anaLevel_id",
+   "elementType": 1,
+   "displayName": "Level",
+   "group": {
+    "id": 1,
+    "name": "in",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 281,
+   "apiName": "x010v",
+   "nameInApi": "codeExt",
+   "elementType": 0,
+   "displayName": "Code ext",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "anonymize": "xx"
+  },
+  {
+   "row": 282,
+   "apiName": "x010v",
+   "nameInApi": "ioOn_id",
+   "elementType": 1,
+   "displayName": "On/Off",
+   "group": {
+    "id": 1,
+    "name": "in",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 283,
+   "apiName": "x010v",
+   "nameInApi": "ioOnAll",
+   "elementType": 0,
+   "displayName": "On/Off All",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 284,
+   "apiName": "x010v",
+   "nameInApi": "ioOnAll_id",
+   "elementType": 1,
+   "displayName": "On/Off All",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 285,
+   "apiName": "x200",
+   "nameInApi": "anaOrpVal_id",
+   "elementType": 1,
+   "displayName": "Analog ORP",
+   "group": {
+    "id": 2,
+    "name": "orp",
+    "mode": "all"
+   }
+  },
+  {
+   "row": 286,
+   "apiName": "x200",
+   "nameInApi": "anaPhVal_id",
+   "elementType": 1,
+   "displayName": "Analog PH",
+   "group": {
+    "id": 1,
+    "name": "ph",
+    "mode": "all"
+   }
+  },
+  {
+   "row": 287,
+   "apiName": "x200",
+   "nameInApi": "nbChannel",
+   "elementType": 0,
+   "displayName": "Nb channel",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 288,
+   "apiName": "x24d",
+   "nameInApi": "bVersion2",
+   "elementType": 0,
+   "displayName": "Version2",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 289,
+   "apiName": "x24d",
+   "nameInApi": "codeExt",
+   "elementType": 0,
+   "displayName": "Code ext",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "anonymize": "xx"
+  },
+  {
+   "row": 290,
+   "apiName": "x24d",
+   "nameInApi": "ioInput_id",
+   "elementType": 1,
+   "displayName": "Digital input",
+   "group": {
+    "id": 1,
+    "name": "in",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 291,
+   "apiName": "x400",
+   "nameInApi": "anaOutputVal_id",
+   "elementType": 1,
+   "displayName": "Analog value",
+   "group": {
+    "id": 1,
+    "name": "in",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 292,
+   "apiName": "x400",
+   "nameInApi": "caliber",
+   "elementType": 0,
+   "displayName": "Caliber",
+   "group": {
+    "id": 1,
+    "name": "in",
+    "mode": "idx"
+   },
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 1,
+      "label": "10A"
+     },
+     {
+      "value": 2,
+      "label": "20A"
+     },
+     {
+      "value": 3,
+      "label": "50A"
+     },
+     {
+      "value": 4,
+      "label": "100A"
+     }
+    ],
+    "raw": "10A=1, 20A=2, 50A=3, 100A=4"
+   }
+  },
+  {
+   "row": 293,
+   "apiName": "x400",
+   "nameInApi": "nbChannel",
+   "elementType": 0,
+   "displayName": "Channel nb",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 294,
+   "apiName": "x4fp",
+   "nameInApi": "codeExt",
+   "elementType": 0,
+   "displayName": "Code ext",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "anonymize": "xx"
+  },
+  {
+   "row": 295,
+   "apiName": "x4fp",
+   "nameInApi": "ioAllAntiFreeze_id",
+   "elementType": 1,
+   "displayName": "Stop frost all",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 296,
+   "apiName": "x4fp",
+   "nameInApi": "ioAllComfort_1_id",
+   "elementType": 1,
+   "displayName": "Comfort -1 all",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 297,
+   "apiName": "x4fp",
+   "nameInApi": "ioAllComfort_2_id",
+   "elementType": 1,
+   "displayName": "Comfort -2 all",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 298,
+   "apiName": "x4fp",
+   "nameInApi": "ioAllComfort_id",
+   "elementType": 1,
+   "displayName": "Comfort all",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 299,
+   "apiName": "x4fp",
+   "nameInApi": "ioAllEco_id",
+   "elementType": 1,
+   "displayName": "Eco all",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 300,
+   "apiName": "x4fp",
+   "nameInApi": "ioAllStop_id",
+   "elementType": 1,
+   "displayName": "Stop all",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 301,
+   "apiName": "x4fp",
+   "nameInApi": "ioAntiFreeze_id",
+   "elementType": 1,
+   "displayName": "Stop frost",
+   "group": {
+    "id": 1,
+    "name": "fp",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 302,
+   "apiName": "x4fp",
+   "nameInApi": "ioComfort_1_id",
+   "elementType": 1,
+   "displayName": "Comfort -1",
+   "group": {
+    "id": 1,
+    "name": "fp",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 303,
+   "apiName": "x4fp",
+   "nameInApi": "ioComfort_2_id",
+   "elementType": 1,
+   "displayName": "Comfort -2",
+   "group": {
+    "id": 1,
+    "name": "fp",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 304,
+   "apiName": "x4fp",
+   "nameInApi": "ioComfort_id",
+   "elementType": 1,
+   "displayName": "Comfort",
+   "group": {
+    "id": 1,
+    "name": "fp",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 305,
+   "apiName": "x4fp",
+   "nameInApi": "ioEco_id",
+   "elementType": 1,
+   "displayName": "Eco",
+   "group": {
+    "id": 1,
+    "name": "fp",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 306,
+   "apiName": "x4fp",
+   "nameInApi": "ioStop_id",
+   "elementType": 1,
+   "displayName": "Stop",
+   "group": {
+    "id": 1,
+    "name": "fp",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 307,
+   "apiName": "x4vr",
+   "nameInApi": "anaCommand_id",
+   "elementType": 1,
+   "displayName": "Consign",
+   "group": {
+    "id": 1,
+    "name": "vr",
+    "mode": "idx"
+   },
+   "xdisplay": 4
+  },
+  {
+   "row": 308,
+   "apiName": "x4vr",
+   "nameInApi": "anaPosition_id",
+   "elementType": 1,
+   "displayName": "Position",
+   "group": {
+    "id": 1,
+    "name": "vr",
+    "mode": "idx"
+   },
+   "xdisplay": 4
+  },
+  {
+   "row": 309,
+   "apiName": "x4vr",
+   "nameInApi": "calibration",
+   "elementType": 0,
+   "displayName": "Calibration",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 310,
+   "apiName": "x4vr",
+   "nameInApi": "codeExt",
+   "elementType": 0,
+   "displayName": "Code ext",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "anonymize": "xx"
+  },
+  {
+   "row": 311,
+   "apiName": "x4vr",
+   "nameInApi": "degradeModeEnabled",
+   "elementType": 0,
+   "displayName": "Degrade mode enabled",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 312,
+   "apiName": "x4vr",
+   "nameInApi": "ioCommandBsoDown_id",
+   "elementType": 1,
+   "displayName": "BSO Down",
+   "group": {
+    "id": 1,
+    "name": "vr",
+    "mode": "idx"
+   },
+   "xdisplay": 4
+  },
+  {
+   "row": 313,
+   "apiName": "x4vr",
+   "nameInApi": "ioCommandBsoUp_id",
+   "elementType": 1,
+   "displayName": "BSO Up",
+   "group": {
+    "id": 1,
+    "name": "vr",
+    "mode": "idx"
+   },
+   "xdisplay": 4
+  },
+  {
+   "row": 314,
+   "apiName": "x4vr",
+   "nameInApi": "ioCommandDown_id",
+   "elementType": 1,
+   "displayName": "Command Down",
+   "group": {
+    "id": 1,
+    "name": "vr",
+    "mode": "idx"
+   },
+   "xdisplay": 4
+  },
+  {
+   "row": 315,
+   "apiName": "x4vr",
+   "nameInApi": "ioCommandStop_id",
+   "elementType": 1,
+   "displayName": "Command Stop",
+   "group": {
+    "id": 1,
+    "name": "vr",
+    "mode": "idx"
+   },
+   "xdisplay": 4
+  },
+  {
+   "row": 316,
+   "apiName": "x4vr",
+   "nameInApi": "ioCommandUp_id",
+   "elementType": 1,
+   "displayName": "Command Up",
+   "group": {
+    "id": 1,
+    "name": "vr",
+    "mode": "idx"
+   },
+   "xdisplay": 4
+  },
+  {
+   "row": 317,
+   "apiName": "x4vr",
+   "nameInApi": "mode",
+   "elementType": 0,
+   "displayName": "Mode",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 0,
+      "label": "Vr-push button"
+     },
+     {
+      "value": 1,
+      "label": "Vr-switch"
+     },
+     {
+      "value": 2,
+      "label": "Bso-push button"
+     },
+     {
+      "value": 3,
+      "label": "Bso-switch"
+     },
+     {
+      "value": 4,
+      "label": "Vr-unique push button"
+     }
+    ],
+    "raw": "Vr-push button=0, Vr-switch=1,  Bso-push button=2, Bso-switch=3, Vr-unique push button=4"
+   }
+  },
+  {
+   "row": 318,
+   "apiName": "x4vr",
+   "nameInApi": "pulseTimeBso",
+   "elementType": 0,
+   "displayName": "Pulse time Bso",
+   "group": {
+    "id": 1,
+    "name": "vr",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 319,
+   "apiName": "x4vr",
+   "nameInApi": "timeToClose",
+   "elementType": 0,
+   "displayName": "Time to close",
+   "group": {
+    "id": 1,
+    "name": "vr",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 320,
+   "apiName": "x4vr",
+   "nameInApi": "timeToOpen",
+   "elementType": 0,
+   "displayName": "Time to open",
+   "group": {
+    "id": 1,
+    "name": "vr",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 321,
+   "apiName": "x4vr",
+   "nameInApi": "bVersion2",
+   "elementType": 0,
+   "displayName": "Version2",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 322,
+   "apiName": "x4vr",
+   "nameInApi": "ioCommandSequential_id",
+   "elementType": 1,
+   "displayName": "Command Sequential",
+   "group": {
+    "id": 1,
+    "name": "vr",
+    "mode": "idx"
+   },
+   "xdisplay": 4
+  },
+  {
+   "row": 323,
+   "apiName": "x8d",
+   "nameInApi": "codeExt",
+   "elementType": 0,
+   "displayName": "codeExt",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "anonymize": "xx"
+  },
+  {
+   "row": 324,
+   "apiName": "x8d",
+   "nameInApi": "ioInput_id",
+   "elementType": 1,
+   "displayName": "ioInput_id",
+   "group": {
+    "id": 1,
+    "name": "In",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 325,
+   "apiName": "x8r",
+   "nameInApi": "bConnect",
+   "elementType": 5,
+   "displayName": "Connect",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 326,
+   "apiName": "x8r",
+   "nameInApi": "codeExt",
+   "elementType": 0,
+   "displayName": "Code ext",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "anonymize": "xx"
+  },
+  {
+   "row": 327,
+   "apiName": "x8r",
+   "nameInApi": "ioLongPush_id",
+   "elementType": 1,
+   "displayName": "Long click",
+   "group": {
+    "id": 1,
+    "name": "relay",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 328,
+   "apiName": "x8r",
+   "nameInApi": "ioOutput_id",
+   "elementType": 1,
+   "displayName": "Relay cmd",
+   "group": {
+    "id": 1,
+    "name": "relay",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 329,
+   "apiName": "x8r",
+   "nameInApi": "ioOutputState_id",
+   "elementType": 1,
+   "displayName": "State",
+   "group": {
+    "id": 1,
+    "name": "relay",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 330,
+   "apiName": "x8r",
+   "nameInApi": "pushDelais",
+   "elementType": 0,
+   "displayName": "Push delay",
+   "group": {
+    "id": 1,
+    "name": "relay",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 331,
+   "apiName": "xdimmer",
+   "nameInApi": "anaCommand_id",
+   "elementType": 1,
+   "displayName": "Consign",
+   "group": {
+    "id": 1,
+    "name": "ch",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 332,
+   "apiName": "xdimmer",
+   "nameInApi": "anaPosition_id",
+   "elementType": 1,
+   "displayName": "Position",
+   "group": {
+    "id": 1,
+    "name": "ch",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 333,
+   "apiName": "xdimmer",
+   "nameInApi": "anaSpeedTransition_id",
+   "elementType": 1,
+   "displayName": "Fade speed",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 334,
+   "apiName": "xdimmer",
+   "nameInApi": "codeExt",
+   "elementType": 0,
+   "displayName": "Code ext",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "anonymize": "xx"
+  },
+  {
+   "row": 335,
+   "apiName": "xdimmer",
+   "nameInApi": "ioInput_id",
+   "elementType": 1,
+   "displayName": "Input",
+   "group": {
+    "id": 1,
+    "name": "ch",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 336,
+   "apiName": "xdimmer",
+   "nameInApi": "ioOn_id",
+   "elementType": 1,
+   "displayName": "On/Off",
+   "group": {
+    "id": 1,
+    "name": "ch",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 337,
+   "apiName": "xdimmer",
+   "nameInApi": "ioOnAll_id",
+   "elementType": 1,
+   "displayName": "On/Off All",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 338,
+   "apiName": "xdimmer",
+   "nameInApi": "maxLvlHalo",
+   "elementType": 0,
+   "displayName": "Max halogen level(%)",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 339,
+   "apiName": "xdimmer",
+   "nameInApi": "maxLvlLed",
+   "elementType": 0,
+   "displayName": "Max led level (%)",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 340,
+   "apiName": "xdimmer",
+   "nameInApi": "minLvlHalo",
+   "elementType": 0,
+   "displayName": "Min halogen level (%)",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 341,
+   "apiName": "xdimmer",
+   "nameInApi": "minLvlLed",
+   "elementType": 0,
+   "displayName": "Min led level (%)",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 342,
+   "apiName": "xdimmer",
+   "nameInApi": "typeCh1",
+   "elementType": 0,
+   "displayName": "Type led ch1",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 343,
+   "apiName": "xdimmer",
+   "nameInApi": "typeCh2",
+   "elementType": 0,
+   "displayName": "Type led ch2",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 344,
+   "apiName": "xdimmer",
+   "nameInApi": "typeCh3",
+   "elementType": 0,
+   "displayName": "Type led ch3",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 345,
+   "apiName": "xdimmer",
+   "nameInApi": "typeCh4",
+   "elementType": 0,
+   "displayName": "Type led ch4",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 346,
+   "apiName": "xdimmer",
+   "nameInApi": "bVersion2",
+   "elementType": 0,
+   "displayName": "Version2",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 347,
+   "apiName": "xdisplay",
+   "nameInApi": "anaSelectScreen_id",
+   "elementType": 1,
+   "displayName": "Select screen",
+   "group": {
+    "id": 1,
+    "name": "main",
+    "mode": "all"
+   }
+  },
+  {
+   "row": 348,
+   "apiName": "xdisplay",
+   "nameInApi": "autoOff",
+   "elementType": 0,
+   "displayName": "Auto off",
+   "group": {
+    "id": 1,
+    "name": "main",
+    "mode": "all"
+   }
+  },
+  {
+   "row": 349,
+   "apiName": "xdisplay",
+   "nameInApi": "codeExt",
+   "elementType": 0,
+   "displayName": "Code ext",
+   "group": {
+    "id": 1,
+    "name": "main",
+    "mode": "all"
+   },
+   "anonymize": "xx"
+  },
+  {
+   "row": 350,
+   "apiName": "xdisplay",
+   "nameInApi": "ioLockSet_id",
+   "elementType": 1,
+   "displayName": "Lock set touch",
+   "group": {
+    "id": 1,
+    "name": "main",
+    "mode": "all"
+   }
+  },
+  {
+   "row": 351,
+   "apiName": "xdisplay",
+   "nameInApi": "ioOnScreen_id",
+   "elementType": 1,
+   "displayName": "On/Off screen",
+   "group": {
+    "id": 1,
+    "name": "main",
+    "mode": "all"
+   }
+  },
+  {
+   "row": 352,
+   "apiName": "xdisplay",
+   "nameInApi": "nbchannelVr",
+   "elementType": 3,
+   "displayName": "Nb channel VR",
+   "group": {
+    "id": 2,
+    "name": "screen",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 353,
+   "apiName": "xdisplay",
+   "nameInApi": "screenRef",
+   "elementType": 3,
+   "displayName": "Screen ref",
+   "externMode": "out",
+   "group": {
+    "id": 2,
+    "name": "screen",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 354,
+   "apiName": "xdisplay",
+   "nameInApi": "screensType",
+   "elementType": 3,
+   "displayName": "Screen type",
+   "group": {
+    "id": 2,
+    "name": "screen",
+    "mode": "idx"
+   },
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 1,
+      "label": "Thermostat"
+     },
+     {
+      "value": 2,
+      "label": "Light switch"
+     },
+     {
+      "value": 3,
+      "label": "Home"
+     },
+     {
+      "value": 4,
+      "label": "Roller shutter"
+     },
+     {
+      "value": 5,
+      "label": "Date"
+     },
+     {
+      "value": 6,
+      "label": "Night light"
+     },
+     {
+      "value": 7,
+      "label": "Temperature"
+     },
+     {
+      "value": 8,
+      "label": "Humidity"
+     },
+     {
+      "value": 9,
+      "label": "Luminosity"
+     },
+     {
+      "value": 11,
+      "label": "Four buttons"
+     },
+     {
+      "value": 12,
+      "label": "Slider"
+     },
+     {
+      "value": 13,
+      "label": "Player"
+     },
+     {
+      "value": 14,
+      "label": "Access control"
+     },
+     {
+      "value": 15,
+      "label": "Xpool"
+     },
+     {
+      "value": 16,
+      "label": "Weather"
+     }
+    ],
+    "raw": "Thermostat=1, Light switch=2, Home=3, Roller shutter=4, Date=5, Night light=6,  Temperature=7, Humidity=8, Luminosity=9, Four buttons=11, Slider=12,Player=13, Access control=14, Xpool=15, Weather=16"
+   }
+  },
+  {
+   "row": 355,
+   "apiName": "xdisplay",
+   "nameInApi": "screensType_Element",
+   "elementType": 3,
+   "displayName": "Element type",
+   "group": {
+    "id": 2,
+    "name": "screen",
+    "mode": "idx"
+   },
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 1,
+      "label": "R"
+     },
+     {
+      "value": 2,
+      "label": "Vout"
+     },
+     {
+      "value": 3,
+      "label": "Vout"
+     },
+     {
+      "value": 4,
+      "label": "R"
+     },
+     {
+      "value": 5,
+      "label": "N"
+     },
+     {
+      "value": 6,
+      "label": "N"
+     },
+     {
+      "value": 7,
+      "label": "Vin"
+     },
+     {
+      "value": 8,
+      "label": "Vin"
+     },
+     {
+      "value": 9,
+      "label": "Vin"
+     },
+     {
+      "value": 11,
+      "label": "Vout"
+     },
+     {
+      "value": 12,
+      "label": "Vout"
+     },
+     {
+      "value": 13,
+      "label": "R"
+     },
+     {
+      "value": 14,
+      "label": "R"
+     },
+     {
+      "value": 15,
+      "label": "C"
+     },
+     {
+      "value": 16,
+      "label": "C"
+     }
+    ],
+    "raw": "R=1, Vout=2, Vout=3, R=4, N=5, N=6,  Vin=7, Vin=8, Vin=9, Vout=11, Vout=12,R=13, R=14, C=15, C=16"
+   }
+  },
+  {
+   "row": 356,
+   "apiName": "xdisplay",
+   "nameInApi": "sensitive",
+   "elementType": 0,
+   "displayName": "Sensitive",
+   "group": {
+    "id": 1,
+    "name": "main",
+    "mode": "all"
+   }
+  },
+  {
+   "row": 357,
+   "apiName": "xdisplay",
+   "nameInApi": "strScreenName_id",
+   "elementType": 1,
+   "displayName": "Screen name",
+   "group": {
+    "id": 2,
+    "name": "screen",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 358,
+   "apiName": "xdisplay",
+   "nameInApi": "bVersion2",
+   "elementType": 0,
+   "displayName": "Version2",
+   "group": {
+    "id": 1,
+    "name": "main",
+    "mode": "all"
+   }
+  },
+  {
+   "row": 359,
+   "apiName": "xdisplay",
+   "nameInApi": "table_1",
+   "elementType": 3,
+   "displayName": "table_1",
+   "group": {
+    "id": 2,
+    "name": "screen",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 360,
+   "apiName": "xdisplay",
+   "nameInApi": "table_2",
+   "elementType": 3,
+   "displayName": "table_2",
+   "group": {
+    "id": 2,
+    "name": "screen",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 361,
+   "apiName": "xdmx",
+   "nameInApi": "anaInputCommand_id",
+   "elementType": 1,
+   "displayName": "Consign",
+   "group": {
+    "id": 1,
+    "name": "ch",
+    "mode": "idx"
+   },
+   "listLimit": 0
+  },
+  {
+   "row": 362,
+   "apiName": "xdmx",
+   "nameInApi": "anaSpeedTrans_id",
+   "elementType": 1,
+   "displayName": "Fade speed",
+   "group": {
+    "id": 1,
+    "name": "ch",
+    "mode": "idx"
+   }
+  },
+  {
+   "row": 363,
+   "apiName": "xdmx",
+   "nameInApi": "idxChannel",
+   "elementType": 0,
+   "displayName": "Idx channel",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 364,
+   "apiName": "xdmx",
+   "nameInApi": "nbChannel",
+   "elementType": 0,
+   "displayName": "Nb channel",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 365,
+   "apiName": "xgsm",
+   "nameInApi": "codePin",
+   "elementType": 0,
+   "displayName": "Code Pin",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "anonymize": "xxxx"
+  },
+  {
+   "row": 366,
+   "apiName": "xgsm",
+   "nameInApi": "codePuk",
+   "elementType": 0,
+   "displayName": "Code Puk",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "anonymize": "xxxx"
+  },
+  {
+   "row": 367,
+   "apiName": "xgsm",
+   "nameInApi": "networkName",
+   "elementType": 5,
+   "displayName": "Network name",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "anonymize": "xxxx"
+  },
+  {
+   "row": 368,
+   "apiName": "xgsm",
+   "nameInApi": "stateGSM",
+   "elementType": 5,
+   "displayName": "GSM status",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 0,
+      "label": "Start"
+     },
+     {
+      "value": 1,
+      "label": "Sim not inserted"
+     },
+     {
+      "value": 2,
+      "label": "Need code"
+     },
+     {
+      "value": 3,
+      "label": "Code pin error"
+     },
+     {
+      "value": 4,
+      "label": "Need code PUK"
+     },
+     {
+      "value": 5,
+      "label": "Error code puk"
+     },
+     {
+      "value": 6,
+      "label": "Ready"
+     },
+     {
+      "value": 7,
+      "label": "Loading"
+     },
+     {
+      "value": 8,
+      "label": "Code Pin try 1"
+     },
+     {
+      "value": 9,
+      "label": "Code Pin try 2"
+     },
+     {
+      "value": 10,
+      "label": "Code Pin try 3"
+     },
+     {
+      "value": 11,
+      "label": "Disconnected"
+     }
+    ],
+    "raw": "Start=0,Sim not inserted=1,Need code=2,Code pin error=3,Need code PUK=4,Error code puk=5,Ready=6,Loading=7,Code Pin try 1=8,Code Pin try 2=9,Code Pin try 3=10,Disconnected=11"
+   }
+  },
+  {
+   "row": 369,
+   "apiName": "xgsm",
+   "nameInApi": "anaRssi_id",
+   "elementType": 1,
+   "displayName": "Received indicator ( /20)",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 370,
+   "apiName": "xgsm",
+   "nameInApi": "objPars_id",
+   "elementType": 2,
+   "displayName": "Receive object",
+   "externMode": "in",
+   "group": {
+    "id": 2,
+    "name": "receive",
+    "mode": "idx"
+   },
+   "listLimit": 0
+  },
+  {
+   "row": 371,
+   "apiName": "xgsm",
+   "nameInApi": "objSend_id",
+   "elementType": 2,
+   "displayName": "Send object",
+   "externMode": "out",
+   "group": {
+    "id": 1,
+    "name": "send",
+    "mode": "idx"
+   },
+   "listLimit": 0
+  },
+  {
+   "row": 372,
+   "apiName": "xgsm",
+   "nameInApi": "listePhone",
+   "elementType": 0,
+   "displayName": "Phone list",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "listLimit": "\"\"",
+   "anonymize": "+xxx xx xx xx"
+  },
+  {
+   "row": 373,
+   "apiName": "xpool",
+   "nameInApi": "Aux_id",
+   "elementType": 1,
+   "displayName": "Relay aux",
+   "group": {
+    "id": 4,
+    "name": "aux",
+    "mode": "all"
+   },
+   "xdisplay": 1
+  },
+  {
+   "row": 374,
+   "apiName": "xpool",
+   "nameInApi": "bSmart",
+   "elementType": 0,
+   "displayName": "Smart",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 375,
+   "apiName": "xpool",
+   "nameInApi": "calibrationStatus",
+   "elementType": 5,
+   "displayName": "Calibr. Status",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 0,
+      "label": "Idle"
+     },
+     {
+      "value": 1,
+      "label": "First calibration is done"
+     },
+     {
+      "value": 2,
+      "label": "Second calibration is done"
+     }
+    ],
+    "raw": "Idle=0, First calibration is done=1,Second calibration is done=2"
+   }
+  },
+  {
+   "row": 376,
+   "apiName": "xpool",
+   "nameInApi": "codeExt",
+   "elementType": 0,
+   "displayName": "Code ext",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "anonymize": "xx"
+  },
+  {
+   "row": 377,
+   "apiName": "xpool",
+   "nameInApi": "Filtration_id",
+   "elementType": 1,
+   "displayName": "Relay filtr.",
+   "group": {
+    "id": 1,
+    "name": "filter",
+    "mode": "all"
+   },
+   "xdisplay": 1
+  },
+  {
+   "row": 378,
+   "apiName": "xpool",
+   "nameInApi": "FiltrPlan_id",
+   "elementType": 2,
+   "displayName": "Filter Planning",
+   "group": {
+    "id": 1,
+    "name": "filter",
+    "mode": "all"
+   }
+  },
+  {
+   "row": 379,
+   "apiName": "xpool",
+   "nameInApi": "Heater_id",
+   "elementType": 1,
+   "displayName": "Relay heater",
+   "group": {
+    "id": 3,
+    "name": "heater",
+    "mode": "all"
+   },
+   "xdisplay": 1
+  },
+  {
+   "row": 380,
+   "apiName": "xpool",
+   "nameInApi": "HeaterCal_id",
+   "elementType": 2,
+   "displayName": "Heater Calendar",
+   "group": {
+    "id": 3,
+    "name": "heater",
+    "mode": "all"
+   }
+  },
+  {
+   "row": 381,
+   "apiName": "xpool",
+   "nameInApi": "Input Aux_id",
+   "elementType": 1,
+   "displayName": "Input Aux",
+   "group": {
+    "id": 4,
+    "name": "aux",
+    "mode": "all"
+   },
+   "xdisplay": 1
+  },
+  {
+   "row": 382,
+   "apiName": "xpool",
+   "nameInApi": "Input Filtr_id",
+   "elementType": 1,
+   "displayName": "Input Filtr.",
+   "group": {
+    "id": 1,
+    "name": "filter",
+    "mode": "all"
+   },
+   "xdisplay": 1
+  },
+  {
+   "row": 383,
+   "apiName": "xpool",
+   "nameInApi": "Input Heater_id",
+   "elementType": 1,
+   "displayName": "Input Heater",
+   "group": {
+    "id": 3,
+    "name": "heater",
+    "mode": "all"
+   },
+   "xdisplay": 1
+  },
+  {
+   "row": 384,
+   "apiName": "xpool",
+   "nameInApi": "Input Light_id",
+   "elementType": 1,
+   "displayName": "Input Light",
+   "group": {
+    "id": 2,
+    "name": "light",
+    "mode": "all"
+   },
+   "xdisplay": 1
+  },
+  {
+   "row": 385,
+   "apiName": "xpool",
+   "nameInApi": "inputMode1",
+   "elementType": 0,
+   "displayName": "Input mode",
+   "group": {
+    "id": 1,
+    "name": "filter",
+    "mode": "all"
+   },
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 0,
+      "label": "No security"
+     },
+     {
+      "value": 1,
+      "label": "When input is as 0 filtration is bloqued"
+     },
+     {
+      "value": 2,
+      "label": "When input is as 1 filtration is bloqued"
+     }
+    ],
+    "raw": "No security=0, When input is as 0 filtration is bloqued=1, When input is as 1 filtration is bloqued=2"
+   }
+  },
+  {
+   "row": 386,
+   "apiName": "xpool",
+   "nameInApi": "inputMode2",
+   "elementType": 0,
+   "displayName": "Input mode",
+   "group": {
+    "id": 2,
+    "name": "light",
+    "mode": "all"
+   },
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 0,
+      "label": "No action"
+     },
+     {
+      "value": 1,
+      "label": "When input is as 1 light turn on"
+     },
+     {
+      "value": 2,
+      "label": "When input is as 1 light turn off"
+     }
+    ],
+    "raw": "No action=0,  When input is as 1 light turn on=1,  When input is as 1 light turn off=2"
+   }
+  },
+  {
+   "row": 387,
+   "apiName": "xpool",
+   "nameInApi": "inputMode3",
+   "elementType": 0,
+   "displayName": "Input mode",
+   "group": {
+    "id": 3,
+    "name": "heater",
+    "mode": "all"
+   },
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 0,
+      "label": "No action"
+     },
+     {
+      "value": 1,
+      "label": "When input is as 1 heater turn on"
+     },
+     {
+      "value": 2,
+      "label": "When input is as 1 heater turn off"
+     }
+    ],
+    "raw": "No action=0, When input is as 1 heater turn on=1, When input is as 1 heater turn off=2"
+   }
+  },
+  {
+   "row": 388,
+   "apiName": "xpool",
+   "nameInApi": "inputMode4",
+   "elementType": 0,
+   "displayName": "Input mode",
+   "group": {
+    "id": 4,
+    "name": "aux",
+    "mode": "all"
+   },
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 0,
+      "label": "No action"
+     },
+     {
+      "value": 1,
+      "label": "When input is as 1 auxiliary turn on"
+     },
+     {
+      "value": 2,
+      "label": "When input is as 1 auxiliary turn off"
+     }
+    ],
+    "raw": "No action=0, When input is as 1 auxiliary turn on=1, When input is as 1 auxiliary turn off=2"
+   }
+  },
+  {
+   "row": 389,
+   "apiName": "xpool",
+   "nameInApi": "Light_id",
+   "elementType": 1,
+   "displayName": "Relay light",
+   "group": {
+    "id": 2,
+    "name": "light",
+    "mode": "all"
+   },
+   "xdisplay": 1
+  },
+  {
+   "row": 390,
+   "apiName": "xpool",
+   "nameInApi": "LightPlan_id",
+   "elementType": 2,
+   "displayName": "Light Planning",
+   "group": {
+    "id": 2,
+    "name": "light",
+    "mode": "all"
+   }
+  },
+  {
+   "row": 391,
+   "apiName": "xpool",
+   "nameInApi": "modeFiltration",
+   "elementType": 0,
+   "displayName": "Mode filtration",
+   "group": {
+    "id": 1,
+    "name": "filter",
+    "mode": "all"
+   },
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 0,
+      "label": "Auto"
+     },
+     {
+      "value": 1,
+      "label": "On"
+     },
+     {
+      "value": 2,
+      "label": "Off"
+     }
+    ],
+    "raw": "Auto=0, On=1, Off=2"
+   }
+  },
+  {
+   "row": 392,
+   "apiName": "xpool",
+   "nameInApi": "No Frozte_id",
+   "elementType": 1,
+   "displayName": "No frozte",
+   "group": {
+    "id": 3,
+    "name": "heater",
+    "mode": "all"
+   },
+   "xdisplay": 1
+  },
+  {
+   "row": 393,
+   "apiName": "xpool",
+   "nameInApi": "Probe ORP_id",
+   "elementType": 1,
+   "displayName": "Probe Orp",
+   "group": {
+    "id": 6,
+    "name": "orp",
+    "mode": "all"
+   },
+   "xdisplay": 1
+  },
+  {
+   "row": 394,
+   "apiName": "xpool",
+   "nameInApi": "Probe PH_id",
+   "elementType": 1,
+   "displayName": "Probe Ph",
+   "group": {
+    "id": 5,
+    "name": "ph",
+    "mode": "all"
+   },
+   "xdisplay": 1
+  },
+  {
+   "row": 395,
+   "apiName": "xpool",
+   "nameInApi": "Temp Exterior_id",
+   "elementType": 1,
+   "displayName": "Temp Exterior",
+   "group": {
+    "id": 7,
+    "name": "Exterior temp",
+    "mode": "all"
+   },
+   "xdisplay": 1
+  },
+  {
+   "row": 396,
+   "apiName": "xpool",
+   "nameInApi": "Temp Water_id",
+   "elementType": 1,
+   "displayName": "Temp Water",
+   "group": {
+    "id": 3,
+    "name": "heater",
+    "mode": "all"
+   }
+  },
+  {
+   "row": 397,
+   "apiName": "xpool",
+   "nameInApi": "thresholdOrpm",
+   "elementType": 0,
+   "displayName": "Threshold Orp m",
+   "group": {
+    "id": 6,
+    "name": "orp",
+    "mode": "all"
+   }
+  },
+  {
+   "row": 398,
+   "apiName": "xpool",
+   "nameInApi": "thresholdOrpp",
+   "elementType": 0,
+   "displayName": "Threshold Orp p",
+   "group": {
+    "id": 6,
+    "name": "orp",
+    "mode": "all"
+   }
+  },
+  {
+   "row": 399,
+   "apiName": "xpool",
+   "nameInApi": "thresholdPhm",
+   "elementType": 0,
+   "displayName": "Threshold Ph m",
+   "group": {
+    "id": 5,
+    "name": "ph",
+    "mode": "all"
+   }
+  },
+  {
+   "row": 400,
+   "apiName": "xpool",
+   "nameInApi": "thresholdPhp",
+   "elementType": 0,
+   "displayName": "Threshold Ph p",
+   "group": {
+    "id": 5,
+    "name": "ph",
+    "mode": "all"
+   }
+  },
+  {
+   "row": 401,
+   "apiName": "xpool",
+   "nameInApi": "Under Orp_id",
+   "elementType": 1,
+   "displayName": "Under Orp",
+   "group": {
+    "id": 6,
+    "name": "orp",
+    "mode": "all"
+   },
+   "xdisplay": 1
+  },
+  {
+   "row": 402,
+   "apiName": "xpool",
+   "nameInApi": "Under Ph_id",
+   "elementType": 1,
+   "displayName": "Under Ph",
+   "group": {
+    "id": 5,
+    "name": "ph",
+    "mode": "all"
+   },
+   "xdisplay": 1
+  },
+  {
+   "row": 403,
+   "apiName": "xpool",
+   "nameInApi": "Upper Orp_id",
+   "elementType": 1,
+   "displayName": "Upper Orp",
+   "group": {
+    "id": 6,
+    "name": "orp",
+    "mode": "all"
+   },
+   "xdisplay": 1
+  },
+  {
+   "row": 404,
+   "apiName": "xpool",
+   "nameInApi": "Upper Ph_id",
+   "elementType": 1,
+   "displayName": "Upper Ph",
+   "group": {
+    "id": 5,
+    "name": "ph",
+    "mode": "all"
+   },
+   "xdisplay": 1
+  },
+  {
+   "row": 405,
+   "apiName": "xpool",
+   "nameInApi": "bSlave",
+   "elementType": 0,
+   "displayName": "Slave",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 406,
+   "apiName": "xpool",
+   "nameInApi": "HeaterCmd_id",
+   "elementType": 1,
+   "displayName": "Heat. cmd",
+   "group": {
+    "id": 3,
+    "name": "heater",
+    "mode": "all"
+   },
+   "xdisplay": 1
+  },
+  {
+   "row": 407,
+   "apiName": "xpool",
+   "nameInApi": "FiltrationCmd_id",
+   "elementType": 1,
+   "displayName": "Filtr. cmd",
+   "group": {
+    "id": 1,
+    "name": "filter",
+    "mode": "all"
+   },
+   "xdisplay": 1
+  },
+  {
+   "row": 408,
+   "apiName": "xpool",
+   "nameInApi": "LightCmd_id",
+   "elementType": 1,
+   "displayName": "Light Cmd",
+   "group": {
+    "id": 2,
+    "name": "light",
+    "mode": "all"
+   },
+   "xdisplay": 1
+  },
+  {
+   "row": 409,
+   "apiName": "xpool",
+   "nameInApi": "AuxCmd_id",
+   "elementType": 1,
+   "displayName": "Aux Cmd",
+   "group": {
+    "id": 4,
+    "name": "aux",
+    "mode": "all"
+   },
+   "xdisplay": 1
+  },
+  {
+   "row": 410,
+   "apiName": "xpwm",
+   "nameInApi": "anaCommand_id",
+   "elementType": 1,
+   "displayName": "Consign",
+   "group": {
+    "id": 1,
+    "name": null,
+    "mode": "idx"
+   },
+   "listLimit": 0
+  },
+  {
+   "row": 411,
+   "apiName": "xpwm",
+   "nameInApi": "anaSpeedTransition_id",
+   "elementType": 1,
+   "displayName": "Fade speed",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 412,
+   "apiName": "xpwm",
+   "nameInApi": "codeExt",
+   "elementType": 0,
+   "displayName": "Code ext",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "anonymize": "xx"
+  },
+  {
+   "row": 413,
+   "apiName": "xpwm",
+   "nameInApi": "mode",
+   "elementType": 0,
+   "displayName": "Mode",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 414,
+   "apiName": "xthl",
+   "nameInApi": "anaHum_id",
+   "elementType": 1,
+   "displayName": "Humidity",
+   "group": {
+    "id": 2,
+    "name": "hum",
+    "mode": "all"
+   }
+  },
+  {
+   "row": 415,
+   "apiName": "xthl",
+   "nameInApi": "anaLum_id",
+   "elementType": 1,
+   "displayName": "Luminosity",
+   "group": {
+    "id": 3,
+    "name": "lum",
+    "mode": "all"
+   }
+  },
+  {
+   "row": 416,
+   "apiName": "xthl",
+   "nameInApi": "anaTemp_id",
+   "elementType": 1,
+   "displayName": "Temperature",
+   "group": {
+    "id": 1,
+    "name": "temp",
+    "mode": "all"
+   }
+  },
+  {
+   "row": 417,
+   "apiName": "xthl",
+   "nameInApi": "codeExt",
+   "elementType": 0,
+   "displayName": "Code ext",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "anonymize": "xx"
+  },
+  {
+   "row": 418,
+   "apiName": "xthl",
+   "nameInApi": "bVersion2",
+   "elementType": 0,
+   "displayName": "Version2",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 419,
+   "apiName": "xthl",
+   "nameInApi": "ioFault_id",
+   "elementType": 1,
+   "displayName": "Fault",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 420,
+   "apiName": "dashboard",
+   "nameInApi": "icon",
+   "elementType": 0,
+   "displayName": "->icon",
+   "group": {
+    "id": 1,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 421,
+   "apiName": "dashboard",
+   "nameInApi": "position",
+   "elementType": 0,
+   "displayName": "->position",
+   "group": {
+    "id": 1,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 422,
+   "apiName": "dashboard",
+   "nameInApi": "creator_id",
+   "elementType": 2,
+   "displayName": "->creator_id",
+   "group": {
+    "id": 1,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 423,
+   "apiName": "dashboard",
+   "nameInApi": "size",
+   "elementType": 0,
+   "displayName": "->size",
+   "group": {
+    "id": 1,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 424,
+   "apiName": "dashboard",
+   "nameInApi": "capacity",
+   "elementType": 0,
+   "displayName": "->capacity",
+   "group": {
+    "id": 1,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 425,
+   "apiName": "dashboard",
+   "nameInApi": "usage",
+   "elementType": 0,
+   "displayName": "->usage",
+   "group": {
+    "id": 1,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 426,
+   "apiName": "liveview",
+   "nameInApi": "icon",
+   "elementType": 0,
+   "displayName": "->icon",
+   "group": {
+    "id": 1,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 427,
+   "apiName": "liveview",
+   "nameInApi": "position",
+   "elementType": 0,
+   "displayName": "->position",
+   "group": {
+    "id": 1,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 428,
+   "apiName": "liveview",
+   "nameInApi": "creator_id",
+   "elementType": 2,
+   "displayName": "->creator_id",
+   "group": {
+    "id": 1,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 429,
+   "apiName": "liveview",
+   "nameInApi": "size",
+   "elementType": 0,
+   "displayName": "->size",
+   "group": {
+    "id": 1,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 430,
+   "apiName": "liveview",
+   "nameInApi": "capacity",
+   "elementType": 0,
+   "displayName": "->capacity",
+   "group": {
+    "id": 1,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "row": 431,
+   "apiName": "liveview",
+   "nameInApi": "usage",
+   "elementType": 0,
+   "displayName": "->usage",
+   "group": {
+    "id": 1,
+    "name": null,
+    "mode": null
+   }
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Relay cmd 1_id",
+   "elementType": 1,
+   "displayName": "Relay cmd 1",
+   "group": {
+    "id": 1,
+    "name": "relay",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Relay cmd 2_id",
+   "elementType": 1,
+   "displayName": "Relay cmd 2",
+   "group": {
+    "id": 1,
+    "name": "relay",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Relay state 1_id",
+   "elementType": 1,
+   "displayName": "Relay state 1",
+   "group": {
+    "id": 1,
+    "name": "relay",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Relay state 2_id",
+   "elementType": 1,
+   "displayName": "Relay state 2",
+   "group": {
+    "id": 1,
+    "name": "relay",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Digital input 1_id",
+   "elementType": 1,
+   "displayName": "Digital input 1",
+   "group": {
+    "id": 2,
+    "name": "din",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Digital input 2_id",
+   "elementType": 1,
+   "displayName": "Digital input 2",
+   "group": {
+    "id": 2,
+    "name": "din",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Digital input 3_id",
+   "elementType": 1,
+   "displayName": "Digital input 3",
+   "group": {
+    "id": 2,
+    "name": "din",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Digital input 4_id",
+   "elementType": 1,
+   "displayName": "Digital input 4",
+   "group": {
+    "id": 2,
+    "name": "din",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Tore 1_id",
+   "elementType": 1,
+   "displayName": "Tore 1",
+   "group": {
+    "id": 3,
+    "name": "tore",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Tore 2_id",
+   "elementType": 1,
+   "displayName": "Tore 2",
+   "group": {
+    "id": 3,
+    "name": "tore",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Tore 3_id",
+   "elementType": 1,
+   "displayName": "Tore 3",
+   "group": {
+    "id": 3,
+    "name": "tore",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Tore 4_id",
+   "elementType": 1,
+   "displayName": "Tore 4",
+   "group": {
+    "id": 3,
+    "name": "tore",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Tore 5_id",
+   "elementType": 1,
+   "displayName": "Tore 5",
+   "group": {
+    "id": 3,
+    "name": "tore",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Tore 6_id",
+   "elementType": 1,
+   "displayName": "Tore 6",
+   "group": {
+    "id": 3,
+    "name": "tore",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Tore 7_id",
+   "elementType": 1,
+   "displayName": "Tore 7",
+   "group": {
+    "id": 3,
+    "name": "tore",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Tore 8_id",
+   "elementType": 1,
+   "displayName": "Tore 8",
+   "group": {
+    "id": 3,
+    "name": "tore",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Inst Conso Post 1_id",
+   "elementType": 1,
+   "displayName": "Inst Conso Post 1",
+   "group": {
+    "id": 4,
+    "name": "inst",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Inst Conso Post 2_id",
+   "elementType": 1,
+   "displayName": "Inst Conso Post 2",
+   "group": {
+    "id": 4,
+    "name": "inst",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Inst Conso Post 3_id",
+   "elementType": 1,
+   "displayName": "Inst Conso Post 3",
+   "group": {
+    "id": 4,
+    "name": "inst",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Inst Conso Post 4_id",
+   "elementType": 1,
+   "displayName": "Inst Conso Post 4",
+   "group": {
+    "id": 4,
+    "name": "inst",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Inst Prod Total_id",
+   "elementType": 1,
+   "displayName": "Inst Prod Total",
+   "group": {
+    "id": 4,
+    "name": "inst",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Inst Inject Total_id",
+   "elementType": 1,
+   "displayName": "Inst Inject Total",
+   "group": {
+    "id": 4,
+    "name": "inst",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Inst Charge Total_id",
+   "elementType": 1,
+   "displayName": "Inst Charge Total",
+   "group": {
+    "id": 4,
+    "name": "inst",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Inst Discharge Total_id",
+   "elementType": 1,
+   "displayName": "Inst Discharge Total",
+   "group": {
+    "id": 4,
+    "name": "inst",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Inst Conso Total_id",
+   "elementType": 1,
+   "displayName": "Inst Conso Total",
+   "group": {
+    "id": 4,
+    "name": "inst",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Index Conso Post 1_id",
+   "elementType": 1,
+   "displayName": "Index Conso Post 1",
+   "group": {
+    "id": 5,
+    "name": "index",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Index Conso Post 2_id",
+   "elementType": 1,
+   "displayName": "Index Conso Post 2",
+   "group": {
+    "id": 5,
+    "name": "index",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Index Conso Post 3_id",
+   "elementType": 1,
+   "displayName": "Index Conso Post 3",
+   "group": {
+    "id": 5,
+    "name": "index",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Index Conso Post 4_id",
+   "elementType": 1,
+   "displayName": "Index Conso Post 4",
+   "group": {
+    "id": 5,
+    "name": "index",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Index Prod Total_id",
+   "elementType": 1,
+   "displayName": "Index Prod Total",
+   "group": {
+    "id": 5,
+    "name": "index",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Index Inject Total_id",
+   "elementType": 1,
+   "displayName": "Index Inject Total",
+   "group": {
+    "id": 5,
+    "name": "index",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Index Charge Total_id",
+   "elementType": 1,
+   "displayName": "Index Charge Total",
+   "group": {
+    "id": 5,
+    "name": "index",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Index Discharge Total_id",
+   "elementType": 1,
+   "displayName": "Index Discharge Total",
+   "group": {
+    "id": 5,
+    "name": "index",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Index Conso Total_id",
+   "elementType": 1,
+   "displayName": "Index Conso Total",
+   "group": {
+    "id": 5,
+    "name": "index",
+    "mode": "id"
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "Enable_id",
+   "elementType": 1,
+   "displayName": "Enable",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "provisional": true,
+   "byName": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "serverName",
+   "elementType": 0,
+   "displayName": "Server",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "observed": true,
+   "anonymize": "xx.xx.xx.xx"
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "port",
+   "elementType": 0,
+   "displayName": "Port",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "observed": true,
+   "anonymize": "xx"
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "apikey",
+   "elementType": 0,
+   "displayName": "Api key",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "observed": true,
+   "anonymize": "xxx"
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "status",
+   "elementType": 5,
+   "displayName": "Status",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "observed": true,
+   "enumOrDecoder": {
+    "kind": "map",
+    "map": [
+     {
+      "value": 0,
+      "label": "Connected"
+     },
+     {
+      "value": 1,
+      "label": "Error to send request"
+     },
+     {
+      "value": 2,
+      "label": "Error bad request"
+     },
+     {
+      "value": 3,
+      "label": "Error bad authentification"
+     },
+     {
+      "value": 4,
+      "label": "Error access denied"
+     },
+     {
+      "value": 5,
+      "label": "Error serveur error"
+     },
+     {
+      "value": 6,
+      "label": "Error no response"
+     },
+     {
+      "value": 7,
+      "label": "Error parse json response"
+     },
+     {
+      "value": 8,
+      "label": "Error serveur request"
+     },
+     {
+      "value": 9,
+      "label": "Error invalid configuration"
+     }
+    ],
+    "raw": "Connected=0, Error to send request=1, Error bad request=2, Error bad authentification=3, Error access denied=4, Error serveur error=5, Error no response=6, Error parse json response=7, Error serveur request=8, Error invalid configuration=9"
+   },
+   "provisional": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "ioEnable",
+   "elementType": 9,
+   "displayName": "Enable",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "observed": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "ioDInput",
+   "elementType": 9,
+   "displayName": "Digital inputs",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "observed": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "ioRelays",
+   "elementType": 9,
+   "displayName": "Relays",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "observed": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "ioRelayState",
+   "elementType": 9,
+   "displayName": "Relay states",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "observed": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "anaTore",
+   "elementType": 9,
+   "displayName": "Tore",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "observed": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "consoPost",
+   "elementType": 9,
+   "displayName": "Conso post",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "observed": true
+  },
+  {
+   "apiName": "ecodevice3",
+   "nameInApi": "consoInfo",
+   "elementType": 9,
+   "displayName": "Conso info",
+   "group": {
+    "id": 0,
+    "name": null,
+    "mode": null
+   },
+   "observed": true
+  }
+ ]
+}
