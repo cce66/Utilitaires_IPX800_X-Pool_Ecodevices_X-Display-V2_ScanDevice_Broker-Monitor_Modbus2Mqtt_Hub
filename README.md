@@ -270,7 +270,8 @@ docker run -d --name mosquitto --restart unless-stopped \
 Dans l'outil, saisir ensuite `ws://VOTRE_IP:9001`. Alternative plus simple : utiliser le broker intégré de `GCE-Broker-Monitor`.
 
 ---
-IpxBrowser
+## IpxBrowser
+
 Ce container est la version conteneurisée de l'utilitaire de @Michel94 qui ne nécessite pas d'avoir Excel et surtout s'affranchit des incompatibilités entre Excel sous Windows et sous Mac, 
 à l'intérieur du dossier il y a tout ce qu'il faut pour le déployer sous Linux, Windows, MacOs. 
 
