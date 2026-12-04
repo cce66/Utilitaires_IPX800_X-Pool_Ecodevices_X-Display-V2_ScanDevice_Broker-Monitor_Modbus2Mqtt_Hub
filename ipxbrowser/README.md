@@ -2,7 +2,7 @@
 
 Service web, livré sous forme de conteneur Docker, qui télécharge la configuration d’un **IPX800V5** (GCE Electronics), l’analyse et l’affiche dans un navigateur : ressources, variables, connecteurs, règles, scènes, partages et étiquettes, avec leurs valeurs et leurs interconnexions.
 
-Il reprend les fonctions de l’outil Excel ipxbrowser (@michel94), sans Excel, utilisable depuis n’importe quel poste du réseau local.
+Il reprend les fonctions de l’outil Excel ipxbrowser (@michel94 https://forum.gce-electronics.com/t/utilitaire-ipxbrowser-pour-ipx800-v5/18868?u=cce66), sans Excel, utilisable depuis n’importe quel poste du réseau local.
 
 ```
 Navigateur (n’importe quel poste du réseau)
